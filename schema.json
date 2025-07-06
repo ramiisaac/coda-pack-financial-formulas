@@ -1,0 +1,221 @@
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Borrower",
+  "type": "object",
+  "definitions": {
+    "address": {
+      "display": "Address",
+      "type": "object",
+      "properties": {
+        "addressLine1": {
+          "display": "Address Line 1",
+          "type": "string"
+        },
+        "addressLine2": {
+          "display": "Address Line 2",
+          "type": "string"
+        },
+        "addressType": {
+          "display": "Address Type",
+          "type": "string",
+          "enum": ["Present", "Mailing", "Tax Filing"]
+        },
+        "city": {
+          "display": "City",
+          "type": "string"
+        },
+        "country": {
+          "display": "Country",
+          "type": "string"
+        },
+        "ownership": {
+          "display": "Ownership",
+          "type": "string",
+          "enum": ["Own", "Rent", "Other"]
+        },
+        "state": {
+          "display": "State",
+          "type": "string"
+        },
+        "timeAtResidenceYears": {
+          "display": "Time at Residence (Years)",
+          "minimum": 0,
+          "type": "number"
+        },
+        "unitNumber": {
+          "display": "Unit Number",
+          "type": "string"
+        },
+        "zipCode": {
+          "display": "Zip Code",
+          "pattern": "^\\d{5}(?:-\\d{4})?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "addressType",
+        "addressLine1",
+        "city",
+        "state",
+        "zipCode",
+        "country"
+      ]
+    },
+    "emailAddress": {
+      "display": "Email Address",
+      "format": "email",
+      "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+      "type": "string"
+    },
+    "phoneNumber": {
+      "display": "Phone Number",
+      "pattern": "^\\(\\d{3}\\) \\d{3}-\\d{4}$",
+      "type": "string"
+    },
+    "socialSecurityNumber": {
+      "display": "Social Security Number",
+      "pattern": "^\\d{3}-\\d{2}-\\d{4}$",
+      "type": "string"
+    },
+    "dateOfBirth": {
+      "display": "Date of Birth",
+      "format": "date",
+      "type": "string"
+    },
+    "maritalStatus": {
+      "display": "Marital Status",
+      "type": "string",
+      "enum": ["Single", "Married", "Divorced", "Widowed"]
+    },
+    "citizenshipStatus": {
+      "display": "Citizenship Status",
+      "type": "string",
+      "enum": [
+        "US Citizen",
+        "Permanent Resident",
+        "Non-Permanent Resident",
+        "Foreign National"
+      ]
+    },
+    "veteran": {
+      "display": "Veteran",
+      "type": "boolean"
+    },
+    "contactDetails": {
+      "display": "Contact Details",
+      "type": "object",
+      "properties": {
+        "cellPhoneNumber": {
+          "$ref": "#/definitions/phoneNumber"
+        },
+        "emailAddress": {
+          "$ref": "#/definitions/emailAddress"
+        },
+        "homePhoneNumber": {
+          "$ref": "#/definitions/phoneNumber"
+        },
+        "workPhoneNumber": {
+          "$ref": "#/definitions/phoneNumber"
+        }
+      },
+      "required": ["homePhoneNumber", "emailAddress"]
+    }
+  },
+  "properties": {
+    "addressHistory": {
+      "display": "Address History",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/address"
+      }
+    },
+    "citizenship": {
+      "display": "Citizenship",
+      "type": "object",
+      "properties": {
+        "citizenshipStatus": {
+          "type": "string",
+          "enum": [
+            "US Citizen",
+            "Permanent Resident",
+            "Non-Permanent Resident",
+            "Foreign National"
+          ]
+        },
+        "veteran": {
+          "type": "boolean"
+        }
+      }
+    },
+    "contactDetails": {
+      "display": "Contact Details",
+      "type": "object",
+      "properties": {
+        "cellPhoneNumber": {
+          "$ref": "#/definitions/phoneNumber"
+        },
+        "emailAddress": {
+          "format": "email",
+          "type": "string"
+        },
+        "homePhoneNumber": {
+          "$ref": "#/definitions/phoneNumber"
+        },
+        "workPhoneNumber": {
+          "$ref": "#/definitions/phoneNumber"
+        }
+      },
+      "required": ["homePhoneNumber", "emailAddress"]
+    },
+    "primary": {
+      "type": "object",
+      "properties": {
+        "agesOfDependents": {
+          "type": "array",
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "dateOfBirth": {
+          "format": "date",
+          "type": "string"
+        },
+        "firstName": {
+          "type": "string"
+        },
+        "joinedToBorrower": {
+          "type": "boolean"
+        },
+        "lastName": {
+          "type": "string"
+        },
+        "maritalStatus": {
+          "type": "string",
+          "enum": ["Single", "Married", "Divorced", "Widowed"]
+        },
+        "middleName": {
+          "type": "string"
+        },
+        "numberOfDependents": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "socialSecurityNumber": {
+          "pattern": "^\\d{3}-\\d{2}-\\d{4}$",
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "firstName",
+        "lastName",
+        "socialSecurityNumber",
+        "dateOfBirth"
+      ]
+    }
+  }
+}

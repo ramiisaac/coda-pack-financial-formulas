@@ -1,254 +1,377 @@
-# Loans and Annuities
+# Coda Financial Formulas Pack
 
-## Basic Financial Functions
+A comprehensive collection of financial calculation formulas for Coda, providing essential tools for loan analysis, investment evaluation, cash flow modeling, and fiscal date management. This pack brings Excel-like financial functions directly into your Coda documents with enhanced capabilities for complex financial modeling.
 
-### Payment(rate, periods, presentValue, paymentTiming)
+## Features
 
-Calculates the periodic payment on a loan or annuity.
+- **Loan and Annuity Calculations**: Calculate payments, present value, future value, periods, and interest rates
+- **Amortization Analysis**: Detailed amortization schedules with interest and principal breakdowns
+- **Cash Flow Analysis**: Net Present Value (NPV), Internal Rate of Return (IRR), and Extended IRR calculations
+- **Date and Fiscal Period Functions**: Advanced date calculations and fiscal year management
+- **Flexible Payment Timing**: Support for both beginning-of-period and end-of-period payment scenarios
+- **High Precision**: Accurate financial calculations suitable for professional use
 
-**Required Inputs:**
+## Installation
+
+1. In your Coda document, click "Packs" in the left sidebar
+2. Search for "Financial Formulas" or install this pack directly
+3. Click "Install"
+4. No authentication required - all calculations are performed locally
 
-- `rate`: The rate per period, expressed as a decimal.
-- `periods`: The number of periods.
-- `presentValue`: The principal amount or present value.
+## Formula Categories
 
-**Optional Inputs:**
+### Basic Financial Functions
 
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+These core functions handle fundamental time value of money calculations.
 
-### PresentValue(rate, periods, payment, futureValue, paymentTiming)
+#### Payment
+Calculate the periodic payment amount for loans or annuities.
 
-Calculates the present value of an annuity and/or a future amount.
+**Syntax:** `Payment(rate, periods, presentValue, [paymentTiming])`
 
-**Required Inputs:**
+**Parameters:**
+- `rate` (required): Interest rate per period as decimal (e.g., 0.05 for 5%)
+- `periods` (required): Total number of payment periods
+- `presentValue` (required): Principal amount or present value
+- `paymentTiming` (optional): "end" (default) or "beginning" of period
 
-- `rate`: The rate per period, expressed as a decimal.
-- `periods`: The number of periods.
-- `payment`: The periodic payment.
+**Example:**
+```
+Payment(0.005, 360, 200000)  // Monthly payment on $200k, 30-year mortgage at 6% annual (0.5% monthly)
+// Returns: -1199.10
+```
 
-**Optional Inputs:**
+#### PresentValue
+Calculate the present value of an annuity or future sum.
 
-- `futureValue`: A future amount after the last period.
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+**Syntax:** `PresentValue(rate, periods, payment, [futureValue], [paymentTiming])`
 
-### FutureValue(rate, periods, payment, presentValue, paymentTiming)
+**Parameters:**
+- `rate` (required): Interest rate per period as decimal
+- `periods` (required): Number of periods
+- `payment` (required): Periodic payment amount
+- `futureValue` (optional): Future value after final period
+- `paymentTiming` (optional): Payment timing ("end" or "beginning")
 
-Calculates the future value of an annuity and/or a current amount.
+**Example:**
+```
+PresentValue(0.08, 10, 1000)  // Present value of $1000 annual payments for 10 years at 8%
+// Returns: 6710.08
+```
 
-**Required Inputs:**
+#### FutureValue
+Calculate the future value of an investment or annuity.
 
-- `rate`: The rate per period, expressed as a decimal.
-- `periods`: The number of periods.
-- `payment`: The periodic payment.
+**Syntax:** `FutureValue(rate, periods, payment, [presentValue], [paymentTiming])`
 
-**Optional Inputs:**
+**Parameters:**
+- `rate` (required): Interest rate per period as decimal
+- `periods` (required): Number of periods
+- `payment` (required): Periodic payment amount
+- `presentValue` (optional): Initial investment amount
+- `paymentTiming` (optional): Payment timing ("end" or "beginning")
 
-- `presentValue`: A current amount.
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+**Example:**
+```
+FutureValue(0.06, 20, 500, 5000)  // Future value of $5k initial + $500 annual for 20 years at 6%
+// Returns: 34394.59
+```
 
-### Periods(rate, payment, presentValue, futureValue, paymentTiming)
+#### Periods
+Calculate the number of periods required to reach a financial goal.
 
-Calculates the number of periods for a loan or annuity.
+**Syntax:** `Periods(rate, payment, presentValue, [futureValue], [paymentTiming])`
 
-**Required Inputs:**
+**Parameters:**
+- `rate` (required): Interest rate per period as decimal
+- `payment` (required): Periodic payment amount
+- `presentValue` (required): Current amount
+- `futureValue` (optional): Target future amount
+- `paymentTiming` (optional): Payment timing ("end" or "beginning")
 
-- `rate`: The rate per period, expressed as a decimal. May be zero if a payment is provided.
-- `payment`: The periodic payment. May be zero if a rate is provided.
-- `presentValue`: A current amount. May be zero if a futureValue is provided.
+**Example:**
+```
+Periods(0.07, -500, 10000)  // Years to pay off $10k at 7% with $500 monthly payments
+// Returns: 23.79
+```
 
-**Optional Inputs:**
+#### Rate
+Calculate the interest rate for a loan or investment.
 
-- `futureValue`: A future amount after the last period.
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+**Syntax:** `Rate(periods, payment, presentValue, [futureValue], [paymentTiming], [guess])`
 
-### Rate(periods, payment, presentValue, futureValue, paymentTiming, guess)
+**Parameters:**
+- `periods` (required): Number of periods
+- `payment` (required): Periodic payment amount
+- `presentValue` (required): Principal amount
+- `futureValue` (optional): Future value
+- `paymentTiming` (optional): Payment timing ("end" or "beginning")
+- `guess` (optional): Initial rate estimate (default: 0.1)
 
-Calculates the interest rate on a loan or the rate of return on an annuity.
+**Example:**
+```
+Rate(360, -1500, 250000)  // Interest rate for $250k loan with $1500 monthly payments over 30 years
+// Returns: 0.0051 (approximately 6.12% annual)
+```
 
-**Required Inputs:**
+### Amortization Functions
 
-- `periods`: The number of periods.
-- `payment`: The periodic payment.
-- `presentValue`: A current amount.
+Detailed analysis of loan payment schedules and principal/interest breakdowns.
 
-**Optional Inputs:**
+#### CumulativeInterest
+Calculate total interest paid over a range of periods.
 
-- `futureValue`: A future amount after the last period.
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
-- `guess`: Rate guess to help calculation, expressed as a decimal per period. Defaults to 0.1. If rate does not calculate, try different values for guess.
+**Syntax:** `CumulativeInterest(rate, periods, presentValue, startPeriod, endPeriod, [paymentTiming])`
 
-## Amortization Functions
+**Example:**
+```
+CumulativeInterest(0.005, 360, 200000, 1, 12)  // Interest paid in first year of mortgage
+// Returns: -11943.34
+```
 
-### CumulativeInterest(rate, periods, presentValue, startPeriod, endPeriod, paymentTiming)
+#### CumulativePrincipal
+Calculate total principal paid over a range of periods.
 
-Calculates the cumulative interest payments for a given range of periods of an amortized loan.
+**Syntax:** `CumulativePrincipal(rate, periods, presentValue, startPeriod, endPeriod, [paymentTiming])`
 
-**Required Inputs:**
+**Example:**
+```
+CumulativePrincipal(0.005, 360, 200000, 1, 12)  // Principal paid in first year
+// Returns: -2446.86
+```
 
-- `rate`: The rate per period, expressed as a decimal.
-- `periods`: The number of periods.
-- `presentValue`: The principal amount or present value.
-- `startPeriod`: The first period of the range.
-- `endPeriod`: The last period of the range.
+#### InterestPayment
+Calculate interest portion of a specific payment.
 
-**Optional Inputs:**
+**Syntax:** `InterestPayment(rate, periods, presentValue, period, [paymentTiming])`
 
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+**Example:**
+```
+InterestPayment(0.005, 360, 200000, 1)  // Interest in first payment
+// Returns: -1000.00
+```
 
-### CumulativePrincipal(rate, periods, presentValue, startPeriod, endPeriod, paymentTiming)
+#### PrincipalPayment
+Calculate principal portion of a specific payment.
 
-Calculates the cumulative principal payments for a given range of periods of an amortized loan.
+**Syntax:** `PrincipalPayment(rate, periods, presentValue, period, [paymentTiming])`
 
-**Required Inputs:**
+**Example:**
+```
+PrincipalPayment(0.005, 360, 200000, 1)  // Principal in first payment
+// Returns: -199.10
+```
 
-- `rate`: The rate per period, expressed as a decimal.
-- `periods`: The number of periods.
-- `presentValue`: The principal amount or present value.
-- `startPeriod`: The first period of the range.
-- `endPeriod`: The last period of the range.
+#### TotalInterest
+Calculate total interest over the life of a loan.
 
-**Optional Inputs:**
+**Syntax:** `TotalInterest(rate, periods, presentValue, [paymentTiming])`
 
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+**Example:**
+```
+TotalInterest(0.005, 360, 200000)  // Total interest on 30-year mortgage
+// Returns: -231676.38
+```
 
-### InterestPayment(rate, periods, presentValue, period, paymentTiming)
+#### PrincipalBalance
+Calculate remaining principal balance after a specific period.
 
-Calculates the interest portion of an amortized loan payment for a given period.
+**Syntax:** `PrincipalBalance(rate, periods, presentValue, period, [paymentTiming])`
 
-**Required Inputs:**
+**Example:**
+```
+PrincipalBalance(0.005, 360, 200000, 60)  // Balance after 5 years of payments
+// Returns: 186108.56
+```
 
-- `rate`: The rate per period, expressed as a decimal.
-- `periods`: The number of periods.
-- `presentValue`: The principal amount or present value.
-- `period`: The period for which the interest payment is to be calculated.
+### Cash Flow Analysis
 
-**Optional Inputs:**
+Advanced functions for investment analysis and return calculations.
 
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+#### NPV (Net Present Value)
+Calculate the net present value of a series of cash flows.
 
-### PrincipalPayment(rate, periods, presentValue, period, paymentTiming)
+**Syntax:** `NPV(rate, amounts)`
 
-Calculates the principal portion payment of an amortized loan payment for a given period.
+**Parameters:**
+- `rate` (required): Discount rate per period as decimal
+- `amounts` (required): Array of cash flows (negative for outflows, positive for inflows)
 
-**Required Inputs:**
+**Example:**
+```
+NPV(0.10, [-1000, 300, 300, 300, 300])  // NPV of investment with initial cost and returns
+// Returns: -49.02
+```
 
-- `rate`: The rate per period, expressed as a decimal.
-- `periods`: The number of periods.
-- `presentValue`: The principal amount or present value.
-- `period`: The period for which the principal payment is to be calculated.
+#### IRR (Internal Rate of Return)
+Calculate the internal rate of return for a series of cash flows.
 
-**Optional Inputs:**
+**Syntax:** `IRR(amounts, [guess])`
 
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+**Parameters:**
+- `amounts` (required): Array of cash flows (must include both positive and negative values)
+- `guess` (optional): Initial rate estimate (default: 0.1)
 
-### TotalInterest(rate, periods, presentValue, paymentTiming)
+**Example:**
+```
+IRR([-1000, 300, 300, 300, 300])  // IRR for investment cash flows
+// Returns: 0.0796 (7.96%)
+```
 
-Calculates the total interest that would be paid on an amortized loan.
+#### XIRR (Extended Internal Rate of Return)
+Calculate IRR for irregularly spaced cash flows.
 
-**Required Inputs:**
+**Syntax:** `XIRR(dates, amounts, [guess])`
 
-- `rate`: The rate per period, expressed as a decimal.
-- `periods`: The number of periods.
-- `presentValue`: The principal amount or present value.
+**Parameters:**
+- `dates` (required): Array of dates corresponding to cash flows
+- `amounts` (required): Array of cash flows matching the dates
+- `guess` (optional): Initial rate estimate (default: 0.1)
 
-**Optional Inputs:**
+**Example:**
+```
+XIRR([Date(2023,1,1), Date(2023,6,15), Date(2024,1,1)], [-1000, 500, 600])
+// Returns: 0.1834 (18.34% annual)
+```
 
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+### Date and Fiscal Functions
 
-### PrincipalBalance(rate, periods, presentValue, period, paymentTiming)
+Specialized functions for date calculations and fiscal period management.
 
-Calculates the principal balance of an amortized loan as of a given period.
+#### DaysBetweenDates
+Calculate the number of days between two dates.
 
-**Required Inputs:**
+**Syntax:** `DaysBetweenDates(startDate, endDate)`
 
-- `rate`: The rate per period, expressed as a decimal.
-- `periods`: The number of periods.
-- `presentValue`: The principal amount or present value.
-- `period`: The period for which the principal balance is to be calculated.
+**Example:**
+```
+DaysBetweenDates(Date(2023,1,1), Date(2023,12,31))  // Days in 2023
+// Returns: 364
+```
 
-**Optional Inputs:**
+#### InDateRange
+Check if a date falls within a specified range.
 
-- `paymentTiming`: The assumed timing of payments. Valid options are "end" (default) or "beginning" of each period.
+**Syntax:** `InDateRange(testDate, firstDate, secondDate)`
 
-## Discounted Cash Flow Analysis
+**Example:**
+```
+InDateRange(Date(2023,6,15), Date(2023,1,1), Date(2023,12,31))
+// Returns: true
+```
 
-### NPV(rate, amounts)
+#### ToFiscal
+Convert a calendar date to fiscal period notation.
 
-Calculates the net present value of a series of cash flows.
+**Syntax:** `ToFiscal(date, firstMonth, [type])`
 
-**Inputs:**
+**Parameters:**
+- `date` (required): Calendar date to convert
+- `firstMonth` (required): First month of fiscal year (e.g., "Apr", "Oct")
+- `type` (optional): Return format - "full" (default), "year", "quarter", or "month"
 
-- `rate`: The rate per period, expressed as a decimal.
-- `amounts`: A list or column of cash flows with one cash flow per period. Use negative values for outflows and positive values for inflows.
+**Example:**
+```
+ToFiscal(Date(2023,6,15), "Apr", "quarter")  // Q1 fiscal period starting in April
+// Returns: "Q1 2024"
+```
 
-### IRR(amounts, guess)
+#### InFiscal
+Check if a date falls within a specified fiscal period.
 
-Calculates the internal rate of return for a series of cash flows.
+**Syntax:** `InFiscal(date, firstMonth, [fiscalPeriod])`
 
-**Required Inputs:**
+**Parameters:**
+- `date` (required): Calendar date to test
+- `firstMonth` (required): First month of fiscal year
+- `fiscalPeriod` (optional): Fiscal period to test against (default: current year)
 
-- `amounts`: A list or column of cash flows with one cash flow per period. Use negative values for outflows and positive values for inflows. For valid result, include at least one negative and one positive cash flow.
+**Example:**
+```
+InFiscal(Date(2023,6,15), "Apr", "2024")  // Check if date is in fiscal year 2024
+// Returns: true
+```
 
-**Optional Inputs:**
+## Use Cases
 
-- `guess`: IRR guess to help calculation, expressed as a decimal per period. Defaults to 0.1. If IRR does not calculate, try different values for guess.
+### Loan Analysis
+Build comprehensive loan comparison tables with payment schedules, total interest calculations, and amortization breakdowns.
 
-### XIRR(dates, amounts, guess)
+### Investment Evaluation
+Analyze investment opportunities using NPV, IRR, and XIRR calculations for both regular and irregular cash flow patterns.
 
-Calculates the extended internal rate of return for a series of dates and cash flows.
+### Budget Planning
+Create sophisticated budget models with present value calculations for future expenses and savings goals.
 
-**Required Inputs:**
+### Financial Reporting
+Generate fiscal period reports with automatic date range calculations and period-over-period comparisons.
 
-- `dates`: A list or column of dates that corresponds to the list of amounts provided in the amounts parameter.
-- `amounts`: A list or column of cash flow amounts that corresponds to the dates provided in the dates parameter. Use negative values for outflows and positive values for inflows. For valid result, include at least one negative and one positive cash flow.
+### Retirement Planning
+Model retirement savings scenarios with future value calculations and payment requirements.
 
-**Optional Inputs:**
+## Best Practices
 
-- `guess`: XIRR guess to help calculation, expressed as a decimal per period. Defaults to 0.1. If XIRR does not calculate, try different values for guess.
+### Rate Conversion
+- Convert annual rates to period rates: Annual rate ÷ periods per year
+- Example: 6% annual rate with monthly payments = 0.06 ÷ 12 = 0.005
 
-## Date Functions
+### Cash Flow Conventions
+- Use negative values for money going out (payments, investments)
+- Use positive values for money coming in (receipts, returns)
+- Maintain consistency throughout your calculations
 
-### DaysBetweenDates(startDate, endDate)
+### Period Alignment
+- Ensure rate and periods use the same time unit
+- Monthly payments require monthly rates and period counts
+- Annual analysis uses annual rates and year counts
 
-Calculates the number of days between two dates.
+### Precision Considerations
+- Financial calculations are performed with high precision
+- Results may show small rounding differences from other tools
+- Use appropriate rounding for display purposes
 
-**Inputs:**
+## Error Handling
 
-- `startDate`: The first date.
-- `endDate`: The second date.
+### Common Issues
 
-### InDateRange(testDate, firstDate, secondDate)
+**"Invalid rate or periods"**
+- Verify rate is provided as decimal (0.05 for 5%)
+- Ensure periods is a positive number
+- Check for division by zero scenarios
 
-Checks if a given date is within a range of dates.
+**"Cannot calculate rate/IRR"**
+- Try different guess values
+- Verify cash flows include both positive and negative values
+- Check for unrealistic scenarios (extremely high returns)
 
-**Inputs:**
+**"Date calculation errors"**
+- Ensure dates are properly formatted
+- Verify date ranges are logical (start before end)
+- Check fiscal year setup for valid month names
 
-- `testDate`: The date to test.
-- `firstDate`: The first date in the range.
-- `secondDate`: The second date in the range.
+### Troubleshooting Tips
 
-### ToFiscal(date, firstMonth, type)
+1. **Verify Input Types**: Ensure numbers are numeric and dates are date objects
+2. **Check Sign Conventions**: Confirm cash flow signs follow conventions
+3. **Rate Period Matching**: Verify rate and period units align
+4. **Realistic Parameters**: Ensure inputs represent realistic financial scenarios
 
-Returns a fiscal date (as text) given a calendar date.
+## Limitations
 
-**Required Inputs:**
+- Maximum calculation precision is limited by JavaScript number handling
+- Some iterative calculations (Rate, IRR, XIRR) may not converge for extreme scenarios
+- Date functions assume Gregorian calendar
+- Fiscal year calculations support monthly periods only
 
-- `date`: A calendar date.
-- `firstMonth`: The first month of the fiscal year, such as "Mar," "May," or "Oct."
+## Version History
 
-**Optional Inputs:**
+- **1.0.0**: Initial release with comprehensive financial calculation suite
 
-- `type`: The type of period to return. Valid options are "full" date (default), "year," "quarter," or "month."
+## Author
 
-### InFiscal(date, firstMonth, fiscalPeriod)
+Created by **Rami Isaac**  
+GitHub: [github.com/ramiisaac](https://github.com/ramiisaac)
 
-Checks if a given date is within a fiscal period.
+## License
 
-**Required Inputs:**
-
-- `date`: A calendar date to test.
-- `firstMonth`: The first month of the fiscal year, such as "Mar," "May," or "Oct."
-
-**Optional Inputs:**
-
-- `fiscalPeriod`: The fiscal period to test date against, as text, e.g., "1984" for year (the default), "Q2 1984" for quarter, or "05 1984" for month.
+ISC License

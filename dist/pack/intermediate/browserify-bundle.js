@@ -37,9 +37,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// node_modules/mersenne-twister/src/mersenne-twister.js
+// node_modules/.pnpm/mersenne-twister@1.1.0/node_modules/mersenne-twister/src/mersenne-twister.js
 var require_mersenne_twister = __commonJS({
-  "node_modules/mersenne-twister/src/mersenne-twister.js"(exports2, module2) {
+  "node_modules/.pnpm/mersenne-twister@1.1.0/node_modules/mersenne-twister/src/mersenne-twister.js"(exports2, module2) {
     init_crypto_shim();
     var MersenneTwister2 = /* @__PURE__ */ __name(function(seed) {
       if (seed == void 0) {
@@ -82,8 +82,7 @@ var require_mersenne_twister = __commonJS({
           this.mt[0] = this.mt[this.N - 1];
           i = 1;
         }
-        if (j >= key_length)
-          j = 0;
+        if (j >= key_length) j = 0;
       }
       for (k = this.N - 1; k; k--) {
         var s = this.mt[i - 1] ^ this.mt[i - 1] >>> 30;
@@ -143,7 +142,7 @@ var require_mersenne_twister = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/testing/injections/crypto_shim.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/testing/injections/crypto_shim.js
 function getRandomValues(abv) {
   var l = abv.length;
   while (l--) {
@@ -156,7 +155,7 @@ function randomFloat() {
 }
 var MersenneTwister, twister, crypto;
 var init_crypto_shim = __esm({
-  "node_modules/@codahq/packs-sdk/dist/testing/injections/crypto_shim.js"() {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/testing/injections/crypto_shim.js"() {
     MersenneTwister = require_mersenne_twister();
     twister = new MersenneTwister(Math.random() * Number.MAX_SAFE_INTEGER);
     __name(getRandomValues, "getRandomValues");
@@ -170,13 +169,13 @@ var init_crypto_shim = __esm({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/types.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/types.js
 var require_types = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/types.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/types.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.HttpStatusCode = exports2.SyncInterval = exports2.QuotaLimitType = exports2.FeatureSet = exports2.ReservedAuthenticationNames = exports2.TokenExchangeCredentialsLocation = exports2.PostSetupType = exports2.AuthenticationType = exports2.PackCategory = void 0;
+    exports2.HttpStatusCode = exports2.ScreenAnnotationType = exports2.KnowledgeToolSourceType = exports2.ToolType = exports2.SyncInterval = exports2.QuotaLimitType = exports2.FeatureSet = exports2.ReservedAuthenticationNames = exports2.TokenExchangeCredentialsLocation = exports2.PostSetupType = exports2.AuthenticationType = exports2.PackCategory = void 0;
     var PackCategory;
     (function(PackCategory2) {
       PackCategory2["CRM"] = "CRM";
@@ -252,6 +251,23 @@ var require_types = __commonJS({
       SyncInterval2["Hourly"] = "Hourly";
       SyncInterval2["EveryTenMinutes"] = "EveryTenMinutes";
     })(SyncInterval || (exports2.SyncInterval = SyncInterval = {}));
+    var ToolType;
+    (function(ToolType2) {
+      ToolType2["Pack"] = "Pack";
+      ToolType2["Knowledge"] = "Knowledge";
+      ToolType2["ScreenAnnotation"] = "ScreenAnnotation";
+      ToolType2["AssistantMessage"] = "AssistantMessage";
+    })(ToolType || (exports2.ToolType = ToolType = {}));
+    var KnowledgeToolSourceType;
+    (function(KnowledgeToolSourceType2) {
+      KnowledgeToolSourceType2["Global"] = "Global";
+      KnowledgeToolSourceType2["Pack"] = "Pack";
+    })(KnowledgeToolSourceType || (exports2.KnowledgeToolSourceType = KnowledgeToolSourceType = {}));
+    var ScreenAnnotationType;
+    (function(ScreenAnnotationType2) {
+      ScreenAnnotationType2["Rewrite"] = "Rewrite";
+      ScreenAnnotationType2["Guide"] = "Guide";
+    })(ScreenAnnotationType || (exports2.ScreenAnnotationType = ScreenAnnotationType = {}));
     var HttpStatusCode;
     (function(HttpStatusCode2) {
       HttpStatusCode2[HttpStatusCode2["Ok"] = 200] = "Ok";
@@ -282,13 +298,13 @@ var require_types = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/api_types.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/api_types.js
 var require_api_types = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/api_types.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/api_types.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.TableRole = exports2.OptionsType = exports2.PrecannedDateRange = exports2.InvocationSource = exports2.InvocationErrorType = exports2.PermissionSyncMode = exports2.ValidFetchMethods = exports2.NetworkConnection = exports2.ConnectionRequirement = exports2.ParameterTypeInputMap = exports2.ParameterType = exports2.fileArray = exports2.imageArray = exports2.htmlArray = exports2.dateArray = exports2.booleanArray = exports2.numberArray = exports2.stringArray = exports2.isArrayType = exports2.Type = void 0;
+    exports2.TableRole = exports2.OptionsType = exports2.FutureLiveDates = exports2.PastLiveDates = exports2.AllPrecannedDates = exports2.PrecannedDate = exports2.FromNowDateRanges = exports2.PastLiveDateRanges = exports2.UntilNowDateRanges = exports2.PrecannedDateRange = exports2.isSyncExecutionContext = exports2.InvocationSource = exports2.InvocationErrorType = exports2.PermissionSyncMode = exports2.ValidFetchMethods = exports2.NetworkConnection = exports2.ConnectionRequirement = exports2.ParameterTypeInputMap = exports2.ParameterType = exports2.fileArray = exports2.imageArray = exports2.htmlArray = exports2.dateArray = exports2.booleanArray = exports2.numberArray = exports2.stringArray = exports2.isArrayType = exports2.Type = void 0;
     var Type;
     (function(Type2) {
       Type2[Type2["string"] = 0] = "string";
@@ -300,6 +316,7 @@ var require_api_types = __commonJS({
       Type2[Type2["image"] = 6] = "image";
       Type2[Type2["file"] = 7] = "file";
       Type2[Type2["markdown"] = 8] = "markdown";
+      Type2[Type2["email"] = 9] = "email";
     })(Type || (exports2.Type = Type = {}));
     function isArrayType(obj) {
       return obj && obj.type === "array" && typeof obj.items === "number";
@@ -344,12 +361,15 @@ var require_api_types = __commonJS({
       ParameterType3["Image"] = "image";
       ParameterType3["File"] = "file";
       ParameterType3["Markdown"] = "markdown";
+      ParameterType3["Email"] = "email";
       ParameterType3["StringArray"] = "stringArray";
       ParameterType3["SparseStringArray"] = "sparseStringArray";
       ParameterType3["NumberArray"] = "numberArray";
       ParameterType3["SparseNumberArray"] = "sparseNumberArray";
       ParameterType3["BooleanArray"] = "booleanArray";
       ParameterType3["SparseBooleanArray"] = "sparseBooleanArray";
+      ParameterType3["EmailArray"] = "emailArray";
+      ParameterType3["SparseEmailArray"] = "sparseEmailArray";
       ParameterType3["DateArray"] = "dateArray";
       ParameterType3["SparseDateArray"] = "sparseDateArray";
       ParameterType3["HtmlArray"] = "htmlArray`";
@@ -370,6 +390,7 @@ var require_api_types = __commonJS({
       [ParameterType2.Image]: Type.image,
       [ParameterType2.File]: Type.file,
       [ParameterType2.Markdown]: Type.markdown,
+      [ParameterType2.Email]: Type.email,
       [ParameterType2.StringArray]: { type: "array", items: Type.string },
       [ParameterType2.NumberArray]: { type: "array", items: Type.number },
       [ParameterType2.BooleanArray]: { type: "array", items: Type.boolean },
@@ -378,6 +399,7 @@ var require_api_types = __commonJS({
       [ParameterType2.ImageArray]: { type: "array", items: Type.image },
       [ParameterType2.FileArray]: { type: "array", items: Type.file },
       [ParameterType2.MarkdownArray]: { type: "array", items: Type.markdown },
+      [ParameterType2.EmailArray]: { type: "array", items: Type.email },
       [ParameterType2.SparseStringArray]: { type: "array", items: Type.string, allowEmpty: true },
       [ParameterType2.SparseNumberArray]: { type: "array", items: Type.number, allowEmpty: true },
       [ParameterType2.SparseBooleanArray]: { type: "array", items: Type.boolean, allowEmpty: true },
@@ -385,7 +407,8 @@ var require_api_types = __commonJS({
       [ParameterType2.SparseHtmlArray]: { type: "array", items: Type.html, allowEmpty: true },
       [ParameterType2.SparseImageArray]: { type: "array", items: Type.image, allowEmpty: true },
       [ParameterType2.SparseFileArray]: { type: "array", items: Type.file, allowEmpty: true },
-      [ParameterType2.SparseMarkdownArray]: { type: "array", items: Type.markdown, allowEmpty: true }
+      [ParameterType2.SparseMarkdownArray]: { type: "array", items: Type.markdown, allowEmpty: true },
+      [ParameterType2.SparseEmailArray]: { type: "array", items: Type.email, allowEmpty: true }
     };
     var ConnectionRequirement;
     (function(ConnectionRequirement2) {
@@ -419,6 +442,11 @@ var require_api_types = __commonJS({
       InvocationSource2["Doc"] = "Doc";
       InvocationSource2["NativeIntegration"] = "NativeIntegration";
     })(InvocationSource || (exports2.InvocationSource = InvocationSource = {}));
+    function isSyncExecutionContext(context) {
+      return context.hasOwnProperty("sync") && context.hasOwnProperty("syncStateService");
+    }
+    __name(isSyncExecutionContext, "isSyncExecutionContext");
+    exports2.isSyncExecutionContext = isSyncExecutionContext;
     var PrecannedDateRange;
     (function(PrecannedDateRange2) {
       PrecannedDateRange2["Yesterday"] = "yesterday";
@@ -453,6 +481,69 @@ var require_api_types = __commonJS({
       PrecannedDateRange2["NextYear"] = "next_year";
       PrecannedDateRange2["Everything"] = "everything";
     })(PrecannedDateRange || (exports2.PrecannedDateRange = PrecannedDateRange = {}));
+    exports2.UntilNowDateRanges = [
+      PrecannedDateRange.Today,
+      PrecannedDateRange.Last7Days,
+      PrecannedDateRange.Last30Days,
+      PrecannedDateRange.Last90Days,
+      PrecannedDateRange.Last180Days,
+      PrecannedDateRange.Last365Days,
+      PrecannedDateRange.YearToDate
+    ];
+    exports2.PastLiveDateRanges = [
+      ...exports2.UntilNowDateRanges,
+      PrecannedDateRange.Yesterday,
+      PrecannedDateRange.LastWeek,
+      PrecannedDateRange.LastMonth,
+      PrecannedDateRange.LastYear,
+      PrecannedDateRange.ThisWeek,
+      PrecannedDateRange.ThisMonth,
+      PrecannedDateRange.ThisYear,
+      PrecannedDateRange.Everything
+    ];
+    exports2.FromNowDateRanges = [
+      PrecannedDateRange.Today,
+      PrecannedDateRange.Next7Days,
+      PrecannedDateRange.Next30Days,
+      PrecannedDateRange.Next90Days,
+      PrecannedDateRange.Next180Days,
+      PrecannedDateRange.Next365Days
+    ];
+    var PrecannedDate;
+    (function(PrecannedDate2) {
+      PrecannedDate2["Today"] = "today";
+      PrecannedDate2["Yesterday"] = "yesterday";
+      PrecannedDate2["Tomorrow"] = "tomorrow";
+      PrecannedDate2["DaysAgo7"] = "7_days_ago";
+      PrecannedDate2["DaysAgo30"] = "30_days_ago";
+      PrecannedDate2["DaysAgo90"] = "90_days_ago";
+      PrecannedDate2["DaysAgo180"] = "180_days_ago";
+      PrecannedDate2["DaysAgo365"] = "365_days_ago";
+      PrecannedDate2["DaysAhead7"] = "7_days_ahead";
+      PrecannedDate2["DaysAhead30"] = "30_days_ahead";
+      PrecannedDate2["DaysAhead90"] = "90_days_ahead";
+      PrecannedDate2["DaysAhead180"] = "180_days_ahead";
+      PrecannedDate2["DaysAhead365"] = "365_days_ahead";
+    })(PrecannedDate || (exports2.PrecannedDate = PrecannedDate = {}));
+    exports2.AllPrecannedDates = Object.values(PrecannedDate);
+    exports2.PastLiveDates = [
+      PrecannedDate.Today,
+      PrecannedDate.Yesterday,
+      PrecannedDate.DaysAgo7,
+      PrecannedDate.DaysAgo30,
+      PrecannedDate.DaysAgo90,
+      PrecannedDate.DaysAgo180,
+      PrecannedDate.DaysAgo365
+    ];
+    exports2.FutureLiveDates = [
+      PrecannedDate.Today,
+      PrecannedDate.Tomorrow,
+      PrecannedDate.DaysAhead7,
+      PrecannedDate.DaysAhead30,
+      PrecannedDate.DaysAhead90,
+      PrecannedDate.DaysAhead180,
+      PrecannedDate.DaysAhead365
+    ];
     var OptionsType;
     (function(OptionsType2) {
       OptionsType2["Dynamic"] = "__coda_dynamic__";
@@ -465,9 +556,9 @@ var require_api_types = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/helpers/ensure.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/ensure.js
 var require_ensure = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/helpers/ensure.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/ensure.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -512,9 +603,9 @@ var require_ensure = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/helpers/object_utils.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/object_utils.js
 var require_object_utils = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/helpers/object_utils.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/object_utils.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -555,9 +646,9 @@ var require_object_utils = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/helpers/migration.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/migration.js
 var require_migration = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/helpers/migration.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/migration.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -611,11 +702,9 @@ var require_migration = __commonJS({
           userIdProperty,
           groupIdProperty,
           memberGroupIdProperty,
-          bodyTextProperty,
-          popularityRankProperty,
-          parentIdProperty,
           versionProperty,
           index,
+          parent,
           ...rest
         } = schema;
         (0, ensure_2.ensureNever)();
@@ -653,6 +742,10 @@ var require_migration = __commonJS({
       }
       get requireForUpdates() {
         return this._schema.requireForUpdates;
+      }
+      get titleProperty() {
+        var _a;
+        return (_a = this._schema.titleProperty) !== null && _a !== void 0 ? _a : this._schema.displayProperty;
       }
     };
     __name(_ObjectSchemaHelper, "ObjectSchemaHelper");
@@ -724,21 +817,17 @@ var require_migration = __commonJS({
   }
 });
 
-// node_modules/pascalcase/index.js
+// node_modules/.pnpm/pascalcase@1.0.0/node_modules/pascalcase/index.js
 var require_pascalcase = __commonJS({
-  "node_modules/pascalcase/index.js"(exports2, module2) {
+  "node_modules/.pnpm/pascalcase@1.0.0/node_modules/pascalcase/index.js"(exports2, module2) {
     init_crypto_shim();
     var titlecase = /* @__PURE__ */ __name((input) => input[0].toLocaleUpperCase() + input.slice(1), "titlecase");
     module2.exports = (value) => {
-      if (value === null || value === void 0)
-        return "";
-      if (typeof value.toString !== "function")
-        return "";
+      if (value === null || value === void 0) return "";
+      if (typeof value.toString !== "function") return "";
       let input = value.toString().trim();
-      if (input === "")
-        return "";
-      if (input.length === 1)
-        return input.toLocaleUpperCase();
+      if (input === "") return "";
+      if (input.length === 1) return input.toLocaleUpperCase();
       let match = input.match(/[a-zA-Z0-9]+/g);
       if (match) {
         return match.map((m) => titlecase(m)).join("");
@@ -748,16 +837,16 @@ var require_pascalcase = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/schema.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/schema.js
 var require_schema = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/schema.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/schema.js"(exports2) {
     "use strict";
     init_crypto_shim();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.throwOnDynamicSchemaWithJsOptionsFunction = exports2.withIdentity = exports2.makeReferenceSchemaFromObjectSchema = exports2.normalizeObjectSchema = exports2.normalizeSchema = exports2.normalizePropertyValuePathIntoSchemaPath = exports2.normalizeSchemaKeyPath = exports2.normalizeSchemaKey = exports2.makeObjectSchema = exports2.makeSchema = exports2.generateSchema = exports2.maybeUnwrapArraySchema = exports2.maybeSchemaOptionsValue = exports2.unwrappedSchemaSupportsOptions = exports2.isArray = exports2.isObject = exports2.makeAttributionNode = exports2.AttributionNodeType = exports2.PermissionType = exports2.PrincipalType = exports2.IndexingStrategy = exports2.PropertyLabelValueTemplate = exports2.SimpleStringHintValueTypes = exports2.DurationUnit = exports2.ImageShapeStyle = exports2.ImageCornerStyle = exports2.ImageOutline = exports2.LinkDisplayType = exports2.EmailDisplayType = exports2.ScaleIconSet = exports2.CurrencyFormat = exports2.AutocompleteHintValueTypes = exports2.ObjectHintValueTypes = exports2.BooleanHintValueTypes = exports2.NumberHintValueTypes = exports2.StringHintValueTypes = exports2.ValueHintType = exports2.ValueType = void 0;
+    exports2.throwOnDynamicSchemaWithJsOptionsFunction = exports2.withIdentity = exports2.makeReferenceSchemaFromObjectSchema = exports2.normalizeObjectSchema = exports2.normalizeSchema = exports2.normalizePropertyValuePathIntoSchemaPath = exports2.isCustomIndexDefinition = exports2.isCategorizationIndexDefinition = exports2.normalizeSchemaKeyPath = exports2.normalizeSchemaKey = exports2.makeObjectSchema = exports2.makeSchema = exports2.generateSchema = exports2.maybeUnwrapArraySchema = exports2.maybeSchemaOptionsValue = exports2.unwrappedSchemaSupportsOptions = exports2.isArray = exports2.isObject = exports2.makeAttributionNode = exports2.AttributionNodeType = exports2.PermissionType = exports2.PrincipalType = exports2.LifecycleBehavior = exports2.PermissionsBehavior = exports2.ContentCategorizationType = exports2.IndexingStrategy = exports2.PropertyLabelValueTemplate = exports2.SimpleStringHintValueTypes = exports2.DurationUnit = exports2.ImageShapeStyle = exports2.ImageCornerStyle = exports2.ImageOutline = exports2.LinkDisplayType = exports2.EmailDisplayType = exports2.ScaleIconSet = exports2.CurrencyFormat = exports2.AutocompleteHintValueTypes = exports2.ObjectHintValueTypes = exports2.BooleanHintValueTypes = exports2.NumberHintValueTypes = exports2.StringHintValueTypes = exports2.ValueHintType = exports2.ValueType = void 0;
     var ensure_1 = require_ensure();
     var object_utils_1 = require_object_utils();
     var ensure_2 = require_ensure();
@@ -908,6 +997,21 @@ var require_schema = __commonJS({
       IndexingStrategy2["Standard"] = "standard";
       IndexingStrategy2["Raw"] = "raw";
     })(IndexingStrategy || (exports2.IndexingStrategy = IndexingStrategy = {}));
+    var ContentCategorizationType;
+    (function(ContentCategorizationType2) {
+      ContentCategorizationType2["Messaging"] = "Messaging";
+      ContentCategorizationType2["Document"] = "Document";
+      ContentCategorizationType2["Email"] = "Email";
+      ContentCategorizationType2["Comment"] = "Comment";
+    })(ContentCategorizationType || (exports2.ContentCategorizationType = ContentCategorizationType = {}));
+    var PermissionsBehavior;
+    (function(PermissionsBehavior2) {
+      PermissionsBehavior2["Inherit"] = "Inherit";
+    })(PermissionsBehavior || (exports2.PermissionsBehavior = PermissionsBehavior = {}));
+    var LifecycleBehavior;
+    (function(LifecycleBehavior2) {
+      LifecycleBehavior2["Inherit"] = "Inherit";
+    })(LifecycleBehavior || (exports2.LifecycleBehavior = LifecycleBehavior = {}));
     var PrincipalType;
     (function(PrincipalType2) {
       PrincipalType2["User"] = "user";
@@ -1097,16 +1201,72 @@ var require_schema = __commonJS({
       return normalizeSchemaPropertyIdentifier(value, normalizedProperties);
     }
     __name(normalizeIndexProperty, "normalizeIndexProperty");
+    function normalizeContentCategorization(value, normalizedProperties) {
+      switch (value.type) {
+        case ContentCategorizationType.Messaging:
+        case ContentCategorizationType.Document:
+        case ContentCategorizationType.Comment: {
+          const { type, ...rest } = value;
+          (0, ensure_3.ensureNever)();
+          return { type };
+        }
+        case ContentCategorizationType.Email: {
+          const { type, toProperty, fromProperty, subjectProperty, htmlBodyProperty, plainTextBodyProperty, ...rest } = value;
+          (0, ensure_3.ensureNever)();
+          return {
+            type,
+            toProperty: normalizeSchemaPropertyIdentifier(toProperty, normalizedProperties),
+            fromProperty: normalizeSchemaPropertyIdentifier(fromProperty, normalizedProperties),
+            subjectProperty: normalizeSchemaPropertyIdentifier(subjectProperty, normalizedProperties),
+            htmlBodyProperty: normalizeSchemaPropertyIdentifier(htmlBodyProperty, normalizedProperties),
+            plainTextBodyProperty: normalizeSchemaPropertyIdentifier(plainTextBodyProperty, normalizedProperties)
+          };
+        }
+        default:
+          return (0, ensure_5.ensureUnreachable)(value);
+      }
+    }
+    __name(normalizeContentCategorization, "normalizeContentCategorization");
+    function isCategorizationIndexDefinition(index) {
+      return "contentCategorization" in index;
+    }
+    __name(isCategorizationIndexDefinition, "isCategorizationIndexDefinition");
+    exports2.isCategorizationIndexDefinition = isCategorizationIndexDefinition;
+    function isCustomIndexDefinition(index) {
+      return "properties" in index;
+    }
+    __name(isCustomIndexDefinition, "isCustomIndexDefinition");
+    exports2.isCustomIndexDefinition = isCustomIndexDefinition;
     function normalizeIndexDefinition(index, normalizedProperties) {
-      const { properties, contextProperties, popularityRankProperty, ...rest } = index;
+      if (isCategorizationIndexDefinition(index)) {
+        const { contentCategorization, authorityNormProperty: authorityNormProperty2, popularityNormProperty: popularityNormProperty2, filterableProperties: filterableProperties2, ...rest2 } = index;
+        (0, ensure_3.ensureNever)();
+        return {
+          contentCategorization: normalizeContentCategorization(contentCategorization, normalizedProperties),
+          authorityNormProperty: authorityNormProperty2 ? normalizeSchemaPropertyIdentifier(authorityNormProperty2, normalizedProperties) : void 0,
+          popularityNormProperty: popularityNormProperty2 ? normalizeSchemaPropertyIdentifier(popularityNormProperty2, normalizedProperties) : void 0,
+          filterableProperties: filterableProperties2 === null || filterableProperties2 === void 0 ? void 0 : filterableProperties2.map((prop) => normalizeSchemaPropertyIdentifier(prop, normalizedProperties))
+        };
+      }
+      const { properties, contextProperties, authorityNormProperty, popularityNormProperty, filterableProperties, ...rest } = index;
       (0, ensure_3.ensureNever)();
       return {
         properties: properties.map((prop) => normalizeIndexProperty(prop, normalizedProperties)),
         contextProperties: contextProperties ? contextProperties.map((prop) => normalizeSchemaPropertyIdentifier(prop, normalizedProperties)) : void 0,
-        popularityRankProperty: popularityRankProperty ? normalizeSchemaPropertyIdentifier(popularityRankProperty, normalizedProperties) : void 0
+        authorityNormProperty: authorityNormProperty ? normalizeSchemaPropertyIdentifier(authorityNormProperty, normalizedProperties) : void 0,
+        popularityNormProperty: popularityNormProperty ? normalizeSchemaPropertyIdentifier(popularityNormProperty, normalizedProperties) : void 0,
+        filterableProperties: filterableProperties === null || filterableProperties === void 0 ? void 0 : filterableProperties.map((prop) => normalizeSchemaPropertyIdentifier(prop, normalizedProperties))
       };
     }
     __name(normalizeIndexDefinition, "normalizeIndexDefinition");
+    function normalizeParentDefinition(parent, normalizedProperties) {
+      return {
+        parentIdProperty: normalizeSchemaPropertyIdentifier(parent.parentIdProperty, normalizedProperties),
+        permissions: parent.permissions,
+        lifecycle: parent.lifecycle
+      };
+    }
+    __name(normalizeParentDefinition, "normalizeParentDefinition");
     function normalizePropertyValuePathIntoSchemaPath(propertyValue) {
       const normalizedValue = propertyValue.split(".").map((val) => {
         return val.replace(/\[(.*?)\]/, ".items");
@@ -1143,7 +1303,6 @@ var require_schema = __commonJS({
         id,
         identity,
         idProperty,
-        parentIdProperty,
         imageProperty,
         includeUnknownProperties,
         linkProperty,
@@ -1163,10 +1322,9 @@ var require_schema = __commonJS({
         userIdProperty,
         groupIdProperty,
         memberGroupIdProperty,
-        bodyTextProperty,
-        popularityRankProperty,
         versionProperty,
         index,
+        parent,
         ...rest
       } = schema;
       (0, ensure_3.ensureNever)();
@@ -1199,7 +1357,6 @@ var require_schema = __commonJS({
         id: id ? normalizeSchemaKey(id) : void 0,
         identity,
         idProperty: idProperty ? normalizeSchemaKey(idProperty) : void 0,
-        parentIdProperty: parentIdProperty ? normalizeSchemaKey(parentIdProperty) : void 0,
         imageProperty: imageProperty ? normalizeSchemaPropertyIdentifier(imageProperty, normalizedProperties) : void 0,
         includeUnknownProperties,
         linkProperty: linkProperty ? normalizeSchemaPropertyIdentifier(linkProperty, normalizedProperties) : void 0,
@@ -1216,10 +1373,9 @@ var require_schema = __commonJS({
         userIdProperty: userIdProperty ? normalizeSchemaPropertyIdentifier(userIdProperty, normalizedProperties) : void 0,
         groupIdProperty: groupIdProperty ? normalizeSchemaPropertyIdentifier(groupIdProperty, normalizedProperties) : void 0,
         memberGroupIdProperty: memberGroupIdProperty ? normalizeSchemaPropertyIdentifier(memberGroupIdProperty, normalizedProperties) : void 0,
-        bodyTextProperty: bodyTextProperty ? normalizeSchemaPropertyIdentifier(bodyTextProperty, normalizedProperties) : void 0,
-        popularityRankProperty: popularityRankProperty ? normalizeSchemaPropertyIdentifier(popularityRankProperty, normalizedProperties) : void 0,
         versionProperty: versionProperty ? normalizeSchemaPropertyIdentifier(versionProperty, normalizedProperties) : void 0,
         index: index ? normalizeIndexDefinition(index, normalizedProperties) : void 0,
+        parent: parent ? normalizeParentDefinition(parent, normalizedProperties) : void 0,
         type: ValueType2.Object
       };
     }
@@ -1280,9 +1436,9 @@ var require_schema = __commonJS({
   }
 });
 
-// node_modules/clone/clone.js
+// node_modules/.pnpm/clone@2.1.2/node_modules/clone/clone.js
 var require_clone = __commonJS({
-  "node_modules/clone/clone.js"(exports2, module2) {
+  "node_modules/.pnpm/clone@2.1.2/node_modules/clone/clone.js"(exports2, module2) {
     init_crypto_shim();
     var clone = function() {
       "use strict";
@@ -1351,8 +1507,7 @@ var require_clone = __commonJS({
             child = [];
           } else if (clone2.__isRegExp(parent2)) {
             child = new RegExp(parent2.source, __getRegExpFlags(parent2));
-            if (parent2.lastIndex)
-              child.lastIndex = parent2.lastIndex;
+            if (parent2.lastIndex) child.lastIndex = parent2.lastIndex;
           } else if (clone2.__isDate(parent2)) {
             child = new Date(parent2.getTime());
           } else if (useBuffer && Buffer.isBuffer(parent2)) {
@@ -1471,12 +1626,9 @@ var require_clone = __commonJS({
       clone2.__isRegExp = __isRegExp;
       function __getRegExpFlags(re) {
         var flags = "";
-        if (re.global)
-          flags += "g";
-        if (re.ignoreCase)
-          flags += "i";
-        if (re.multiline)
-          flags += "m";
+        if (re.global) flags += "g";
+        if (re.ignoreCase) flags += "i";
+        if (re.multiline) flags += "m";
         return flags;
       }
       __name(__getRegExpFlags, "__getRegExpFlags");
@@ -1489,804 +1641,26 @@ var require_clone = __commonJS({
   }
 });
 
-// node_modules/es-errors/index.js
-var require_es_errors = __commonJS({
-  "node_modules/es-errors/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    module2.exports = Error;
-  }
-});
-
-// node_modules/es-errors/eval.js
-var require_eval = __commonJS({
-  "node_modules/es-errors/eval.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    module2.exports = EvalError;
-  }
-});
-
-// node_modules/es-errors/range.js
-var require_range = __commonJS({
-  "node_modules/es-errors/range.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    module2.exports = RangeError;
-  }
-});
-
-// node_modules/es-errors/ref.js
-var require_ref = __commonJS({
-  "node_modules/es-errors/ref.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    module2.exports = ReferenceError;
-  }
-});
-
-// node_modules/es-errors/syntax.js
-var require_syntax = __commonJS({
-  "node_modules/es-errors/syntax.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    module2.exports = SyntaxError;
-  }
-});
-
-// node_modules/es-errors/type.js
+// node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/type.js
 var require_type = __commonJS({
-  "node_modules/es-errors/type.js"(exports2, module2) {
+  "node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/type.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
     module2.exports = TypeError;
   }
 });
 
-// node_modules/es-errors/uri.js
-var require_uri = __commonJS({
-  "node_modules/es-errors/uri.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    module2.exports = URIError;
-  }
-});
-
-// node_modules/has-symbols/shams.js
-var require_shams = __commonJS({
-  "node_modules/has-symbols/shams.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    module2.exports = /* @__PURE__ */ __name(function hasSymbols() {
-      if (typeof Symbol !== "function" || typeof Object.getOwnPropertySymbols !== "function") {
-        return false;
-      }
-      if (typeof Symbol.iterator === "symbol") {
-        return true;
-      }
-      var obj = {};
-      var sym = Symbol("test");
-      var symObj = Object(sym);
-      if (typeof sym === "string") {
-        return false;
-      }
-      if (Object.prototype.toString.call(sym) !== "[object Symbol]") {
-        return false;
-      }
-      if (Object.prototype.toString.call(symObj) !== "[object Symbol]") {
-        return false;
-      }
-      var symVal = 42;
-      obj[sym] = symVal;
-      for (sym in obj) {
-        return false;
-      }
-      if (typeof Object.keys === "function" && Object.keys(obj).length !== 0) {
-        return false;
-      }
-      if (typeof Object.getOwnPropertyNames === "function" && Object.getOwnPropertyNames(obj).length !== 0) {
-        return false;
-      }
-      var syms = Object.getOwnPropertySymbols(obj);
-      if (syms.length !== 1 || syms[0] !== sym) {
-        return false;
-      }
-      if (!Object.prototype.propertyIsEnumerable.call(obj, sym)) {
-        return false;
-      }
-      if (typeof Object.getOwnPropertyDescriptor === "function") {
-        var descriptor = Object.getOwnPropertyDescriptor(obj, sym);
-        if (descriptor.value !== symVal || descriptor.enumerable !== true) {
-          return false;
-        }
-      }
-      return true;
-    }, "hasSymbols");
-  }
-});
-
-// node_modules/has-symbols/index.js
-var require_has_symbols = __commonJS({
-  "node_modules/has-symbols/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var origSymbol = typeof Symbol !== "undefined" && Symbol;
-    var hasSymbolSham = require_shams();
-    module2.exports = /* @__PURE__ */ __name(function hasNativeSymbols() {
-      if (typeof origSymbol !== "function") {
-        return false;
-      }
-      if (typeof Symbol !== "function") {
-        return false;
-      }
-      if (typeof origSymbol("foo") !== "symbol") {
-        return false;
-      }
-      if (typeof Symbol("bar") !== "symbol") {
-        return false;
-      }
-      return hasSymbolSham();
-    }, "hasNativeSymbols");
-  }
-});
-
-// node_modules/has-proto/index.js
-var require_has_proto = __commonJS({
-  "node_modules/has-proto/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var test = {
-      __proto__: null,
-      foo: {}
-    };
-    var $Object = Object;
-    module2.exports = /* @__PURE__ */ __name(function hasProto() {
-      return { __proto__: test }.foo === test.foo && !(test instanceof $Object);
-    }, "hasProto");
-  }
-});
-
-// node_modules/function-bind/implementation.js
-var require_implementation = __commonJS({
-  "node_modules/function-bind/implementation.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var ERROR_MESSAGE = "Function.prototype.bind called on incompatible ";
-    var toStr = Object.prototype.toString;
-    var max = Math.max;
-    var funcType = "[object Function]";
-    var concatty = /* @__PURE__ */ __name(function concatty2(a, b) {
-      var arr = [];
-      for (var i = 0; i < a.length; i += 1) {
-        arr[i] = a[i];
-      }
-      for (var j = 0; j < b.length; j += 1) {
-        arr[j + a.length] = b[j];
-      }
-      return arr;
-    }, "concatty");
-    var slicy = /* @__PURE__ */ __name(function slicy2(arrLike, offset) {
-      var arr = [];
-      for (var i = offset || 0, j = 0; i < arrLike.length; i += 1, j += 1) {
-        arr[j] = arrLike[i];
-      }
-      return arr;
-    }, "slicy");
-    var joiny = /* @__PURE__ */ __name(function(arr, joiner) {
-      var str = "";
-      for (var i = 0; i < arr.length; i += 1) {
-        str += arr[i];
-        if (i + 1 < arr.length) {
-          str += joiner;
-        }
-      }
-      return str;
-    }, "joiny");
-    module2.exports = /* @__PURE__ */ __name(function bind(that) {
-      var target = this;
-      if (typeof target !== "function" || toStr.apply(target) !== funcType) {
-        throw new TypeError(ERROR_MESSAGE + target);
-      }
-      var args = slicy(arguments, 1);
-      var bound;
-      var binder = /* @__PURE__ */ __name(function() {
-        if (this instanceof bound) {
-          var result = target.apply(
-            this,
-            concatty(args, arguments)
-          );
-          if (Object(result) === result) {
-            return result;
-          }
-          return this;
-        }
-        return target.apply(
-          that,
-          concatty(args, arguments)
-        );
-      }, "binder");
-      var boundLength = max(0, target.length - args.length);
-      var boundArgs = [];
-      for (var i = 0; i < boundLength; i++) {
-        boundArgs[i] = "$" + i;
-      }
-      bound = Function("binder", "return function (" + joiny(boundArgs, ",") + "){ return binder.apply(this,arguments); }")(binder);
-      if (target.prototype) {
-        var Empty = /* @__PURE__ */ __name(function Empty2() {
-        }, "Empty");
-        Empty.prototype = target.prototype;
-        bound.prototype = new Empty();
-        Empty.prototype = null;
-      }
-      return bound;
-    }, "bind");
-  }
-});
-
-// node_modules/function-bind/index.js
-var require_function_bind = __commonJS({
-  "node_modules/function-bind/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var implementation = require_implementation();
-    module2.exports = Function.prototype.bind || implementation;
-  }
-});
-
-// node_modules/hasown/index.js
-var require_hasown = __commonJS({
-  "node_modules/hasown/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var call = Function.prototype.call;
-    var $hasOwn = Object.prototype.hasOwnProperty;
-    var bind = require_function_bind();
-    module2.exports = bind.call(call, $hasOwn);
-  }
-});
-
-// node_modules/get-intrinsic/index.js
-var require_get_intrinsic = __commonJS({
-  "node_modules/get-intrinsic/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var undefined2;
-    var $Error = require_es_errors();
-    var $EvalError = require_eval();
-    var $RangeError = require_range();
-    var $ReferenceError = require_ref();
-    var $SyntaxError = require_syntax();
-    var $TypeError = require_type();
-    var $URIError = require_uri();
-    var $Function = Function;
-    var getEvalledConstructor = /* @__PURE__ */ __name(function(expressionSyntax) {
-      try {
-        return $Function('"use strict"; return (' + expressionSyntax + ").constructor;")();
-      } catch (e) {
-      }
-    }, "getEvalledConstructor");
-    var $gOPD = Object.getOwnPropertyDescriptor;
-    if ($gOPD) {
-      try {
-        $gOPD({}, "");
-      } catch (e) {
-        $gOPD = null;
-      }
-    }
-    var throwTypeError = /* @__PURE__ */ __name(function() {
-      throw new $TypeError();
-    }, "throwTypeError");
-    var ThrowTypeError = $gOPD ? function() {
-      try {
-        arguments.callee;
-        return throwTypeError;
-      } catch (calleeThrows) {
-        try {
-          return $gOPD(arguments, "callee").get;
-        } catch (gOPDthrows) {
-          return throwTypeError;
-        }
-      }
-    }() : throwTypeError;
-    var hasSymbols = require_has_symbols()();
-    var hasProto = require_has_proto()();
-    var getProto = Object.getPrototypeOf || (hasProto ? function(x) {
-      return x.__proto__;
-    } : null);
-    var needsEval = {};
-    var TypedArray = typeof Uint8Array === "undefined" || !getProto ? undefined2 : getProto(Uint8Array);
-    var INTRINSICS = {
-      __proto__: null,
-      "%AggregateError%": typeof AggregateError === "undefined" ? undefined2 : AggregateError,
-      "%Array%": Array,
-      "%ArrayBuffer%": typeof ArrayBuffer === "undefined" ? undefined2 : ArrayBuffer,
-      "%ArrayIteratorPrototype%": hasSymbols && getProto ? getProto([][Symbol.iterator]()) : undefined2,
-      "%AsyncFromSyncIteratorPrototype%": undefined2,
-      "%AsyncFunction%": needsEval,
-      "%AsyncGenerator%": needsEval,
-      "%AsyncGeneratorFunction%": needsEval,
-      "%AsyncIteratorPrototype%": needsEval,
-      "%Atomics%": typeof Atomics === "undefined" ? undefined2 : Atomics,
-      "%BigInt%": typeof BigInt === "undefined" ? undefined2 : BigInt,
-      "%BigInt64Array%": typeof BigInt64Array === "undefined" ? undefined2 : BigInt64Array,
-      "%BigUint64Array%": typeof BigUint64Array === "undefined" ? undefined2 : BigUint64Array,
-      "%Boolean%": Boolean,
-      "%DataView%": typeof DataView === "undefined" ? undefined2 : DataView,
-      "%Date%": Date,
-      "%decodeURI%": decodeURI,
-      "%decodeURIComponent%": decodeURIComponent,
-      "%encodeURI%": encodeURI,
-      "%encodeURIComponent%": encodeURIComponent,
-      "%Error%": $Error,
-      "%eval%": eval,
-      // eslint-disable-line no-eval
-      "%EvalError%": $EvalError,
-      "%Float32Array%": typeof Float32Array === "undefined" ? undefined2 : Float32Array,
-      "%Float64Array%": typeof Float64Array === "undefined" ? undefined2 : Float64Array,
-      "%FinalizationRegistry%": typeof FinalizationRegistry === "undefined" ? undefined2 : FinalizationRegistry,
-      "%Function%": $Function,
-      "%GeneratorFunction%": needsEval,
-      "%Int8Array%": typeof Int8Array === "undefined" ? undefined2 : Int8Array,
-      "%Int16Array%": typeof Int16Array === "undefined" ? undefined2 : Int16Array,
-      "%Int32Array%": typeof Int32Array === "undefined" ? undefined2 : Int32Array,
-      "%isFinite%": isFinite,
-      "%isNaN%": isNaN,
-      "%IteratorPrototype%": hasSymbols && getProto ? getProto(getProto([][Symbol.iterator]())) : undefined2,
-      "%JSON%": typeof JSON === "object" ? JSON : undefined2,
-      "%Map%": typeof Map === "undefined" ? undefined2 : Map,
-      "%MapIteratorPrototype%": typeof Map === "undefined" || !hasSymbols || !getProto ? undefined2 : getProto((/* @__PURE__ */ new Map())[Symbol.iterator]()),
-      "%Math%": Math,
-      "%Number%": Number,
-      "%Object%": Object,
-      "%parseFloat%": parseFloat,
-      "%parseInt%": parseInt,
-      "%Promise%": typeof Promise === "undefined" ? undefined2 : Promise,
-      "%Proxy%": typeof Proxy === "undefined" ? undefined2 : Proxy,
-      "%RangeError%": $RangeError,
-      "%ReferenceError%": $ReferenceError,
-      "%Reflect%": typeof Reflect === "undefined" ? undefined2 : Reflect,
-      "%RegExp%": RegExp,
-      "%Set%": typeof Set === "undefined" ? undefined2 : Set,
-      "%SetIteratorPrototype%": typeof Set === "undefined" || !hasSymbols || !getProto ? undefined2 : getProto((/* @__PURE__ */ new Set())[Symbol.iterator]()),
-      "%SharedArrayBuffer%": typeof SharedArrayBuffer === "undefined" ? undefined2 : SharedArrayBuffer,
-      "%String%": String,
-      "%StringIteratorPrototype%": hasSymbols && getProto ? getProto(""[Symbol.iterator]()) : undefined2,
-      "%Symbol%": hasSymbols ? Symbol : undefined2,
-      "%SyntaxError%": $SyntaxError,
-      "%ThrowTypeError%": ThrowTypeError,
-      "%TypedArray%": TypedArray,
-      "%TypeError%": $TypeError,
-      "%Uint8Array%": typeof Uint8Array === "undefined" ? undefined2 : Uint8Array,
-      "%Uint8ClampedArray%": typeof Uint8ClampedArray === "undefined" ? undefined2 : Uint8ClampedArray,
-      "%Uint16Array%": typeof Uint16Array === "undefined" ? undefined2 : Uint16Array,
-      "%Uint32Array%": typeof Uint32Array === "undefined" ? undefined2 : Uint32Array,
-      "%URIError%": $URIError,
-      "%WeakMap%": typeof WeakMap === "undefined" ? undefined2 : WeakMap,
-      "%WeakRef%": typeof WeakRef === "undefined" ? undefined2 : WeakRef,
-      "%WeakSet%": typeof WeakSet === "undefined" ? undefined2 : WeakSet
-    };
-    if (getProto) {
-      try {
-        null.error;
-      } catch (e) {
-        errorProto = getProto(getProto(e));
-        INTRINSICS["%Error.prototype%"] = errorProto;
-      }
-    }
-    var errorProto;
-    var doEval = /* @__PURE__ */ __name(function doEval2(name) {
-      var value;
-      if (name === "%AsyncFunction%") {
-        value = getEvalledConstructor("async function () {}");
-      } else if (name === "%GeneratorFunction%") {
-        value = getEvalledConstructor("function* () {}");
-      } else if (name === "%AsyncGeneratorFunction%") {
-        value = getEvalledConstructor("async function* () {}");
-      } else if (name === "%AsyncGenerator%") {
-        var fn = doEval2("%AsyncGeneratorFunction%");
-        if (fn) {
-          value = fn.prototype;
-        }
-      } else if (name === "%AsyncIteratorPrototype%") {
-        var gen = doEval2("%AsyncGenerator%");
-        if (gen && getProto) {
-          value = getProto(gen.prototype);
-        }
-      }
-      INTRINSICS[name] = value;
-      return value;
-    }, "doEval");
-    var LEGACY_ALIASES = {
-      __proto__: null,
-      "%ArrayBufferPrototype%": ["ArrayBuffer", "prototype"],
-      "%ArrayPrototype%": ["Array", "prototype"],
-      "%ArrayProto_entries%": ["Array", "prototype", "entries"],
-      "%ArrayProto_forEach%": ["Array", "prototype", "forEach"],
-      "%ArrayProto_keys%": ["Array", "prototype", "keys"],
-      "%ArrayProto_values%": ["Array", "prototype", "values"],
-      "%AsyncFunctionPrototype%": ["AsyncFunction", "prototype"],
-      "%AsyncGenerator%": ["AsyncGeneratorFunction", "prototype"],
-      "%AsyncGeneratorPrototype%": ["AsyncGeneratorFunction", "prototype", "prototype"],
-      "%BooleanPrototype%": ["Boolean", "prototype"],
-      "%DataViewPrototype%": ["DataView", "prototype"],
-      "%DatePrototype%": ["Date", "prototype"],
-      "%ErrorPrototype%": ["Error", "prototype"],
-      "%EvalErrorPrototype%": ["EvalError", "prototype"],
-      "%Float32ArrayPrototype%": ["Float32Array", "prototype"],
-      "%Float64ArrayPrototype%": ["Float64Array", "prototype"],
-      "%FunctionPrototype%": ["Function", "prototype"],
-      "%Generator%": ["GeneratorFunction", "prototype"],
-      "%GeneratorPrototype%": ["GeneratorFunction", "prototype", "prototype"],
-      "%Int8ArrayPrototype%": ["Int8Array", "prototype"],
-      "%Int16ArrayPrototype%": ["Int16Array", "prototype"],
-      "%Int32ArrayPrototype%": ["Int32Array", "prototype"],
-      "%JSONParse%": ["JSON", "parse"],
-      "%JSONStringify%": ["JSON", "stringify"],
-      "%MapPrototype%": ["Map", "prototype"],
-      "%NumberPrototype%": ["Number", "prototype"],
-      "%ObjectPrototype%": ["Object", "prototype"],
-      "%ObjProto_toString%": ["Object", "prototype", "toString"],
-      "%ObjProto_valueOf%": ["Object", "prototype", "valueOf"],
-      "%PromisePrototype%": ["Promise", "prototype"],
-      "%PromiseProto_then%": ["Promise", "prototype", "then"],
-      "%Promise_all%": ["Promise", "all"],
-      "%Promise_reject%": ["Promise", "reject"],
-      "%Promise_resolve%": ["Promise", "resolve"],
-      "%RangeErrorPrototype%": ["RangeError", "prototype"],
-      "%ReferenceErrorPrototype%": ["ReferenceError", "prototype"],
-      "%RegExpPrototype%": ["RegExp", "prototype"],
-      "%SetPrototype%": ["Set", "prototype"],
-      "%SharedArrayBufferPrototype%": ["SharedArrayBuffer", "prototype"],
-      "%StringPrototype%": ["String", "prototype"],
-      "%SymbolPrototype%": ["Symbol", "prototype"],
-      "%SyntaxErrorPrototype%": ["SyntaxError", "prototype"],
-      "%TypedArrayPrototype%": ["TypedArray", "prototype"],
-      "%TypeErrorPrototype%": ["TypeError", "prototype"],
-      "%Uint8ArrayPrototype%": ["Uint8Array", "prototype"],
-      "%Uint8ClampedArrayPrototype%": ["Uint8ClampedArray", "prototype"],
-      "%Uint16ArrayPrototype%": ["Uint16Array", "prototype"],
-      "%Uint32ArrayPrototype%": ["Uint32Array", "prototype"],
-      "%URIErrorPrototype%": ["URIError", "prototype"],
-      "%WeakMapPrototype%": ["WeakMap", "prototype"],
-      "%WeakSetPrototype%": ["WeakSet", "prototype"]
-    };
-    var bind = require_function_bind();
-    var hasOwn = require_hasown();
-    var $concat = bind.call(Function.call, Array.prototype.concat);
-    var $spliceApply = bind.call(Function.apply, Array.prototype.splice);
-    var $replace = bind.call(Function.call, String.prototype.replace);
-    var $strSlice = bind.call(Function.call, String.prototype.slice);
-    var $exec = bind.call(Function.call, RegExp.prototype.exec);
-    var rePropName = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g;
-    var reEscapeChar = /\\(\\)?/g;
-    var stringToPath = /* @__PURE__ */ __name(function stringToPath2(string) {
-      var first = $strSlice(string, 0, 1);
-      var last = $strSlice(string, -1);
-      if (first === "%" && last !== "%") {
-        throw new $SyntaxError("invalid intrinsic syntax, expected closing `%`");
-      } else if (last === "%" && first !== "%") {
-        throw new $SyntaxError("invalid intrinsic syntax, expected opening `%`");
-      }
-      var result = [];
-      $replace(string, rePropName, function(match, number, quote, subString) {
-        result[result.length] = quote ? $replace(subString, reEscapeChar, "$1") : number || match;
-      });
-      return result;
-    }, "stringToPath");
-    var getBaseIntrinsic = /* @__PURE__ */ __name(function getBaseIntrinsic2(name, allowMissing) {
-      var intrinsicName = name;
-      var alias;
-      if (hasOwn(LEGACY_ALIASES, intrinsicName)) {
-        alias = LEGACY_ALIASES[intrinsicName];
-        intrinsicName = "%" + alias[0] + "%";
-      }
-      if (hasOwn(INTRINSICS, intrinsicName)) {
-        var value = INTRINSICS[intrinsicName];
-        if (value === needsEval) {
-          value = doEval(intrinsicName);
-        }
-        if (typeof value === "undefined" && !allowMissing) {
-          throw new $TypeError("intrinsic " + name + " exists, but is not available. Please file an issue!");
-        }
-        return {
-          alias,
-          name: intrinsicName,
-          value
-        };
-      }
-      throw new $SyntaxError("intrinsic " + name + " does not exist!");
-    }, "getBaseIntrinsic");
-    module2.exports = /* @__PURE__ */ __name(function GetIntrinsic(name, allowMissing) {
-      if (typeof name !== "string" || name.length === 0) {
-        throw new $TypeError("intrinsic name must be a non-empty string");
-      }
-      if (arguments.length > 1 && typeof allowMissing !== "boolean") {
-        throw new $TypeError('"allowMissing" argument must be a boolean');
-      }
-      if ($exec(/^%?[^%]*%?$/, name) === null) {
-        throw new $SyntaxError("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
-      }
-      var parts = stringToPath(name);
-      var intrinsicBaseName = parts.length > 0 ? parts[0] : "";
-      var intrinsic = getBaseIntrinsic("%" + intrinsicBaseName + "%", allowMissing);
-      var intrinsicRealName = intrinsic.name;
-      var value = intrinsic.value;
-      var skipFurtherCaching = false;
-      var alias = intrinsic.alias;
-      if (alias) {
-        intrinsicBaseName = alias[0];
-        $spliceApply(parts, $concat([0, 1], alias));
-      }
-      for (var i = 1, isOwn = true; i < parts.length; i += 1) {
-        var part = parts[i];
-        var first = $strSlice(part, 0, 1);
-        var last = $strSlice(part, -1);
-        if ((first === '"' || first === "'" || first === "`" || (last === '"' || last === "'" || last === "`")) && first !== last) {
-          throw new $SyntaxError("property names with quotes must have matching quotes");
-        }
-        if (part === "constructor" || !isOwn) {
-          skipFurtherCaching = true;
-        }
-        intrinsicBaseName += "." + part;
-        intrinsicRealName = "%" + intrinsicBaseName + "%";
-        if (hasOwn(INTRINSICS, intrinsicRealName)) {
-          value = INTRINSICS[intrinsicRealName];
-        } else if (value != null) {
-          if (!(part in value)) {
-            if (!allowMissing) {
-              throw new $TypeError("base intrinsic for " + name + " exists, but the property is not available.");
-            }
-            return void 0;
-          }
-          if ($gOPD && i + 1 >= parts.length) {
-            var desc = $gOPD(value, part);
-            isOwn = !!desc;
-            if (isOwn && "get" in desc && !("originalValue" in desc.get)) {
-              value = desc.get;
-            } else {
-              value = value[part];
-            }
-          } else {
-            isOwn = hasOwn(value, part);
-            value = value[part];
-          }
-          if (isOwn && !skipFurtherCaching) {
-            INTRINSICS[intrinsicRealName] = value;
-          }
-        }
-      }
-      return value;
-    }, "GetIntrinsic");
-  }
-});
-
-// node_modules/es-define-property/index.js
-var require_es_define_property = __commonJS({
-  "node_modules/es-define-property/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var GetIntrinsic = require_get_intrinsic();
-    var $defineProperty = GetIntrinsic("%Object.defineProperty%", true) || false;
-    if ($defineProperty) {
-      try {
-        $defineProperty({}, "a", { value: 1 });
-      } catch (e) {
-        $defineProperty = false;
-      }
-    }
-    module2.exports = $defineProperty;
-  }
-});
-
-// node_modules/gopd/index.js
-var require_gopd = __commonJS({
-  "node_modules/gopd/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var GetIntrinsic = require_get_intrinsic();
-    var $gOPD = GetIntrinsic("%Object.getOwnPropertyDescriptor%", true);
-    if ($gOPD) {
-      try {
-        $gOPD([], "length");
-      } catch (e) {
-        $gOPD = null;
-      }
-    }
-    module2.exports = $gOPD;
-  }
-});
-
-// node_modules/define-data-property/index.js
-var require_define_data_property = __commonJS({
-  "node_modules/define-data-property/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var $defineProperty = require_es_define_property();
-    var $SyntaxError = require_syntax();
-    var $TypeError = require_type();
-    var gopd = require_gopd();
-    module2.exports = /* @__PURE__ */ __name(function defineDataProperty(obj, property, value) {
-      if (!obj || typeof obj !== "object" && typeof obj !== "function") {
-        throw new $TypeError("`obj` must be an object or a function`");
-      }
-      if (typeof property !== "string" && typeof property !== "symbol") {
-        throw new $TypeError("`property` must be a string or a symbol`");
-      }
-      if (arguments.length > 3 && typeof arguments[3] !== "boolean" && arguments[3] !== null) {
-        throw new $TypeError("`nonEnumerable`, if provided, must be a boolean or null");
-      }
-      if (arguments.length > 4 && typeof arguments[4] !== "boolean" && arguments[4] !== null) {
-        throw new $TypeError("`nonWritable`, if provided, must be a boolean or null");
-      }
-      if (arguments.length > 5 && typeof arguments[5] !== "boolean" && arguments[5] !== null) {
-        throw new $TypeError("`nonConfigurable`, if provided, must be a boolean or null");
-      }
-      if (arguments.length > 6 && typeof arguments[6] !== "boolean") {
-        throw new $TypeError("`loose`, if provided, must be a boolean");
-      }
-      var nonEnumerable = arguments.length > 3 ? arguments[3] : null;
-      var nonWritable = arguments.length > 4 ? arguments[4] : null;
-      var nonConfigurable = arguments.length > 5 ? arguments[5] : null;
-      var loose = arguments.length > 6 ? arguments[6] : false;
-      var desc = !!gopd && gopd(obj, property);
-      if ($defineProperty) {
-        $defineProperty(obj, property, {
-          configurable: nonConfigurable === null && desc ? desc.configurable : !nonConfigurable,
-          enumerable: nonEnumerable === null && desc ? desc.enumerable : !nonEnumerable,
-          value,
-          writable: nonWritable === null && desc ? desc.writable : !nonWritable
-        });
-      } else if (loose || !nonEnumerable && !nonWritable && !nonConfigurable) {
-        obj[property] = value;
-      } else {
-        throw new $SyntaxError("This environment does not support defining a property as non-configurable, non-writable, or non-enumerable.");
-      }
-    }, "defineDataProperty");
-  }
-});
-
-// node_modules/has-property-descriptors/index.js
-var require_has_property_descriptors = __commonJS({
-  "node_modules/has-property-descriptors/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var $defineProperty = require_es_define_property();
-    var hasPropertyDescriptors = /* @__PURE__ */ __name(function hasPropertyDescriptors2() {
-      return !!$defineProperty;
-    }, "hasPropertyDescriptors");
-    hasPropertyDescriptors.hasArrayLengthDefineBug = /* @__PURE__ */ __name(function hasArrayLengthDefineBug() {
-      if (!$defineProperty) {
-        return null;
-      }
-      try {
-        return $defineProperty([], "length", { value: 1 }).length !== 1;
-      } catch (e) {
-        return true;
-      }
-    }, "hasArrayLengthDefineBug");
-    module2.exports = hasPropertyDescriptors;
-  }
-});
-
-// node_modules/set-function-length/index.js
-var require_set_function_length = __commonJS({
-  "node_modules/set-function-length/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var GetIntrinsic = require_get_intrinsic();
-    var define = require_define_data_property();
-    var hasDescriptors = require_has_property_descriptors()();
-    var gOPD = require_gopd();
-    var $TypeError = require_type();
-    var $floor = GetIntrinsic("%Math.floor%");
-    module2.exports = /* @__PURE__ */ __name(function setFunctionLength(fn, length) {
-      if (typeof fn !== "function") {
-        throw new $TypeError("`fn` is not a function");
-      }
-      if (typeof length !== "number" || length < 0 || length > 4294967295 || $floor(length) !== length) {
-        throw new $TypeError("`length` must be a positive 32-bit integer");
-      }
-      var loose = arguments.length > 2 && !!arguments[2];
-      var functionLengthIsConfigurable = true;
-      var functionLengthIsWritable = true;
-      if ("length" in fn && gOPD) {
-        var desc = gOPD(fn, "length");
-        if (desc && !desc.configurable) {
-          functionLengthIsConfigurable = false;
-        }
-        if (desc && !desc.writable) {
-          functionLengthIsWritable = false;
-        }
-      }
-      if (functionLengthIsConfigurable || functionLengthIsWritable || !loose) {
-        if (hasDescriptors) {
-          define(
-            /** @type {Parameters<define>[0]} */
-            fn,
-            "length",
-            length,
-            true,
-            true
-          );
-        } else {
-          define(
-            /** @type {Parameters<define>[0]} */
-            fn,
-            "length",
-            length
-          );
-        }
-      }
-      return fn;
-    }, "setFunctionLength");
-  }
-});
-
-// node_modules/call-bind/index.js
-var require_call_bind = __commonJS({
-  "node_modules/call-bind/index.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var bind = require_function_bind();
-    var GetIntrinsic = require_get_intrinsic();
-    var setFunctionLength = require_set_function_length();
-    var $TypeError = require_type();
-    var $apply = GetIntrinsic("%Function.prototype.apply%");
-    var $call = GetIntrinsic("%Function.prototype.call%");
-    var $reflectApply = GetIntrinsic("%Reflect.apply%", true) || bind.call($call, $apply);
-    var $defineProperty = require_es_define_property();
-    var $max = GetIntrinsic("%Math.max%");
-    module2.exports = /* @__PURE__ */ __name(function callBind(originalFunction) {
-      if (typeof originalFunction !== "function") {
-        throw new $TypeError("a function is required");
-      }
-      var func = $reflectApply(bind, $call, arguments);
-      return setFunctionLength(
-        func,
-        1 + $max(0, originalFunction.length - (arguments.length - 1)),
-        true
-      );
-    }, "callBind");
-    var applyBind = /* @__PURE__ */ __name(function applyBind2() {
-      return $reflectApply(bind, $apply, arguments);
-    }, "applyBind");
-    if ($defineProperty) {
-      $defineProperty(module2.exports, "apply", { value: applyBind });
-    } else {
-      module2.exports.apply = applyBind;
-    }
-  }
-});
-
-// node_modules/call-bind/callBound.js
-var require_callBound = __commonJS({
-  "node_modules/call-bind/callBound.js"(exports2, module2) {
-    "use strict";
-    init_crypto_shim();
-    var GetIntrinsic = require_get_intrinsic();
-    var callBind = require_call_bind();
-    var $indexOf = callBind(GetIntrinsic("String.prototype.indexOf"));
-    module2.exports = /* @__PURE__ */ __name(function callBoundIntrinsic(name, allowMissing) {
-      var intrinsic = GetIntrinsic(name, !!allowMissing);
-      if (typeof intrinsic === "function" && $indexOf(name, ".prototype.") > -1) {
-        return callBind(intrinsic);
-      }
-      return intrinsic;
-    }, "callBoundIntrinsic");
-  }
-});
-
-// node_modules/object-inspect/util.inspect.js
+// node_modules/.pnpm/object-inspect@1.13.4/node_modules/object-inspect/util.inspect.js
 var require_util_inspect = __commonJS({
-  "node_modules/object-inspect/util.inspect.js"(exports2, module2) {
+  "node_modules/.pnpm/object-inspect@1.13.4/node_modules/object-inspect/util.inspect.js"(exports2, module2) {
     init_crypto_shim();
     module2.exports = require("util").inspect;
   }
 });
 
-// node_modules/object-inspect/index.js
+// node_modules/.pnpm/object-inspect@1.13.4/node_modules/object-inspect/index.js
 var require_object_inspect = __commonJS({
-  "node_modules/object-inspect/index.js"(exports2, module2) {
+  "node_modules/.pnpm/object-inspect@1.13.4/node_modules/object-inspect/index.js"(exports2, module2) {
     init_crypto_shim();
     var hasMap = typeof Map === "function" && Map.prototype;
     var mapSizeDescriptor = Object.getOwnPropertyDescriptor && hasMap ? Object.getOwnPropertyDescriptor(Map.prototype, "size") : null;
@@ -2546,32 +1920,36 @@ var require_object_inspect = __commonJS({
       return $replace.call(String(s), /"/g, "&quot;");
     }
     __name(quote, "quote");
+    function canTrustToString(obj) {
+      return !toStringTag || !(typeof obj === "object" && (toStringTag in obj || typeof obj[toStringTag] !== "undefined"));
+    }
+    __name(canTrustToString, "canTrustToString");
     function isArray(obj) {
-      return toStr(obj) === "[object Array]" && (!toStringTag || !(typeof obj === "object" && toStringTag in obj));
+      return toStr(obj) === "[object Array]" && canTrustToString(obj);
     }
     __name(isArray, "isArray");
     function isDate(obj) {
-      return toStr(obj) === "[object Date]" && (!toStringTag || !(typeof obj === "object" && toStringTag in obj));
+      return toStr(obj) === "[object Date]" && canTrustToString(obj);
     }
     __name(isDate, "isDate");
     function isRegExp(obj) {
-      return toStr(obj) === "[object RegExp]" && (!toStringTag || !(typeof obj === "object" && toStringTag in obj));
+      return toStr(obj) === "[object RegExp]" && canTrustToString(obj);
     }
     __name(isRegExp, "isRegExp");
     function isError(obj) {
-      return toStr(obj) === "[object Error]" && (!toStringTag || !(typeof obj === "object" && toStringTag in obj));
+      return toStr(obj) === "[object Error]" && canTrustToString(obj);
     }
     __name(isError, "isError");
     function isString(obj) {
-      return toStr(obj) === "[object String]" && (!toStringTag || !(typeof obj === "object" && toStringTag in obj));
+      return toStr(obj) === "[object String]" && canTrustToString(obj);
     }
     __name(isString, "isString");
     function isNumber(obj) {
-      return toStr(obj) === "[object Number]" && (!toStringTag || !(typeof obj === "object" && toStringTag in obj));
+      return toStr(obj) === "[object Number]" && canTrustToString(obj);
     }
     __name(isNumber, "isNumber");
     function isBoolean(obj) {
-      return toStr(obj) === "[object Boolean]" && (!toStringTag || !(typeof obj === "object" && toStringTag in obj));
+      return toStr(obj) === "[object Boolean]" && canTrustToString(obj);
     }
     __name(isBoolean, "isBoolean");
     function isSymbol(obj) {
@@ -2845,37 +2223,32 @@ var require_object_inspect = __commonJS({
   }
 });
 
-// node_modules/side-channel/index.js
-var require_side_channel = __commonJS({
-  "node_modules/side-channel/index.js"(exports2, module2) {
+// node_modules/.pnpm/side-channel-list@1.0.0/node_modules/side-channel-list/index.js
+var require_side_channel_list = __commonJS({
+  "node_modules/.pnpm/side-channel-list@1.0.0/node_modules/side-channel-list/index.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
-    var GetIntrinsic = require_get_intrinsic();
-    var callBound = require_callBound();
     var inspect = require_object_inspect();
     var $TypeError = require_type();
-    var $WeakMap = GetIntrinsic("%WeakMap%", true);
-    var $Map = GetIntrinsic("%Map%", true);
-    var $weakMapGet = callBound("WeakMap.prototype.get", true);
-    var $weakMapSet = callBound("WeakMap.prototype.set", true);
-    var $weakMapHas = callBound("WeakMap.prototype.has", true);
-    var $mapGet = callBound("Map.prototype.get", true);
-    var $mapSet = callBound("Map.prototype.set", true);
-    var $mapHas = callBound("Map.prototype.has", true);
-    var listGetNode = /* @__PURE__ */ __name(function(list, key) {
+    var listGetNode = /* @__PURE__ */ __name(function(list, key, isDelete) {
       var prev = list;
       var curr;
-      for (; (curr = prev.next) !== null; prev = curr) {
+      for (; (curr = prev.next) != null; prev = curr) {
         if (curr.key === key) {
           prev.next = curr.next;
-          curr.next = /** @type {NonNullable<typeof list.next>} */
-          list.next;
-          list.next = curr;
+          if (!isDelete) {
+            curr.next = /** @type {NonNullable<typeof list.next>} */
+            list.next;
+            list.next = curr;
+          }
           return curr;
         }
       }
     }, "listGetNode");
     var listGet = /* @__PURE__ */ __name(function(objects, key) {
+      if (!objects) {
+        return void 0;
+      }
       var node = listGetNode(objects, key);
       return node && node.value;
     }, "listGet");
@@ -2884,7 +2257,7 @@ var require_side_channel = __commonJS({
       if (node) {
         node.value = value;
       } else {
-        objects.next = /** @type {import('.').ListNode<typeof value>} */
+        objects.next = /** @type {import('./list.d.ts').ListNode<typeof value, typeof key>} */
         {
           // eslint-disable-line no-param-reassign, no-extra-parens
           key,
@@ -2894,76 +2267,1083 @@ var require_side_channel = __commonJS({
       }
     }, "listSet");
     var listHas = /* @__PURE__ */ __name(function(objects, key) {
+      if (!objects) {
+        return false;
+      }
       return !!listGetNode(objects, key);
     }, "listHas");
-    module2.exports = /* @__PURE__ */ __name(function getSideChannel() {
-      var $wm;
-      var $m;
+    var listDelete = /* @__PURE__ */ __name(function(objects, key) {
+      if (objects) {
+        return listGetNode(objects, key, true);
+      }
+    }, "listDelete");
+    module2.exports = /* @__PURE__ */ __name(function getSideChannelList() {
       var $o;
       var channel = {
-        assert: function(key) {
+        assert: /* @__PURE__ */ __name(function(key) {
           if (!channel.has(key)) {
             throw new $TypeError("Side channel does not contain " + inspect(key));
           }
-        },
-        get: function(key) {
-          if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
-            if ($wm) {
-              return $weakMapGet($wm, key);
-            }
-          } else if ($Map) {
-            if ($m) {
-              return $mapGet($m, key);
-            }
-          } else {
-            if ($o) {
-              return listGet($o, key);
-            }
+        }, "assert"),
+        "delete": /* @__PURE__ */ __name(function(key) {
+          var root = $o && $o.next;
+          var deletedNode = listDelete($o, key);
+          if (deletedNode && root && root === deletedNode) {
+            $o = void 0;
           }
-        },
-        has: function(key) {
-          if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
-            if ($wm) {
-              return $weakMapHas($wm, key);
-            }
-          } else if ($Map) {
-            if ($m) {
-              return $mapHas($m, key);
-            }
-          } else {
-            if ($o) {
-              return listHas($o, key);
-            }
+          return !!deletedNode;
+        }, "delete"),
+        get: /* @__PURE__ */ __name(function(key) {
+          return listGet($o, key);
+        }, "get"),
+        has: /* @__PURE__ */ __name(function(key) {
+          return listHas($o, key);
+        }, "has"),
+        set: /* @__PURE__ */ __name(function(key, value) {
+          if (!$o) {
+            $o = {
+              next: void 0
+            };
           }
+          listSet(
+            /** @type {NonNullable<typeof $o>} */
+            $o,
+            key,
+            value
+          );
+        }, "set")
+      };
+      return channel;
+    }, "getSideChannelList");
+  }
+});
+
+// node_modules/.pnpm/es-object-atoms@1.1.1/node_modules/es-object-atoms/index.js
+var require_es_object_atoms = __commonJS({
+  "node_modules/.pnpm/es-object-atoms@1.1.1/node_modules/es-object-atoms/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Object;
+  }
+});
+
+// node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/index.js
+var require_es_errors = __commonJS({
+  "node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Error;
+  }
+});
+
+// node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/eval.js
+var require_eval = __commonJS({
+  "node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/eval.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = EvalError;
+  }
+});
+
+// node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/range.js
+var require_range = __commonJS({
+  "node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/range.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = RangeError;
+  }
+});
+
+// node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/ref.js
+var require_ref = __commonJS({
+  "node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/ref.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = ReferenceError;
+  }
+});
+
+// node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/syntax.js
+var require_syntax = __commonJS({
+  "node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/syntax.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = SyntaxError;
+  }
+});
+
+// node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/uri.js
+var require_uri = __commonJS({
+  "node_modules/.pnpm/es-errors@1.3.0/node_modules/es-errors/uri.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = URIError;
+  }
+});
+
+// node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/abs.js
+var require_abs = __commonJS({
+  "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/abs.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Math.abs;
+  }
+});
+
+// node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/floor.js
+var require_floor = __commonJS({
+  "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/floor.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Math.floor;
+  }
+});
+
+// node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/max.js
+var require_max = __commonJS({
+  "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/max.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Math.max;
+  }
+});
+
+// node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/min.js
+var require_min = __commonJS({
+  "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/min.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Math.min;
+  }
+});
+
+// node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/pow.js
+var require_pow = __commonJS({
+  "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/pow.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Math.pow;
+  }
+});
+
+// node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/round.js
+var require_round = __commonJS({
+  "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/round.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Math.round;
+  }
+});
+
+// node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/isNaN.js
+var require_isNaN = __commonJS({
+  "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/isNaN.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Number.isNaN || /* @__PURE__ */ __name(function isNaN2(a) {
+      return a !== a;
+    }, "isNaN");
+  }
+});
+
+// node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/sign.js
+var require_sign = __commonJS({
+  "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/sign.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var $isNaN = require_isNaN();
+    module2.exports = /* @__PURE__ */ __name(function sign(number) {
+      if ($isNaN(number) || number === 0) {
+        return number;
+      }
+      return number < 0 ? -1 : 1;
+    }, "sign");
+  }
+});
+
+// node_modules/.pnpm/gopd@1.2.0/node_modules/gopd/gOPD.js
+var require_gOPD = __commonJS({
+  "node_modules/.pnpm/gopd@1.2.0/node_modules/gopd/gOPD.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Object.getOwnPropertyDescriptor;
+  }
+});
+
+// node_modules/.pnpm/gopd@1.2.0/node_modules/gopd/index.js
+var require_gopd = __commonJS({
+  "node_modules/.pnpm/gopd@1.2.0/node_modules/gopd/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var $gOPD = require_gOPD();
+    if ($gOPD) {
+      try {
+        $gOPD([], "length");
+      } catch (e) {
+        $gOPD = null;
+      }
+    }
+    module2.exports = $gOPD;
+  }
+});
+
+// node_modules/.pnpm/es-define-property@1.0.1/node_modules/es-define-property/index.js
+var require_es_define_property = __commonJS({
+  "node_modules/.pnpm/es-define-property@1.0.1/node_modules/es-define-property/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var $defineProperty = Object.defineProperty || false;
+    if ($defineProperty) {
+      try {
+        $defineProperty({}, "a", { value: 1 });
+      } catch (e) {
+        $defineProperty = false;
+      }
+    }
+    module2.exports = $defineProperty;
+  }
+});
+
+// node_modules/.pnpm/has-symbols@1.1.0/node_modules/has-symbols/shams.js
+var require_shams = __commonJS({
+  "node_modules/.pnpm/has-symbols@1.1.0/node_modules/has-symbols/shams.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = /* @__PURE__ */ __name(function hasSymbols() {
+      if (typeof Symbol !== "function" || typeof Object.getOwnPropertySymbols !== "function") {
+        return false;
+      }
+      if (typeof Symbol.iterator === "symbol") {
+        return true;
+      }
+      var obj = {};
+      var sym = Symbol("test");
+      var symObj = Object(sym);
+      if (typeof sym === "string") {
+        return false;
+      }
+      if (Object.prototype.toString.call(sym) !== "[object Symbol]") {
+        return false;
+      }
+      if (Object.prototype.toString.call(symObj) !== "[object Symbol]") {
+        return false;
+      }
+      var symVal = 42;
+      obj[sym] = symVal;
+      for (var _ in obj) {
+        return false;
+      }
+      if (typeof Object.keys === "function" && Object.keys(obj).length !== 0) {
+        return false;
+      }
+      if (typeof Object.getOwnPropertyNames === "function" && Object.getOwnPropertyNames(obj).length !== 0) {
+        return false;
+      }
+      var syms = Object.getOwnPropertySymbols(obj);
+      if (syms.length !== 1 || syms[0] !== sym) {
+        return false;
+      }
+      if (!Object.prototype.propertyIsEnumerable.call(obj, sym)) {
+        return false;
+      }
+      if (typeof Object.getOwnPropertyDescriptor === "function") {
+        var descriptor = (
+          /** @type {PropertyDescriptor} */
+          Object.getOwnPropertyDescriptor(obj, sym)
+        );
+        if (descriptor.value !== symVal || descriptor.enumerable !== true) {
           return false;
-        },
-        set: function(key, value) {
-          if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
-            if (!$wm) {
-              $wm = new $WeakMap();
+        }
+      }
+      return true;
+    }, "hasSymbols");
+  }
+});
+
+// node_modules/.pnpm/has-symbols@1.1.0/node_modules/has-symbols/index.js
+var require_has_symbols = __commonJS({
+  "node_modules/.pnpm/has-symbols@1.1.0/node_modules/has-symbols/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var origSymbol = typeof Symbol !== "undefined" && Symbol;
+    var hasSymbolSham = require_shams();
+    module2.exports = /* @__PURE__ */ __name(function hasNativeSymbols() {
+      if (typeof origSymbol !== "function") {
+        return false;
+      }
+      if (typeof Symbol !== "function") {
+        return false;
+      }
+      if (typeof origSymbol("foo") !== "symbol") {
+        return false;
+      }
+      if (typeof Symbol("bar") !== "symbol") {
+        return false;
+      }
+      return hasSymbolSham();
+    }, "hasNativeSymbols");
+  }
+});
+
+// node_modules/.pnpm/get-proto@1.0.1/node_modules/get-proto/Reflect.getPrototypeOf.js
+var require_Reflect_getPrototypeOf = __commonJS({
+  "node_modules/.pnpm/get-proto@1.0.1/node_modules/get-proto/Reflect.getPrototypeOf.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = typeof Reflect !== "undefined" && Reflect.getPrototypeOf || null;
+  }
+});
+
+// node_modules/.pnpm/get-proto@1.0.1/node_modules/get-proto/Object.getPrototypeOf.js
+var require_Object_getPrototypeOf = __commonJS({
+  "node_modules/.pnpm/get-proto@1.0.1/node_modules/get-proto/Object.getPrototypeOf.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var $Object = require_es_object_atoms();
+    module2.exports = $Object.getPrototypeOf || null;
+  }
+});
+
+// node_modules/.pnpm/function-bind@1.1.2/node_modules/function-bind/implementation.js
+var require_implementation = __commonJS({
+  "node_modules/.pnpm/function-bind@1.1.2/node_modules/function-bind/implementation.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var ERROR_MESSAGE = "Function.prototype.bind called on incompatible ";
+    var toStr = Object.prototype.toString;
+    var max = Math.max;
+    var funcType = "[object Function]";
+    var concatty = /* @__PURE__ */ __name(function concatty2(a, b) {
+      var arr = [];
+      for (var i = 0; i < a.length; i += 1) {
+        arr[i] = a[i];
+      }
+      for (var j = 0; j < b.length; j += 1) {
+        arr[j + a.length] = b[j];
+      }
+      return arr;
+    }, "concatty");
+    var slicy = /* @__PURE__ */ __name(function slicy2(arrLike, offset) {
+      var arr = [];
+      for (var i = offset || 0, j = 0; i < arrLike.length; i += 1, j += 1) {
+        arr[j] = arrLike[i];
+      }
+      return arr;
+    }, "slicy");
+    var joiny = /* @__PURE__ */ __name(function(arr, joiner) {
+      var str = "";
+      for (var i = 0; i < arr.length; i += 1) {
+        str += arr[i];
+        if (i + 1 < arr.length) {
+          str += joiner;
+        }
+      }
+      return str;
+    }, "joiny");
+    module2.exports = /* @__PURE__ */ __name(function bind(that) {
+      var target = this;
+      if (typeof target !== "function" || toStr.apply(target) !== funcType) {
+        throw new TypeError(ERROR_MESSAGE + target);
+      }
+      var args = slicy(arguments, 1);
+      var bound;
+      var binder = /* @__PURE__ */ __name(function() {
+        if (this instanceof bound) {
+          var result = target.apply(
+            this,
+            concatty(args, arguments)
+          );
+          if (Object(result) === result) {
+            return result;
+          }
+          return this;
+        }
+        return target.apply(
+          that,
+          concatty(args, arguments)
+        );
+      }, "binder");
+      var boundLength = max(0, target.length - args.length);
+      var boundArgs = [];
+      for (var i = 0; i < boundLength; i++) {
+        boundArgs[i] = "$" + i;
+      }
+      bound = Function("binder", "return function (" + joiny(boundArgs, ",") + "){ return binder.apply(this,arguments); }")(binder);
+      if (target.prototype) {
+        var Empty = /* @__PURE__ */ __name(function Empty2() {
+        }, "Empty");
+        Empty.prototype = target.prototype;
+        bound.prototype = new Empty();
+        Empty.prototype = null;
+      }
+      return bound;
+    }, "bind");
+  }
+});
+
+// node_modules/.pnpm/function-bind@1.1.2/node_modules/function-bind/index.js
+var require_function_bind = __commonJS({
+  "node_modules/.pnpm/function-bind@1.1.2/node_modules/function-bind/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var implementation = require_implementation();
+    module2.exports = Function.prototype.bind || implementation;
+  }
+});
+
+// node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/functionCall.js
+var require_functionCall = __commonJS({
+  "node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/functionCall.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Function.prototype.call;
+  }
+});
+
+// node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/functionApply.js
+var require_functionApply = __commonJS({
+  "node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/functionApply.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = Function.prototype.apply;
+  }
+});
+
+// node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/reflectApply.js
+var require_reflectApply = __commonJS({
+  "node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/reflectApply.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    module2.exports = typeof Reflect !== "undefined" && Reflect && Reflect.apply;
+  }
+});
+
+// node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/actualApply.js
+var require_actualApply = __commonJS({
+  "node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/actualApply.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var bind = require_function_bind();
+    var $apply = require_functionApply();
+    var $call = require_functionCall();
+    var $reflectApply = require_reflectApply();
+    module2.exports = $reflectApply || bind.call($call, $apply);
+  }
+});
+
+// node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/index.js
+var require_call_bind_apply_helpers = __commonJS({
+  "node_modules/.pnpm/call-bind-apply-helpers@1.0.2/node_modules/call-bind-apply-helpers/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var bind = require_function_bind();
+    var $TypeError = require_type();
+    var $call = require_functionCall();
+    var $actualApply = require_actualApply();
+    module2.exports = /* @__PURE__ */ __name(function callBindBasic(args) {
+      if (args.length < 1 || typeof args[0] !== "function") {
+        throw new $TypeError("a function is required");
+      }
+      return $actualApply(bind, $call, args);
+    }, "callBindBasic");
+  }
+});
+
+// node_modules/.pnpm/dunder-proto@1.0.1/node_modules/dunder-proto/get.js
+var require_get = __commonJS({
+  "node_modules/.pnpm/dunder-proto@1.0.1/node_modules/dunder-proto/get.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var callBind = require_call_bind_apply_helpers();
+    var gOPD = require_gopd();
+    var hasProtoAccessor;
+    try {
+      hasProtoAccessor = /** @type {{ __proto__?: typeof Array.prototype }} */
+      [].__proto__ === Array.prototype;
+    } catch (e) {
+      if (!e || typeof e !== "object" || !("code" in e) || e.code !== "ERR_PROTO_ACCESS") {
+        throw e;
+      }
+    }
+    var desc = !!hasProtoAccessor && gOPD && gOPD(
+      Object.prototype,
+      /** @type {keyof typeof Object.prototype} */
+      "__proto__"
+    );
+    var $Object = Object;
+    var $getPrototypeOf = $Object.getPrototypeOf;
+    module2.exports = desc && typeof desc.get === "function" ? callBind([desc.get]) : typeof $getPrototypeOf === "function" ? (
+      /** @type {import('./get')} */
+      /* @__PURE__ */ __name(function getDunder(value) {
+        return $getPrototypeOf(value == null ? value : $Object(value));
+      }, "getDunder")
+    ) : false;
+  }
+});
+
+// node_modules/.pnpm/get-proto@1.0.1/node_modules/get-proto/index.js
+var require_get_proto = __commonJS({
+  "node_modules/.pnpm/get-proto@1.0.1/node_modules/get-proto/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var reflectGetProto = require_Reflect_getPrototypeOf();
+    var originalGetProto = require_Object_getPrototypeOf();
+    var getDunderProto = require_get();
+    module2.exports = reflectGetProto ? /* @__PURE__ */ __name(function getProto(O) {
+      return reflectGetProto(O);
+    }, "getProto") : originalGetProto ? /* @__PURE__ */ __name(function getProto(O) {
+      if (!O || typeof O !== "object" && typeof O !== "function") {
+        throw new TypeError("getProto: not an object");
+      }
+      return originalGetProto(O);
+    }, "getProto") : getDunderProto ? /* @__PURE__ */ __name(function getProto(O) {
+      return getDunderProto(O);
+    }, "getProto") : null;
+  }
+});
+
+// node_modules/.pnpm/hasown@2.0.2/node_modules/hasown/index.js
+var require_hasown = __commonJS({
+  "node_modules/.pnpm/hasown@2.0.2/node_modules/hasown/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var call = Function.prototype.call;
+    var $hasOwn = Object.prototype.hasOwnProperty;
+    var bind = require_function_bind();
+    module2.exports = bind.call(call, $hasOwn);
+  }
+});
+
+// node_modules/.pnpm/get-intrinsic@1.3.0/node_modules/get-intrinsic/index.js
+var require_get_intrinsic = __commonJS({
+  "node_modules/.pnpm/get-intrinsic@1.3.0/node_modules/get-intrinsic/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var undefined2;
+    var $Object = require_es_object_atoms();
+    var $Error = require_es_errors();
+    var $EvalError = require_eval();
+    var $RangeError = require_range();
+    var $ReferenceError = require_ref();
+    var $SyntaxError = require_syntax();
+    var $TypeError = require_type();
+    var $URIError = require_uri();
+    var abs = require_abs();
+    var floor = require_floor();
+    var max = require_max();
+    var min = require_min();
+    var pow = require_pow();
+    var round = require_round();
+    var sign = require_sign();
+    var $Function = Function;
+    var getEvalledConstructor = /* @__PURE__ */ __name(function(expressionSyntax) {
+      try {
+        return $Function('"use strict"; return (' + expressionSyntax + ").constructor;")();
+      } catch (e) {
+      }
+    }, "getEvalledConstructor");
+    var $gOPD = require_gopd();
+    var $defineProperty = require_es_define_property();
+    var throwTypeError = /* @__PURE__ */ __name(function() {
+      throw new $TypeError();
+    }, "throwTypeError");
+    var ThrowTypeError = $gOPD ? function() {
+      try {
+        arguments.callee;
+        return throwTypeError;
+      } catch (calleeThrows) {
+        try {
+          return $gOPD(arguments, "callee").get;
+        } catch (gOPDthrows) {
+          return throwTypeError;
+        }
+      }
+    }() : throwTypeError;
+    var hasSymbols = require_has_symbols()();
+    var getProto = require_get_proto();
+    var $ObjectGPO = require_Object_getPrototypeOf();
+    var $ReflectGPO = require_Reflect_getPrototypeOf();
+    var $apply = require_functionApply();
+    var $call = require_functionCall();
+    var needsEval = {};
+    var TypedArray = typeof Uint8Array === "undefined" || !getProto ? undefined2 : getProto(Uint8Array);
+    var INTRINSICS = {
+      __proto__: null,
+      "%AggregateError%": typeof AggregateError === "undefined" ? undefined2 : AggregateError,
+      "%Array%": Array,
+      "%ArrayBuffer%": typeof ArrayBuffer === "undefined" ? undefined2 : ArrayBuffer,
+      "%ArrayIteratorPrototype%": hasSymbols && getProto ? getProto([][Symbol.iterator]()) : undefined2,
+      "%AsyncFromSyncIteratorPrototype%": undefined2,
+      "%AsyncFunction%": needsEval,
+      "%AsyncGenerator%": needsEval,
+      "%AsyncGeneratorFunction%": needsEval,
+      "%AsyncIteratorPrototype%": needsEval,
+      "%Atomics%": typeof Atomics === "undefined" ? undefined2 : Atomics,
+      "%BigInt%": typeof BigInt === "undefined" ? undefined2 : BigInt,
+      "%BigInt64Array%": typeof BigInt64Array === "undefined" ? undefined2 : BigInt64Array,
+      "%BigUint64Array%": typeof BigUint64Array === "undefined" ? undefined2 : BigUint64Array,
+      "%Boolean%": Boolean,
+      "%DataView%": typeof DataView === "undefined" ? undefined2 : DataView,
+      "%Date%": Date,
+      "%decodeURI%": decodeURI,
+      "%decodeURIComponent%": decodeURIComponent,
+      "%encodeURI%": encodeURI,
+      "%encodeURIComponent%": encodeURIComponent,
+      "%Error%": $Error,
+      "%eval%": eval,
+      // eslint-disable-line no-eval
+      "%EvalError%": $EvalError,
+      "%Float16Array%": typeof Float16Array === "undefined" ? undefined2 : Float16Array,
+      "%Float32Array%": typeof Float32Array === "undefined" ? undefined2 : Float32Array,
+      "%Float64Array%": typeof Float64Array === "undefined" ? undefined2 : Float64Array,
+      "%FinalizationRegistry%": typeof FinalizationRegistry === "undefined" ? undefined2 : FinalizationRegistry,
+      "%Function%": $Function,
+      "%GeneratorFunction%": needsEval,
+      "%Int8Array%": typeof Int8Array === "undefined" ? undefined2 : Int8Array,
+      "%Int16Array%": typeof Int16Array === "undefined" ? undefined2 : Int16Array,
+      "%Int32Array%": typeof Int32Array === "undefined" ? undefined2 : Int32Array,
+      "%isFinite%": isFinite,
+      "%isNaN%": isNaN,
+      "%IteratorPrototype%": hasSymbols && getProto ? getProto(getProto([][Symbol.iterator]())) : undefined2,
+      "%JSON%": typeof JSON === "object" ? JSON : undefined2,
+      "%Map%": typeof Map === "undefined" ? undefined2 : Map,
+      "%MapIteratorPrototype%": typeof Map === "undefined" || !hasSymbols || !getProto ? undefined2 : getProto((/* @__PURE__ */ new Map())[Symbol.iterator]()),
+      "%Math%": Math,
+      "%Number%": Number,
+      "%Object%": $Object,
+      "%Object.getOwnPropertyDescriptor%": $gOPD,
+      "%parseFloat%": parseFloat,
+      "%parseInt%": parseInt,
+      "%Promise%": typeof Promise === "undefined" ? undefined2 : Promise,
+      "%Proxy%": typeof Proxy === "undefined" ? undefined2 : Proxy,
+      "%RangeError%": $RangeError,
+      "%ReferenceError%": $ReferenceError,
+      "%Reflect%": typeof Reflect === "undefined" ? undefined2 : Reflect,
+      "%RegExp%": RegExp,
+      "%Set%": typeof Set === "undefined" ? undefined2 : Set,
+      "%SetIteratorPrototype%": typeof Set === "undefined" || !hasSymbols || !getProto ? undefined2 : getProto((/* @__PURE__ */ new Set())[Symbol.iterator]()),
+      "%SharedArrayBuffer%": typeof SharedArrayBuffer === "undefined" ? undefined2 : SharedArrayBuffer,
+      "%String%": String,
+      "%StringIteratorPrototype%": hasSymbols && getProto ? getProto(""[Symbol.iterator]()) : undefined2,
+      "%Symbol%": hasSymbols ? Symbol : undefined2,
+      "%SyntaxError%": $SyntaxError,
+      "%ThrowTypeError%": ThrowTypeError,
+      "%TypedArray%": TypedArray,
+      "%TypeError%": $TypeError,
+      "%Uint8Array%": typeof Uint8Array === "undefined" ? undefined2 : Uint8Array,
+      "%Uint8ClampedArray%": typeof Uint8ClampedArray === "undefined" ? undefined2 : Uint8ClampedArray,
+      "%Uint16Array%": typeof Uint16Array === "undefined" ? undefined2 : Uint16Array,
+      "%Uint32Array%": typeof Uint32Array === "undefined" ? undefined2 : Uint32Array,
+      "%URIError%": $URIError,
+      "%WeakMap%": typeof WeakMap === "undefined" ? undefined2 : WeakMap,
+      "%WeakRef%": typeof WeakRef === "undefined" ? undefined2 : WeakRef,
+      "%WeakSet%": typeof WeakSet === "undefined" ? undefined2 : WeakSet,
+      "%Function.prototype.call%": $call,
+      "%Function.prototype.apply%": $apply,
+      "%Object.defineProperty%": $defineProperty,
+      "%Object.getPrototypeOf%": $ObjectGPO,
+      "%Math.abs%": abs,
+      "%Math.floor%": floor,
+      "%Math.max%": max,
+      "%Math.min%": min,
+      "%Math.pow%": pow,
+      "%Math.round%": round,
+      "%Math.sign%": sign,
+      "%Reflect.getPrototypeOf%": $ReflectGPO
+    };
+    if (getProto) {
+      try {
+        null.error;
+      } catch (e) {
+        errorProto = getProto(getProto(e));
+        INTRINSICS["%Error.prototype%"] = errorProto;
+      }
+    }
+    var errorProto;
+    var doEval = /* @__PURE__ */ __name(function doEval2(name) {
+      var value;
+      if (name === "%AsyncFunction%") {
+        value = getEvalledConstructor("async function () {}");
+      } else if (name === "%GeneratorFunction%") {
+        value = getEvalledConstructor("function* () {}");
+      } else if (name === "%AsyncGeneratorFunction%") {
+        value = getEvalledConstructor("async function* () {}");
+      } else if (name === "%AsyncGenerator%") {
+        var fn = doEval2("%AsyncGeneratorFunction%");
+        if (fn) {
+          value = fn.prototype;
+        }
+      } else if (name === "%AsyncIteratorPrototype%") {
+        var gen = doEval2("%AsyncGenerator%");
+        if (gen && getProto) {
+          value = getProto(gen.prototype);
+        }
+      }
+      INTRINSICS[name] = value;
+      return value;
+    }, "doEval");
+    var LEGACY_ALIASES = {
+      __proto__: null,
+      "%ArrayBufferPrototype%": ["ArrayBuffer", "prototype"],
+      "%ArrayPrototype%": ["Array", "prototype"],
+      "%ArrayProto_entries%": ["Array", "prototype", "entries"],
+      "%ArrayProto_forEach%": ["Array", "prototype", "forEach"],
+      "%ArrayProto_keys%": ["Array", "prototype", "keys"],
+      "%ArrayProto_values%": ["Array", "prototype", "values"],
+      "%AsyncFunctionPrototype%": ["AsyncFunction", "prototype"],
+      "%AsyncGenerator%": ["AsyncGeneratorFunction", "prototype"],
+      "%AsyncGeneratorPrototype%": ["AsyncGeneratorFunction", "prototype", "prototype"],
+      "%BooleanPrototype%": ["Boolean", "prototype"],
+      "%DataViewPrototype%": ["DataView", "prototype"],
+      "%DatePrototype%": ["Date", "prototype"],
+      "%ErrorPrototype%": ["Error", "prototype"],
+      "%EvalErrorPrototype%": ["EvalError", "prototype"],
+      "%Float32ArrayPrototype%": ["Float32Array", "prototype"],
+      "%Float64ArrayPrototype%": ["Float64Array", "prototype"],
+      "%FunctionPrototype%": ["Function", "prototype"],
+      "%Generator%": ["GeneratorFunction", "prototype"],
+      "%GeneratorPrototype%": ["GeneratorFunction", "prototype", "prototype"],
+      "%Int8ArrayPrototype%": ["Int8Array", "prototype"],
+      "%Int16ArrayPrototype%": ["Int16Array", "prototype"],
+      "%Int32ArrayPrototype%": ["Int32Array", "prototype"],
+      "%JSONParse%": ["JSON", "parse"],
+      "%JSONStringify%": ["JSON", "stringify"],
+      "%MapPrototype%": ["Map", "prototype"],
+      "%NumberPrototype%": ["Number", "prototype"],
+      "%ObjectPrototype%": ["Object", "prototype"],
+      "%ObjProto_toString%": ["Object", "prototype", "toString"],
+      "%ObjProto_valueOf%": ["Object", "prototype", "valueOf"],
+      "%PromisePrototype%": ["Promise", "prototype"],
+      "%PromiseProto_then%": ["Promise", "prototype", "then"],
+      "%Promise_all%": ["Promise", "all"],
+      "%Promise_reject%": ["Promise", "reject"],
+      "%Promise_resolve%": ["Promise", "resolve"],
+      "%RangeErrorPrototype%": ["RangeError", "prototype"],
+      "%ReferenceErrorPrototype%": ["ReferenceError", "prototype"],
+      "%RegExpPrototype%": ["RegExp", "prototype"],
+      "%SetPrototype%": ["Set", "prototype"],
+      "%SharedArrayBufferPrototype%": ["SharedArrayBuffer", "prototype"],
+      "%StringPrototype%": ["String", "prototype"],
+      "%SymbolPrototype%": ["Symbol", "prototype"],
+      "%SyntaxErrorPrototype%": ["SyntaxError", "prototype"],
+      "%TypedArrayPrototype%": ["TypedArray", "prototype"],
+      "%TypeErrorPrototype%": ["TypeError", "prototype"],
+      "%Uint8ArrayPrototype%": ["Uint8Array", "prototype"],
+      "%Uint8ClampedArrayPrototype%": ["Uint8ClampedArray", "prototype"],
+      "%Uint16ArrayPrototype%": ["Uint16Array", "prototype"],
+      "%Uint32ArrayPrototype%": ["Uint32Array", "prototype"],
+      "%URIErrorPrototype%": ["URIError", "prototype"],
+      "%WeakMapPrototype%": ["WeakMap", "prototype"],
+      "%WeakSetPrototype%": ["WeakSet", "prototype"]
+    };
+    var bind = require_function_bind();
+    var hasOwn = require_hasown();
+    var $concat = bind.call($call, Array.prototype.concat);
+    var $spliceApply = bind.call($apply, Array.prototype.splice);
+    var $replace = bind.call($call, String.prototype.replace);
+    var $strSlice = bind.call($call, String.prototype.slice);
+    var $exec = bind.call($call, RegExp.prototype.exec);
+    var rePropName = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g;
+    var reEscapeChar = /\\(\\)?/g;
+    var stringToPath = /* @__PURE__ */ __name(function stringToPath2(string) {
+      var first = $strSlice(string, 0, 1);
+      var last = $strSlice(string, -1);
+      if (first === "%" && last !== "%") {
+        throw new $SyntaxError("invalid intrinsic syntax, expected closing `%`");
+      } else if (last === "%" && first !== "%") {
+        throw new $SyntaxError("invalid intrinsic syntax, expected opening `%`");
+      }
+      var result = [];
+      $replace(string, rePropName, function(match, number, quote, subString) {
+        result[result.length] = quote ? $replace(subString, reEscapeChar, "$1") : number || match;
+      });
+      return result;
+    }, "stringToPath");
+    var getBaseIntrinsic = /* @__PURE__ */ __name(function getBaseIntrinsic2(name, allowMissing) {
+      var intrinsicName = name;
+      var alias;
+      if (hasOwn(LEGACY_ALIASES, intrinsicName)) {
+        alias = LEGACY_ALIASES[intrinsicName];
+        intrinsicName = "%" + alias[0] + "%";
+      }
+      if (hasOwn(INTRINSICS, intrinsicName)) {
+        var value = INTRINSICS[intrinsicName];
+        if (value === needsEval) {
+          value = doEval(intrinsicName);
+        }
+        if (typeof value === "undefined" && !allowMissing) {
+          throw new $TypeError("intrinsic " + name + " exists, but is not available. Please file an issue!");
+        }
+        return {
+          alias,
+          name: intrinsicName,
+          value
+        };
+      }
+      throw new $SyntaxError("intrinsic " + name + " does not exist!");
+    }, "getBaseIntrinsic");
+    module2.exports = /* @__PURE__ */ __name(function GetIntrinsic(name, allowMissing) {
+      if (typeof name !== "string" || name.length === 0) {
+        throw new $TypeError("intrinsic name must be a non-empty string");
+      }
+      if (arguments.length > 1 && typeof allowMissing !== "boolean") {
+        throw new $TypeError('"allowMissing" argument must be a boolean');
+      }
+      if ($exec(/^%?[^%]*%?$/, name) === null) {
+        throw new $SyntaxError("`%` may not be present anywhere but at the beginning and end of the intrinsic name");
+      }
+      var parts = stringToPath(name);
+      var intrinsicBaseName = parts.length > 0 ? parts[0] : "";
+      var intrinsic = getBaseIntrinsic("%" + intrinsicBaseName + "%", allowMissing);
+      var intrinsicRealName = intrinsic.name;
+      var value = intrinsic.value;
+      var skipFurtherCaching = false;
+      var alias = intrinsic.alias;
+      if (alias) {
+        intrinsicBaseName = alias[0];
+        $spliceApply(parts, $concat([0, 1], alias));
+      }
+      for (var i = 1, isOwn = true; i < parts.length; i += 1) {
+        var part = parts[i];
+        var first = $strSlice(part, 0, 1);
+        var last = $strSlice(part, -1);
+        if ((first === '"' || first === "'" || first === "`" || (last === '"' || last === "'" || last === "`")) && first !== last) {
+          throw new $SyntaxError("property names with quotes must have matching quotes");
+        }
+        if (part === "constructor" || !isOwn) {
+          skipFurtherCaching = true;
+        }
+        intrinsicBaseName += "." + part;
+        intrinsicRealName = "%" + intrinsicBaseName + "%";
+        if (hasOwn(INTRINSICS, intrinsicRealName)) {
+          value = INTRINSICS[intrinsicRealName];
+        } else if (value != null) {
+          if (!(part in value)) {
+            if (!allowMissing) {
+              throw new $TypeError("base intrinsic for " + name + " exists, but the property is not available.");
             }
-            $weakMapSet($wm, key, value);
-          } else if ($Map) {
-            if (!$m) {
-              $m = new $Map();
+            return void undefined2;
+          }
+          if ($gOPD && i + 1 >= parts.length) {
+            var desc = $gOPD(value, part);
+            isOwn = !!desc;
+            if (isOwn && "get" in desc && !("originalValue" in desc.get)) {
+              value = desc.get;
+            } else {
+              value = value[part];
             }
-            $mapSet($m, key, value);
           } else {
-            if (!$o) {
-              $o = { key: {}, next: null };
-            }
-            listSet($o, key, value);
+            isOwn = hasOwn(value, part);
+            value = value[part];
+          }
+          if (isOwn && !skipFurtherCaching) {
+            INTRINSICS[intrinsicRealName] = value;
           }
         }
+      }
+      return value;
+    }, "GetIntrinsic");
+  }
+});
+
+// node_modules/.pnpm/call-bound@1.0.4/node_modules/call-bound/index.js
+var require_call_bound = __commonJS({
+  "node_modules/.pnpm/call-bound@1.0.4/node_modules/call-bound/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var GetIntrinsic = require_get_intrinsic();
+    var callBindBasic = require_call_bind_apply_helpers();
+    var $indexOf = callBindBasic([GetIntrinsic("%String.prototype.indexOf%")]);
+    module2.exports = /* @__PURE__ */ __name(function callBoundIntrinsic(name, allowMissing) {
+      var intrinsic = (
+        /** @type {(this: unknown, ...args: unknown[]) => unknown} */
+        GetIntrinsic(name, !!allowMissing)
+      );
+      if (typeof intrinsic === "function" && $indexOf(name, ".prototype.") > -1) {
+        return callBindBasic(
+          /** @type {const} */
+          [intrinsic]
+        );
+      }
+      return intrinsic;
+    }, "callBoundIntrinsic");
+  }
+});
+
+// node_modules/.pnpm/side-channel-map@1.0.1/node_modules/side-channel-map/index.js
+var require_side_channel_map = __commonJS({
+  "node_modules/.pnpm/side-channel-map@1.0.1/node_modules/side-channel-map/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var GetIntrinsic = require_get_intrinsic();
+    var callBound = require_call_bound();
+    var inspect = require_object_inspect();
+    var $TypeError = require_type();
+    var $Map = GetIntrinsic("%Map%", true);
+    var $mapGet = callBound("Map.prototype.get", true);
+    var $mapSet = callBound("Map.prototype.set", true);
+    var $mapHas = callBound("Map.prototype.has", true);
+    var $mapDelete = callBound("Map.prototype.delete", true);
+    var $mapSize = callBound("Map.prototype.size", true);
+    module2.exports = !!$Map && /** @type {Exclude<import('.'), false>} */
+    /* @__PURE__ */ __name(function getSideChannelMap() {
+      var $m;
+      var channel = {
+        assert: /* @__PURE__ */ __name(function(key) {
+          if (!channel.has(key)) {
+            throw new $TypeError("Side channel does not contain " + inspect(key));
+          }
+        }, "assert"),
+        "delete": /* @__PURE__ */ __name(function(key) {
+          if ($m) {
+            var result = $mapDelete($m, key);
+            if ($mapSize($m) === 0) {
+              $m = void 0;
+            }
+            return result;
+          }
+          return false;
+        }, "delete"),
+        get: /* @__PURE__ */ __name(function(key) {
+          if ($m) {
+            return $mapGet($m, key);
+          }
+        }, "get"),
+        has: /* @__PURE__ */ __name(function(key) {
+          if ($m) {
+            return $mapHas($m, key);
+          }
+          return false;
+        }, "has"),
+        set: /* @__PURE__ */ __name(function(key, value) {
+          if (!$m) {
+            $m = new $Map();
+          }
+          $mapSet($m, key, value);
+        }, "set")
+      };
+      return channel;
+    }, "getSideChannelMap");
+  }
+});
+
+// node_modules/.pnpm/side-channel-weakmap@1.0.2/node_modules/side-channel-weakmap/index.js
+var require_side_channel_weakmap = __commonJS({
+  "node_modules/.pnpm/side-channel-weakmap@1.0.2/node_modules/side-channel-weakmap/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var GetIntrinsic = require_get_intrinsic();
+    var callBound = require_call_bound();
+    var inspect = require_object_inspect();
+    var getSideChannelMap = require_side_channel_map();
+    var $TypeError = require_type();
+    var $WeakMap = GetIntrinsic("%WeakMap%", true);
+    var $weakMapGet = callBound("WeakMap.prototype.get", true);
+    var $weakMapSet = callBound("WeakMap.prototype.set", true);
+    var $weakMapHas = callBound("WeakMap.prototype.has", true);
+    var $weakMapDelete = callBound("WeakMap.prototype.delete", true);
+    module2.exports = $WeakMap ? (
+      /** @type {Exclude<import('.'), false>} */
+      /* @__PURE__ */ __name(function getSideChannelWeakMap() {
+        var $wm;
+        var $m;
+        var channel = {
+          assert: /* @__PURE__ */ __name(function(key) {
+            if (!channel.has(key)) {
+              throw new $TypeError("Side channel does not contain " + inspect(key));
+            }
+          }, "assert"),
+          "delete": /* @__PURE__ */ __name(function(key) {
+            if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
+              if ($wm) {
+                return $weakMapDelete($wm, key);
+              }
+            } else if (getSideChannelMap) {
+              if ($m) {
+                return $m["delete"](key);
+              }
+            }
+            return false;
+          }, "delete"),
+          get: /* @__PURE__ */ __name(function(key) {
+            if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
+              if ($wm) {
+                return $weakMapGet($wm, key);
+              }
+            }
+            return $m && $m.get(key);
+          }, "get"),
+          has: /* @__PURE__ */ __name(function(key) {
+            if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
+              if ($wm) {
+                return $weakMapHas($wm, key);
+              }
+            }
+            return !!$m && $m.has(key);
+          }, "has"),
+          set: /* @__PURE__ */ __name(function(key, value) {
+            if ($WeakMap && key && (typeof key === "object" || typeof key === "function")) {
+              if (!$wm) {
+                $wm = new $WeakMap();
+              }
+              $weakMapSet($wm, key, value);
+            } else if (getSideChannelMap) {
+              if (!$m) {
+                $m = getSideChannelMap();
+              }
+              $m.set(key, value);
+            }
+          }, "set")
+        };
+        return channel;
+      }, "getSideChannelWeakMap")
+    ) : getSideChannelMap;
+  }
+});
+
+// node_modules/.pnpm/side-channel@1.1.0/node_modules/side-channel/index.js
+var require_side_channel = __commonJS({
+  "node_modules/.pnpm/side-channel@1.1.0/node_modules/side-channel/index.js"(exports2, module2) {
+    "use strict";
+    init_crypto_shim();
+    var $TypeError = require_type();
+    var inspect = require_object_inspect();
+    var getSideChannelList = require_side_channel_list();
+    var getSideChannelMap = require_side_channel_map();
+    var getSideChannelWeakMap = require_side_channel_weakmap();
+    var makeChannel = getSideChannelWeakMap || getSideChannelMap || getSideChannelList;
+    module2.exports = /* @__PURE__ */ __name(function getSideChannel() {
+      var $channelData;
+      var channel = {
+        assert: /* @__PURE__ */ __name(function(key) {
+          if (!channel.has(key)) {
+            throw new $TypeError("Side channel does not contain " + inspect(key));
+          }
+        }, "assert"),
+        "delete": /* @__PURE__ */ __name(function(key) {
+          return !!$channelData && $channelData["delete"](key);
+        }, "delete"),
+        get: /* @__PURE__ */ __name(function(key) {
+          return $channelData && $channelData.get(key);
+        }, "get"),
+        has: /* @__PURE__ */ __name(function(key) {
+          return !!$channelData && $channelData.has(key);
+        }, "has"),
+        set: /* @__PURE__ */ __name(function(key, value) {
+          if (!$channelData) {
+            $channelData = makeChannel();
+          }
+          $channelData.set(key, value);
+        }, "set")
       };
       return channel;
     }, "getSideChannel");
   }
 });
 
-// node_modules/@codahq/packs-sdk/node_modules/qs/lib/formats.js
+// node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/formats.js
 var require_formats = __commonJS({
-  "node_modules/@codahq/packs-sdk/node_modules/qs/lib/formats.js"(exports2, module2) {
+  "node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/formats.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
     var replace = String.prototype.replace;
@@ -2975,12 +3355,12 @@ var require_formats = __commonJS({
     module2.exports = {
       "default": Format.RFC3986,
       formatters: {
-        RFC1738: function(value) {
+        RFC1738: /* @__PURE__ */ __name(function(value) {
           return replace.call(value, percentTwenties, "+");
-        },
-        RFC3986: function(value) {
+        }, "RFC1738"),
+        RFC3986: /* @__PURE__ */ __name(function(value) {
           return String(value);
-        }
+        }, "RFC3986")
       },
       RFC1738: Format.RFC1738,
       RFC3986: Format.RFC3986
@@ -2988,9 +3368,9 @@ var require_formats = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/node_modules/qs/lib/utils.js
+// node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/utils.js
 var require_utils = __commonJS({
-  "node_modules/@codahq/packs-sdk/node_modules/qs/lib/utils.js"(exports2, module2) {
+  "node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/utils.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
     var formats = require_formats();
@@ -3188,9 +3568,9 @@ var require_utils = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/node_modules/qs/lib/stringify.js
+// node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/stringify.js
 var require_stringify = __commonJS({
-  "node_modules/@codahq/packs-sdk/node_modules/qs/lib/stringify.js"(exports2, module2) {
+  "node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/stringify.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
     var getSideChannel = require_side_channel();
@@ -3446,9 +3826,9 @@ var require_stringify = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/node_modules/qs/lib/parse.js
+// node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/parse.js
 var require_parse = __commonJS({
-  "node_modules/@codahq/packs-sdk/node_modules/qs/lib/parse.js"(exports2, module2) {
+  "node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/parse.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
     var utils = require_utils();
@@ -3649,9 +4029,9 @@ var require_parse = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/node_modules/qs/lib/index.js
+// node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/index.js
 var require_lib = __commonJS({
-  "node_modules/@codahq/packs-sdk/node_modules/qs/lib/index.js"(exports2, module2) {
+  "node_modules/.pnpm/qs@6.11.2/node_modules/qs/lib/index.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
     var stringify = require_stringify();
@@ -3665,16 +4045,15 @@ var require_lib = __commonJS({
   }
 });
 
-// node_modules/requires-port/index.js
+// node_modules/.pnpm/requires-port@1.0.0/node_modules/requires-port/index.js
 var require_requires_port = __commonJS({
-  "node_modules/requires-port/index.js"(exports2, module2) {
+  "node_modules/.pnpm/requires-port@1.0.0/node_modules/requires-port/index.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
     module2.exports = /* @__PURE__ */ __name(function required(port, protocol) {
       protocol = protocol.split(":")[0];
       port = +port;
-      if (!port)
-        return false;
+      if (!port) return false;
       switch (protocol) {
         case "http":
         case "ws":
@@ -3694,9 +4073,9 @@ var require_requires_port = __commonJS({
   }
 });
 
-// node_modules/querystringify/index.js
+// node_modules/.pnpm/querystringify@2.2.0/node_modules/querystringify/index.js
 var require_querystringify = __commonJS({
-  "node_modules/querystringify/index.js"(exports2) {
+  "node_modules/.pnpm/querystringify@2.2.0/node_modules/querystringify/index.js"(exports2) {
     "use strict";
     init_crypto_shim();
     var has = Object.prototype.hasOwnProperty;
@@ -3721,8 +4100,7 @@ var require_querystringify = __commonJS({
       var parser = /([^=?#&]+)=?([^&]*)/g, result = {}, part;
       while (part = parser.exec(query)) {
         var key = decode(part[1]), value = decode(part[2]);
-        if (key === null || value === null || key in result)
-          continue;
+        if (key === null || value === null || key in result) continue;
         result[key] = value;
       }
       return result;
@@ -3731,8 +4109,7 @@ var require_querystringify = __commonJS({
     function querystringify(obj, prefix) {
       prefix = prefix || "";
       var pairs = [], value, key;
-      if ("string" !== typeof prefix)
-        prefix = "?";
+      if ("string" !== typeof prefix) prefix = "?";
       for (key in obj) {
         if (has.call(obj, key)) {
           value = obj[key];
@@ -3741,8 +4118,7 @@ var require_querystringify = __commonJS({
           }
           key = encode(key);
           value = encode(value);
-          if (key === null || value === null)
-            continue;
+          if (key === null || value === null) continue;
           pairs.push(key + "=" + value);
         }
       }
@@ -3754,9 +4130,9 @@ var require_querystringify = __commonJS({
   }
 });
 
-// node_modules/url-parse/index.js
+// node_modules/.pnpm/url-parse@1.5.10/node_modules/url-parse/index.js
 var require_url_parse = __commonJS({
-  "node_modules/url-parse/index.js"(exports2, module2) {
+  "node_modules/.pnpm/url-parse@1.5.10/node_modules/url-parse/index.js"(exports2, module2) {
     "use strict";
     init_crypto_shim();
     var required = require_requires_port();
@@ -3793,14 +4169,10 @@ var require_url_parse = __commonJS({
     var ignore = { hash: 1, query: 1 };
     function lolcation(loc) {
       var globalVar;
-      if (typeof window !== "undefined")
-        globalVar = window;
-      else if (typeof global !== "undefined")
-        globalVar = global;
-      else if (typeof self !== "undefined")
-        globalVar = self;
-      else
-        globalVar = {};
+      if (typeof window !== "undefined") globalVar = window;
+      else if (typeof global !== "undefined") globalVar = global;
+      else if (typeof self !== "undefined") globalVar = self;
+      else globalVar = {};
       var location = globalVar.location || {};
       loc = loc || location;
       var finaldestination = {}, type = typeof loc, key;
@@ -3808,12 +4180,10 @@ var require_url_parse = __commonJS({
         finaldestination = new Url(unescape(loc.pathname), {});
       } else if ("string" === type) {
         finaldestination = new Url(loc, {});
-        for (key in ignore)
-          delete finaldestination[key];
+        for (key in ignore) delete finaldestination[key];
       } else if ("object" === type) {
         for (key in loc) {
-          if (key in ignore)
-            continue;
+          if (key in ignore) continue;
           finaldestination[key] = loc[key];
         }
         if (finaldestination.slashes === void 0) {
@@ -3875,8 +4245,7 @@ var require_url_parse = __commonJS({
     }
     __name(extractProtocol, "extractProtocol");
     function resolve(relative, base) {
-      if (relative === "")
-        return base;
+      if (relative === "") return base;
       var path = (base || "/").split("/").slice(0, -1).concat(relative.split("/")), i = path.length, last = path[i - 1], unshift = false, up = 0;
       while (i--) {
         if (path[i] === ".") {
@@ -3885,16 +4254,13 @@ var require_url_parse = __commonJS({
           path.splice(i, 1);
           up++;
         } else if (up) {
-          if (i === 0)
-            unshift = true;
+          if (i === 0) unshift = true;
           path.splice(i, 1);
           up--;
         }
       }
-      if (unshift)
-        path.unshift("");
-      if (last === "." || last === "..")
-        path.push("");
+      if (unshift) path.unshift("");
+      if (last === "." || last === "..") path.push("");
       return path.join("/");
     }
     __name(resolve, "resolve");
@@ -3909,8 +4275,7 @@ var require_url_parse = __commonJS({
         parser = location;
         location = null;
       }
-      if (parser && "function" !== typeof parser)
-        parser = qs.parse;
+      if (parser && "function" !== typeof parser) parser = qs.parse;
       location = lolcation(location);
       extracted = extractProtocol(address || "", location);
       relative = !extracted.protocol && !extracted.slashes;
@@ -3946,11 +4311,9 @@ var require_url_parse = __commonJS({
           address = address.slice(0, index.index);
         }
         url[key] = url[key] || (relative && instruction[3] ? location[key] || "" : "");
-        if (instruction[4])
-          url[key] = url[key].toLowerCase();
+        if (instruction[4]) url[key] = url[key].toLowerCase();
       }
-      if (parser)
-        url.query = parser(url.query);
+      if (parser) url.query = parser(url.query);
       if (relative && location.slashes && url.pathname.charAt(0) !== "/" && (url.pathname !== "" || location.pathname !== "")) {
         url.pathname = resolve(url.pathname, location.pathname);
       }
@@ -3998,8 +4361,7 @@ var require_url_parse = __commonJS({
           break;
         case "hostname":
           url[part] = value;
-          if (url.port)
-            value += ":" + url.port;
+          if (url.port) value += ":" + url.port;
           url.host = value;
           break;
         case "host":
@@ -4043,8 +4405,7 @@ var require_url_parse = __commonJS({
       }
       for (var i = 0; i < rules.length; i++) {
         var ins = rules[i];
-        if (ins[4])
-          url[ins[1]] = url[ins[1]].toLowerCase();
+        if (ins[4]) url[ins[1]] = url[ins[1]].toLowerCase();
       }
       url.auth = url.password ? url.username + ":" + url.password : url.username;
       url.origin = url.protocol !== "file:" && isSpecial(url.protocol) && url.host ? url.protocol + "//" + url.host : "null";
@@ -4053,16 +4414,13 @@ var require_url_parse = __commonJS({
     }
     __name(set, "set");
     function toString(stringify) {
-      if (!stringify || "function" !== typeof stringify)
-        stringify = qs.stringify;
+      if (!stringify || "function" !== typeof stringify) stringify = qs.stringify;
       var query, url = this, host = url.host, protocol = url.protocol;
-      if (protocol && protocol.charAt(protocol.length - 1) !== ":")
-        protocol += ":";
+      if (protocol && protocol.charAt(protocol.length - 1) !== ":") protocol += ":";
       var result = protocol + (url.protocol && url.slashes || isSpecial(url.protocol) ? "//" : "");
       if (url.username) {
         result += url.username;
-        if (url.password)
-          result += ":" + url.password;
+        if (url.password) result += ":" + url.password;
         result += "@";
       } else if (url.password) {
         result += ":" + url.password;
@@ -4075,10 +4433,8 @@ var require_url_parse = __commonJS({
       }
       result += host + url.pathname;
       query = "object" === typeof url.query ? stringify(url.query) : url.query;
-      if (query)
-        result += "?" !== query.charAt(0) ? "?" + query : query;
-      if (url.hash)
-        result += url.hash;
+      if (query) result += "?" !== query.charAt(0) ? "?" + query : query;
+      if (url.hash) result += url.hash;
       return result;
     }
     __name(toString, "toString");
@@ -4091,9 +4447,9 @@ var require_url_parse = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/helpers/url.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/url.js
 var require_url = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/helpers/url.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/url.js"(exports2) {
     "use strict";
     init_crypto_shim();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -4148,9 +4504,9 @@ var require_url = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/handler_templates.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/handler_templates.js
 var require_handler_templates = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/handler_templates.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/handler_templates.js"(exports2) {
     "use strict";
     init_crypto_shim();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -4385,13 +4741,13 @@ var require_handler_templates = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/api.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/api.js
 var require_api = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/api.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/api.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
-    exports2.maybeRewriteConnectionForFormula = exports2.maybeRewriteConnectionForNamedPropertyOptions = exports2.makeEmptyFormula = exports2.makeTranslateObjectFormula = exports2.makeDynamicSyncTable = exports2.makeSyncTableLegacy = exports2.makeSyncTable = exports2.makeObjectFormula = exports2.makeSimpleAutocompleteMetadataFormula = exports2.autocompleteSearchObjects = exports2.simpleAutocomplete = exports2.makePropertyOptionsFormula = exports2.makeMetadataFormula = exports2.normalizePropertyOptionsResults = exports2.makeFormula = exports2.makeStringFormula = exports2.makeNumericFormula = exports2.UpdateOutcome = exports2.isSyncPackFormula = exports2.isStringPackFormula = exports2.isObjectPackFormula = exports2.check = exports2.makeUserVisibleError = exports2.makeFileArrayParameter = exports2.makeFileParameter = exports2.makeImageArrayParameter = exports2.makeImageParameter = exports2.makeHtmlArrayParameter = exports2.makeHtmlParameter = exports2.makeDateArrayParameter = exports2.makeDateParameter = exports2.makeBooleanArrayParameter = exports2.makeBooleanParameter = exports2.makeNumericArrayParameter = exports2.makeNumericParameter = exports2.makeStringArrayParameter = exports2.makeStringParameter = exports2.makeParameter = exports2.wrapGetSchema = exports2.wrapMetadataFunction = exports2.isDynamicSyncTable = exports2.isUserVisibleError = exports2.ResponseSizeTooLargeError = exports2.MissingScopesError = exports2.StatusCodeError = exports2.UserVisibleError = void 0;
+    exports2.maybeRewriteConnectionForFormula = exports2.maybeRewriteConnectionForNamedPropertyOptions = exports2.makeEmptyFormula = exports2.makeTranslateObjectFormula = exports2.makeDynamicSyncTable = exports2.makeSyncTableLegacy = exports2.makeSyncTable = exports2.makeObjectFormula = exports2.makeSimpleAutocompleteMetadataFormula = exports2.autocompleteSearchObjects = exports2.simpleAutocomplete = exports2.makePropertyOptionsFormula = exports2.makeMetadataFormula = exports2.normalizePropertyOptionsResults = exports2.makeFormula = exports2.makeStringFormula = exports2.makeNumericFormula = exports2.UpdateOutcome = exports2.isSyncPackFormula = exports2.isStringPackFormula = exports2.isObjectPackFormula = exports2.check = exports2.makeUserVisibleError = exports2.makeFileArrayParameter = exports2.makeFileParameter = exports2.makeImageArrayParameter = exports2.makeImageParameter = exports2.makeHtmlArrayParameter = exports2.makeHtmlParameter = exports2.makeDateArrayParameter = exports2.makeDateParameter = exports2.makeBooleanArrayParameter = exports2.makeBooleanParameter = exports2.makeNumericArrayParameter = exports2.makeNumericParameter = exports2.makeStringArrayParameter = exports2.makeStringParameter = exports2.makeParameter = exports2.wrapGetSchema = exports2.wrapMetadataFunction = exports2.isDynamicSyncTable = exports2.isUserVisibleError = exports2.ResponseSizeTooLargeError = exports2.GoogleDwdError = exports2.MissingScopesError = exports2.StatusCodeError = exports2.UserVisibleError = void 0;
     var api_types_1 = require_api_types();
     var api_types_2 = require_api_types();
     var api_types_3 = require_api_types();
@@ -4469,6 +4825,19 @@ var require_api = __commonJS({
     __name(_MissingScopesError, "MissingScopesError");
     var MissingScopesError = _MissingScopesError;
     exports2.MissingScopesError = MissingScopesError;
+    var _GoogleDwdError = class _GoogleDwdError extends Error {
+      /** @hidden */
+      constructor(message) {
+        super(message || "Google DWD error");
+        this.name = "GoogleDwdError";
+      }
+      static isGoogleDwdError(err) {
+        return "name" in err && err.name === _GoogleDwdError.name;
+      }
+    };
+    __name(_GoogleDwdError, "GoogleDwdError");
+    var GoogleDwdError = _GoogleDwdError;
+    exports2.GoogleDwdError = GoogleDwdError;
     var _ResponseSizeTooLargeError = class _ResponseSizeTooLargeError extends Error {
       /** @hidden */
       constructor(message) {
@@ -4528,7 +4897,7 @@ var require_api = __commonJS({
     __name(wrapGetSchema, "wrapGetSchema");
     exports2.wrapGetSchema = wrapGetSchema;
     function makeParameter2(paramDefinition) {
-      const { type, autocomplete: autocompleteDefOrItems, crawlStrategy: crawlStrategyDef, ...rest } = paramDefinition;
+      const { type, autocomplete: autocompleteDefOrItems, crawlStrategy: crawlStrategyDef, allowManualInput: allowManualInputDef, ...rest } = paramDefinition;
       const actualType = api_types_4.ParameterTypeInputMap[type];
       let autocomplete;
       if (Array.isArray(autocompleteDefOrItems)) {
@@ -4552,7 +4921,14 @@ var require_api = __commonJS({
           crawlStrategy = crawlStrategyDef;
         }
       }
-      return Object.freeze({ ...rest, autocomplete, type: actualType, crawlStrategy });
+      const allowManualInput = !(allowManualInputDef === false);
+      return Object.freeze({
+        ...rest,
+        allowManualInput,
+        autocomplete,
+        type: actualType,
+        crawlStrategy
+      });
     }
     __name(makeParameter2, "makeParameter");
     exports2.makeParameter = makeParameter2;
@@ -4659,7 +5035,10 @@ var require_api = __commonJS({
       UpdateOutcome2["Error"] = "error";
     })(UpdateOutcome || (exports2.UpdateOutcome = UpdateOutcome = {}));
     function makeNumericFormula(definition) {
-      return Object.assign({}, definition, { resultType: api_types_6.Type.number });
+      return Object.assign({}, definition, {
+        resultType: api_types_6.Type.number,
+        validateParameters: wrapMetadataFunction(definition.validateParameters)
+      });
     }
     __name(makeNumericFormula, "makeNumericFormula");
     exports2.makeNumericFormula = makeNumericFormula;
@@ -4667,6 +5046,7 @@ var require_api = __commonJS({
       const { response } = definition;
       return Object.assign({}, definition, {
         resultType: api_types_6.Type.string,
+        validateParameters: wrapMetadataFunction(definition.validateParameters),
         ...response && { schema: response.schema }
       });
     }
@@ -4679,7 +5059,8 @@ var require_api = __commonJS({
           const def = {
             ...fullDefinition,
             codaType: "codaType" in fullDefinition ? fullDefinition.codaType : void 0,
-            formulaSchema: "schema" in fullDefinition ? fullDefinition.schema : void 0
+            formulaSchema: "schema" in fullDefinition ? fullDefinition.schema : void 0,
+            validateParameters: wrapMetadataFunction(fullDefinition.validateParameters)
           };
           const { onError: _, resultType: unused, codaType, formulaSchema, ...rest } = def;
           (0, ensure_1.assertCondition)(codaType !== schema_1.ValueHintType.SelectList, "ValueHintType.SelectList is not supported for formula result types.");
@@ -4695,7 +5076,8 @@ var require_api = __commonJS({
           const def = {
             ...fullDefinition,
             codaType: "codaType" in fullDefinition ? fullDefinition.codaType : void 0,
-            formulaSchema: "schema" in fullDefinition ? fullDefinition.schema : void 0
+            formulaSchema: "schema" in fullDefinition ? fullDefinition.schema : void 0,
+            validateParameters: wrapMetadataFunction(fullDefinition.validateParameters)
           };
           const { onError: _, resultType: unused, codaType, formulaSchema, ...rest } = def;
           const numericFormula = {
@@ -4710,7 +5092,8 @@ var require_api = __commonJS({
           const { onError: _, resultType: unused, ...rest } = fullDefinition;
           const booleanFormula = {
             ...rest,
-            resultType: api_types_6.Type.boolean
+            resultType: api_types_6.Type.boolean,
+            validateParameters: wrapMetadataFunction(fullDefinition.validateParameters)
           };
           formula = booleanFormula;
           break;
@@ -4722,7 +5105,8 @@ var require_api = __commonJS({
             // TypeOf<SchemaType<ArraySchema<SchemaT>>> is always Type.object but TS can't infer this.
             resultType: api_types_6.Type.object,
             // The deepCopy() is here to drop property option functions, which have no effect on non-sync formulas.
-            schema: (0, object_utils_1.deepCopy)((0, schema_5.normalizeSchema)({ type: schema_2.ValueType.Array, items }))
+            schema: (0, object_utils_1.deepCopy)((0, schema_5.normalizeSchema)({ type: schema_2.ValueType.Array, items })),
+            validateParameters: wrapMetadataFunction(fullDefinition.validateParameters)
           };
           formula = arrayFormula;
           break;
@@ -4733,7 +5117,8 @@ var require_api = __commonJS({
             ...rest,
             resultType: api_types_6.Type.object,
             // The deepCopy() is here to drop property option functions, which have no effect on non-sync formulas.
-            schema: (0, object_utils_1.deepCopy)((0, schema_5.normalizeSchema)(schema))
+            schema: (0, object_utils_1.deepCopy)((0, schema_5.normalizeSchema)(schema)),
+            validateParameters: wrapMetadataFunction(fullDefinition.validateParameters)
           };
           formula = objectFormula;
           break;
@@ -4809,6 +5194,7 @@ var require_api = __commonJS({
         ],
         examples: [],
         connectionRequirement: (options === null || options === void 0 ? void 0 : options.connectionRequirement) || api_types_1.ConnectionRequirement.Optional
+        // TODO(gary): remove once we stop using makeObjectFormula above
       });
     }
     __name(makeMetadataFormula, "makeMetadataFormula");
@@ -4926,12 +5312,13 @@ var require_api = __commonJS({
       return Object.assign({}, definition, {
         resultType: api_types_6.Type.object,
         execute,
-        schema
+        schema,
+        validateParameters: wrapMetadataFunction(definition.validateParameters)
       });
     }
     __name(makeObjectFormula, "makeObjectFormula");
     exports2.makeObjectFormula = makeObjectFormula;
-    function makeSyncTable({ name, description, identityName, schema: inputSchema, formula, connectionRequirement, dynamicOptions = {}, role }) {
+    function makeSyncTable({ name, displayName, description, identityName, schema: inputSchema, formula, connectionRequirement, dynamicOptions = {}, role }) {
       const { getSchema: getSchemaDef, entityName, defaultAddDynamicColumns } = dynamicOptions;
       const { execute: wrappedExecute, executeUpdate: wrappedExecuteUpdate, executeGetPermissions, onError, ...definition } = maybeRewriteConnectionForFormula(formula, connectionRequirement);
       const schemaDef = (0, object_utils_1.deepCopy)(inputSchema);
@@ -5006,7 +5393,7 @@ var require_api = __commonJS({
         }
         const appliedSchema = context.sync.schema;
         const result = responseHandler({ body: syncResult.result || [], status: 200, headers: {} }, appliedSchema);
-        const { continuation, completion, deletedItemIds, deletionPredicate } = syncResult;
+        const { continuation, completion, deletedItemIds, deletedRowIds, permissionsContext } = syncResult;
         const returnValue = {
           result
         };
@@ -5016,11 +5403,12 @@ var require_api = __commonJS({
         if (completion) {
           returnValue.completion = completion;
         }
-        if (deletedItemIds) {
-          returnValue.deletedItemIds = deletedItemIds;
+        if (deletedRowIds !== null && deletedRowIds !== void 0 ? deletedRowIds : deletedItemIds) {
+          returnValue.deletedRowIds = deletedRowIds !== null && deletedRowIds !== void 0 ? deletedRowIds : deletedItemIds;
+          returnValue.deletedItemIds = returnValue.deletedRowIds;
         }
-        if (deletionPredicate) {
-          returnValue.deletionPredicate = deletionPredicate;
+        if (permissionsContext) {
+          returnValue.permissionsContext = permissionsContext;
         }
         return returnValue;
       }, "exec");
@@ -5033,6 +5421,7 @@ var require_api = __commonJS({
       }, "execUpdate") : void 0;
       return {
         name,
+        displayName,
         description,
         schema: normalizedSchema,
         identityName,
@@ -5047,7 +5436,8 @@ var require_api = __commonJS({
           supportsGetPermissions: Boolean(executeGetPermissions),
           connectionRequirement: definition.connectionRequirement || connectionRequirement,
           resultType: api_types_6.Type.object,
-          executeGetPermissions
+          executeGetPermissions,
+          validateParameters: wrapMetadataFunction(definition.validateParameters)
         },
         getSchema: maybeRewriteConnectionForFormula(getSchema, connectionRequirement),
         entityName,
@@ -5058,7 +5448,7 @@ var require_api = __commonJS({
     }
     __name(makeSyncTable, "makeSyncTable");
     exports2.makeSyncTable = makeSyncTable;
-    function makeSyncTableLegacy(name, schema, formula, connectionRequirement, dynamicOptions = {}) {
+    function makeSyncTableLegacy(name, schema, formula, connectionRequirement, dynamicOptions = {}, displayName) {
       var _a;
       if (!((_a = schema.identity) === null || _a === void 0 ? void 0 : _a.name)) {
         throw new Error("Legacy sync tables must specify identity.name");
@@ -5068,6 +5458,7 @@ var require_api = __commonJS({
       }
       return makeSyncTable({
         name,
+        displayName,
         identityName: schema.identity.name,
         schema,
         formula,
@@ -5077,7 +5468,7 @@ var require_api = __commonJS({
     }
     __name(makeSyncTableLegacy, "makeSyncTableLegacy");
     exports2.makeSyncTableLegacy = makeSyncTableLegacy;
-    function makeDynamicSyncTable({ name, description, getName: getNameDef, getSchema: getSchemaDef, identityName, getDisplayUrl: getDisplayUrlDef, formula, listDynamicUrls: listDynamicUrlsDef, searchDynamicUrls: searchDynamicUrlsDef, entityName, connectionRequirement, defaultAddDynamicColumns, placeholderSchema: placeholderSchemaInput, propertyOptions }) {
+    function makeDynamicSyncTable({ name, displayName, description, getName: getNameDef, getSchema: getSchemaDef, identityName, getDisplayUrl: getDisplayUrlDef, formula, listDynamicUrls: listDynamicUrlsDef, searchDynamicUrls: searchDynamicUrlsDef, entityName, connectionRequirement, defaultAddDynamicColumns, placeholderSchema: placeholderSchemaInput, propertyOptions }) {
       const placeholderSchema = placeholderSchemaInput || // default placeholder only shows a column of id, which will be replaced later by the dynamic schema.
       (0, schema_3.makeObjectSchema)({
         type: schema_2.ValueType.Object,
@@ -5095,6 +5486,7 @@ var require_api = __commonJS({
       const searchDynamicUrls = wrapMetadataFunction(searchDynamicUrlsDef);
       const table = makeSyncTable({
         name,
+        displayName,
         description,
         identityName,
         schema: placeholderSchema,
@@ -5130,7 +5522,8 @@ var require_api = __commonJS({
       return Object.assign({}, rest, {
         execute,
         resultType: api_types_6.Type.object,
-        schema: response.schema
+        schema: response.schema,
+        validateParameters: wrapMetadataFunction(definition.validateParameters)
       });
     }
     __name(makeTranslateObjectFormula, "makeTranslateObjectFormula");
@@ -5145,7 +5538,8 @@ var require_api = __commonJS({
       __name(execute, "execute");
       return Object.assign({}, rest, {
         execute,
-        resultType: api_types_6.Type.string
+        resultType: api_types_6.Type.string,
+        validateParameters: wrapMetadataFunction(definition.validateParameters)
       });
     }
     __name(makeEmptyFormula, "makeEmptyFormula");
@@ -5234,9 +5628,9 @@ var require_api = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/builder.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/builder.js
 var require_builder = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/builder.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/builder.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5262,10 +5656,12 @@ var require_builder = __commonJS({
        * rather than constructing a builder directly.
        */
       constructor(definition) {
-        const { formulas, formats, syncTables, networkDomains, defaultAuthentication, systemConnectionAuthentication, version, formulaNamespace } = definition || {};
+        const { formulas, formats, syncTables, skills, networkDomains, defaultAuthentication, systemConnectionAuthentication, version, formulaNamespace, skillEntrypoints } = definition || {};
         this.formulas = formulas || [];
         this.formats = formats || [];
         this.syncTables = syncTables || [];
+        this.skills = skills || [];
+        this.skillEntrypoints = skillEntrypoints;
         this.networkDomains = networkDomains || [];
         this.defaultAuthentication = defaultAuthentication;
         this.systemConnectionAuthentication = systemConnectionAuthentication;
@@ -5376,6 +5772,43 @@ var require_builder = __commonJS({
        */
       addColumnFormat(format) {
         this.formats.push(format);
+        return this;
+      }
+      /**
+       * Adds a skill definition to this pack.
+       *
+       * In the web editor, the `/Skill` shortcut will insert a snippet of a skeleton skill.
+       *
+       * @example
+       * ```
+       * pack.addSkill({
+       *   name: 'MySkill',
+       *   displayName: 'My Display Name',
+       *   description: 'My description.',
+       *   prompt: 'My prompt',
+       *    tools: [{type: ToolType.Knowledge, source: {type: KnowledgeToolSourceType.Global}}]
+       * });
+       * ```
+       * @hidden
+       */
+      addSkill(skill) {
+        this.skills.push(skill);
+        return this;
+      }
+      /**
+       * Sets the entrypoints that the pack agent can be invoked from.
+       *
+       * @example
+       * ```
+       * pack.setSkillEntrypoints({
+       *   benchInitialization: {skillName: 'MySkill'},
+       *   defaultChat: {skillName: 'MySkill'},
+       * });
+       * ```
+       * @hidden
+       */
+      setSkillEntrypoints(entrypoints) {
+        this.skillEntrypoints = entrypoints;
         return this;
       }
       _wrapAuthenticationFunctions(authentication) {
@@ -5543,9 +5976,9 @@ var require_builder = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/helpers/schema.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/schema.js
 var require_schema2 = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/helpers/schema.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/schema.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5565,9 +5998,9 @@ var require_schema2 = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/helpers/svg.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/svg.js
 var require_svg = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/helpers/svg.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/helpers/svg.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -5581,234 +6014,250 @@ var require_svg = __commonJS({
   }
 });
 
-// node_modules/@codahq/packs-sdk/dist/index.js
+// node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/index.js
 var require_dist = __commonJS({
-  "node_modules/@codahq/packs-sdk/dist/index.js"(exports2) {
+  "node_modules/.pnpm/@codahq+packs-sdk@1.10.1/node_modules/@codahq/packs-sdk/dist/index.js"(exports2) {
     "use strict";
     init_crypto_shim();
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.makeObjectSchema = exports2.makeAttributionNode = exports2.generateSchema = exports2.ValueType = exports2.ValueHintType = exports2.ScaleIconSet = exports2.PropertyLabelValueTemplate = exports2.LinkDisplayType = exports2.IndexingStrategy = exports2.ImageOutline = exports2.ImageShapeStyle = exports2.ImageCornerStyle = exports2.EmailDisplayType = exports2.DurationUnit = exports2.CurrencyFormat = exports2.AttributionNodeType = exports2.ensureUnreachable = exports2.ensureNonEmptyString = exports2.ensureExists = exports2.assertCondition = exports2.SvgConstants = exports2.getEffectivePropertyKeysFromSchema = exports2.withQueryParams = exports2.joinUrl = exports2.getQueryParams = exports2.simpleAutocomplete = exports2.makeSimpleAutocompleteMetadataFormula = exports2.autocompleteSearchObjects = exports2.makeParameter = exports2.makeTranslateObjectFormula = exports2.makeSyncTable = exports2.makeFormula = exports2.makeEmptyFormula = exports2.makeDynamicSyncTable = exports2.makePropertyOptionsFormula = exports2.makeMetadataFormula = exports2.UserVisibleError = exports2.Type = exports2.MissingScopesError = exports2.StatusCodeError = exports2.PrecannedDateRange = exports2.ParameterType = exports2.NetworkConnection = exports2.UpdateOutcome = exports2.ConnectionRequirement = exports2.OptionsType = exports2.PackDefinitionBuilder = exports2.newPack = exports2.PostSetupType = exports2.AuthenticationType = void 0;
-    exports2.TokenExchangeCredentialsLocation = exports2.ValidFetchMethods = exports2.withIdentity = exports2.makeSchema = exports2.makeReferenceSchemaFromObjectSchema = void 0;
+    exports2.ToolType = exports2.ScreenAnnotationType = exports2.KnowledgeToolSourceType = exports2.PermissionSyncMode = exports2.TokenExchangeCredentialsLocation = exports2.ValidFetchMethods = exports2.withIdentity = exports2.makeSchema = exports2.makeReferenceSchemaFromObjectSchema = void 0;
     var types_1 = require_types();
-    Object.defineProperty(exports2, "AuthenticationType", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "AuthenticationType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return types_1.AuthenticationType;
-    } });
+    }, "get") });
     var types_2 = require_types();
-    Object.defineProperty(exports2, "PostSetupType", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "PostSetupType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return types_2.PostSetupType;
-    } });
+    }, "get") });
     var builder_1 = require_builder();
-    Object.defineProperty(exports2, "newPack", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "newPack", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return builder_1.newPack;
-    } });
+    }, "get") });
     var builder_2 = require_builder();
-    Object.defineProperty(exports2, "PackDefinitionBuilder", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "PackDefinitionBuilder", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return builder_2.PackDefinitionBuilder;
-    } });
+    }, "get") });
     var api_types_1 = require_api_types();
-    Object.defineProperty(exports2, "OptionsType", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "OptionsType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_types_1.OptionsType;
-    } });
+    }, "get") });
     var api_types_2 = require_api_types();
-    Object.defineProperty(exports2, "ConnectionRequirement", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ConnectionRequirement", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_types_2.ConnectionRequirement;
-    } });
+    }, "get") });
     var api_1 = require_api();
-    Object.defineProperty(exports2, "UpdateOutcome", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "UpdateOutcome", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_1.UpdateOutcome;
-    } });
+    }, "get") });
     var api_types_3 = require_api_types();
-    Object.defineProperty(exports2, "NetworkConnection", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "NetworkConnection", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_types_3.NetworkConnection;
-    } });
+    }, "get") });
     var api_types_4 = require_api_types();
-    Object.defineProperty(exports2, "ParameterType", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ParameterType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_types_4.ParameterType;
-    } });
+    }, "get") });
     var api_types_5 = require_api_types();
-    Object.defineProperty(exports2, "PrecannedDateRange", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "PrecannedDateRange", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_types_5.PrecannedDateRange;
-    } });
+    }, "get") });
     var api_2 = require_api();
-    Object.defineProperty(exports2, "StatusCodeError", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "StatusCodeError", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_2.StatusCodeError;
-    } });
+    }, "get") });
     var api_3 = require_api();
-    Object.defineProperty(exports2, "MissingScopesError", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "MissingScopesError", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_3.MissingScopesError;
-    } });
+    }, "get") });
     var api_types_6 = require_api_types();
-    Object.defineProperty(exports2, "Type", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "Type", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_types_6.Type;
-    } });
+    }, "get") });
     var api_4 = require_api();
-    Object.defineProperty(exports2, "UserVisibleError", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "UserVisibleError", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_4.UserVisibleError;
-    } });
+    }, "get") });
     var api_5 = require_api();
-    Object.defineProperty(exports2, "makeMetadataFormula", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeMetadataFormula", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_5.makeMetadataFormula;
-    } });
+    }, "get") });
     var api_6 = require_api();
-    Object.defineProperty(exports2, "makePropertyOptionsFormula", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makePropertyOptionsFormula", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_6.makePropertyOptionsFormula;
-    } });
+    }, "get") });
     var api_7 = require_api();
-    Object.defineProperty(exports2, "makeDynamicSyncTable", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeDynamicSyncTable", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_7.makeDynamicSyncTable;
-    } });
+    }, "get") });
     var api_8 = require_api();
-    Object.defineProperty(exports2, "makeEmptyFormula", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeEmptyFormula", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_8.makeEmptyFormula;
-    } });
+    }, "get") });
     var api_9 = require_api();
-    Object.defineProperty(exports2, "makeFormula", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeFormula", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_9.makeFormula;
-    } });
+    }, "get") });
     var api_10 = require_api();
-    Object.defineProperty(exports2, "makeSyncTable", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeSyncTable", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_10.makeSyncTable;
-    } });
+    }, "get") });
     var api_11 = require_api();
-    Object.defineProperty(exports2, "makeTranslateObjectFormula", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeTranslateObjectFormula", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_11.makeTranslateObjectFormula;
-    } });
+    }, "get") });
     var api_12 = require_api();
-    Object.defineProperty(exports2, "makeParameter", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeParameter", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_12.makeParameter;
-    } });
+    }, "get") });
     var api_13 = require_api();
-    Object.defineProperty(exports2, "autocompleteSearchObjects", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "autocompleteSearchObjects", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_13.autocompleteSearchObjects;
-    } });
+    }, "get") });
     var api_14 = require_api();
-    Object.defineProperty(exports2, "makeSimpleAutocompleteMetadataFormula", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeSimpleAutocompleteMetadataFormula", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_14.makeSimpleAutocompleteMetadataFormula;
-    } });
+    }, "get") });
     var api_15 = require_api();
-    Object.defineProperty(exports2, "simpleAutocomplete", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "simpleAutocomplete", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_15.simpleAutocomplete;
-    } });
+    }, "get") });
     var url_1 = require_url();
-    Object.defineProperty(exports2, "getQueryParams", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "getQueryParams", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return url_1.getQueryParams;
-    } });
+    }, "get") });
     var url_2 = require_url();
-    Object.defineProperty(exports2, "joinUrl", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "joinUrl", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return url_2.join;
-    } });
+    }, "get") });
     var url_3 = require_url();
-    Object.defineProperty(exports2, "withQueryParams", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "withQueryParams", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return url_3.withQueryParams;
-    } });
+    }, "get") });
     var schema_1 = require_schema2();
-    Object.defineProperty(exports2, "getEffectivePropertyKeysFromSchema", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "getEffectivePropertyKeysFromSchema", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_1.getEffectivePropertyKeysFromSchema;
-    } });
+    }, "get") });
     var svg_1 = require_svg();
-    Object.defineProperty(exports2, "SvgConstants", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "SvgConstants", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return svg_1.SvgConstants;
-    } });
+    }, "get") });
     var ensure_1 = require_ensure();
-    Object.defineProperty(exports2, "assertCondition", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "assertCondition", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return ensure_1.assertCondition;
-    } });
+    }, "get") });
     var ensure_2 = require_ensure();
-    Object.defineProperty(exports2, "ensureExists", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ensureExists", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return ensure_2.ensureExists;
-    } });
+    }, "get") });
     var ensure_3 = require_ensure();
-    Object.defineProperty(exports2, "ensureNonEmptyString", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ensureNonEmptyString", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return ensure_3.ensureNonEmptyString;
-    } });
+    }, "get") });
     var ensure_4 = require_ensure();
-    Object.defineProperty(exports2, "ensureUnreachable", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ensureUnreachable", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return ensure_4.ensureUnreachable;
-    } });
+    }, "get") });
     var schema_2 = require_schema();
-    Object.defineProperty(exports2, "AttributionNodeType", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "AttributionNodeType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_2.AttributionNodeType;
-    } });
+    }, "get") });
     var schema_3 = require_schema();
-    Object.defineProperty(exports2, "CurrencyFormat", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "CurrencyFormat", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_3.CurrencyFormat;
-    } });
+    }, "get") });
     var schema_4 = require_schema();
-    Object.defineProperty(exports2, "DurationUnit", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "DurationUnit", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_4.DurationUnit;
-    } });
+    }, "get") });
     var schema_5 = require_schema();
-    Object.defineProperty(exports2, "EmailDisplayType", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "EmailDisplayType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_5.EmailDisplayType;
-    } });
+    }, "get") });
     var schema_6 = require_schema();
-    Object.defineProperty(exports2, "ImageCornerStyle", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ImageCornerStyle", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_6.ImageCornerStyle;
-    } });
+    }, "get") });
     var schema_7 = require_schema();
-    Object.defineProperty(exports2, "ImageShapeStyle", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ImageShapeStyle", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_7.ImageShapeStyle;
-    } });
+    }, "get") });
     var schema_8 = require_schema();
-    Object.defineProperty(exports2, "ImageOutline", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ImageOutline", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_8.ImageOutline;
-    } });
+    }, "get") });
     var schema_9 = require_schema();
-    Object.defineProperty(exports2, "IndexingStrategy", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "IndexingStrategy", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_9.IndexingStrategy;
-    } });
+    }, "get") });
     var schema_10 = require_schema();
-    Object.defineProperty(exports2, "LinkDisplayType", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "LinkDisplayType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_10.LinkDisplayType;
-    } });
+    }, "get") });
     var schema_11 = require_schema();
-    Object.defineProperty(exports2, "PropertyLabelValueTemplate", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "PropertyLabelValueTemplate", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_11.PropertyLabelValueTemplate;
-    } });
+    }, "get") });
     var schema_12 = require_schema();
-    Object.defineProperty(exports2, "ScaleIconSet", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ScaleIconSet", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_12.ScaleIconSet;
-    } });
+    }, "get") });
     var schema_13 = require_schema();
-    Object.defineProperty(exports2, "ValueHintType", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ValueHintType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_13.ValueHintType;
-    } });
+    }, "get") });
     var schema_14 = require_schema();
-    Object.defineProperty(exports2, "ValueType", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ValueType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_14.ValueType;
-    } });
+    }, "get") });
     var schema_15 = require_schema();
-    Object.defineProperty(exports2, "generateSchema", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "generateSchema", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_15.generateSchema;
-    } });
+    }, "get") });
     var schema_16 = require_schema();
-    Object.defineProperty(exports2, "makeAttributionNode", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeAttributionNode", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_16.makeAttributionNode;
-    } });
+    }, "get") });
     var schema_17 = require_schema();
-    Object.defineProperty(exports2, "makeObjectSchema", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeObjectSchema", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_17.makeObjectSchema;
-    } });
+    }, "get") });
     var schema_18 = require_schema();
-    Object.defineProperty(exports2, "makeReferenceSchemaFromObjectSchema", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeReferenceSchemaFromObjectSchema", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_18.makeReferenceSchemaFromObjectSchema;
-    } });
+    }, "get") });
     var schema_19 = require_schema();
-    Object.defineProperty(exports2, "makeSchema", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "makeSchema", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_19.makeSchema;
-    } });
+    }, "get") });
     var schema_20 = require_schema();
-    Object.defineProperty(exports2, "withIdentity", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "withIdentity", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return schema_20.withIdentity;
-    } });
+    }, "get") });
     var api_types_7 = require_api_types();
-    Object.defineProperty(exports2, "ValidFetchMethods", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "ValidFetchMethods", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return api_types_7.ValidFetchMethods;
-    } });
+    }, "get") });
     var types_3 = require_types();
-    Object.defineProperty(exports2, "TokenExchangeCredentialsLocation", { enumerable: true, get: function() {
+    Object.defineProperty(exports2, "TokenExchangeCredentialsLocation", { enumerable: true, get: /* @__PURE__ */ __name(function() {
       return types_3.TokenExchangeCredentialsLocation;
-    } });
+    }, "get") });
+    var api_types_8 = require_api_types();
+    Object.defineProperty(exports2, "PermissionSyncMode", { enumerable: true, get: /* @__PURE__ */ __name(function() {
+      return api_types_8.PermissionSyncMode;
+    }, "get") });
+    var types_4 = require_types();
+    Object.defineProperty(exports2, "KnowledgeToolSourceType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
+      return types_4.KnowledgeToolSourceType;
+    }, "get") });
+    var types_5 = require_types();
+    Object.defineProperty(exports2, "ScreenAnnotationType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
+      return types_5.ScreenAnnotationType;
+    }, "get") });
+    var types_6 = require_types();
+    Object.defineProperty(exports2, "ToolType", { enumerable: true, get: /* @__PURE__ */ __name(function() {
+      return types_6.ToolType;
+    }, "get") });
   }
 });
 
@@ -5824,8 +6273,7 @@ var coda = __toESM(require_dist());
 // src/helpers.ts
 init_crypto_shim();
 function calculatePayment(rate, periods, presentValue, paymentTiming = "end") {
-  if (rate === 0)
-    return -presentValue / periods;
+  if (rate === 0) return -presentValue / periods;
   const factor = paymentTiming === "beginning" ? 1 + rate : 1;
   return -(rate * presentValue * factor) / (1 - Math.pow(1 + rate, -periods));
 }
@@ -5844,8 +6292,7 @@ function calculateFutureValue(rate, periods, payment, presentValue = 0, paymentT
 __name(calculateFutureValue, "calculateFutureValue");
 function calculatePeriods(rate, payment, presentValue, futureValue = 0, paymentTiming = "end") {
   const denominator = payment + rate * presentValue * (paymentTiming === "beginning" ? 1 + rate : 1);
-  if (denominator === 0)
-    throw new Error("Denominator cannot be zero");
+  if (denominator === 0) throw new Error("Denominator cannot be zero");
   return Math.log((payment + rate * futureValue) / denominator) / Math.log(1 + rate);
 }
 __name(calculatePeriods, "calculatePeriods");
@@ -5962,8 +6409,7 @@ function irr(amounts, guess = 0.1) {
 }
 __name(irr, "irr");
 function xirr(dates, amounts, guess = 0.1) {
-  if (dates.length !== amounts.length)
-    throw new Error("Dates and amounts must have the same length");
+  if (dates.length !== amounts.length) throw new Error("Dates and amounts must have the same length");
   const maxIterations = 1e3;
   const tolerance = 1e-7;
   let rate = guess;
@@ -6017,11 +6463,9 @@ function toFiscal(date, firstMonth, type = "full") {
     Dec: 11
   };
   const firstMonthIndex = monthMap[firstMonth];
-  if (firstMonthIndex === void 0)
-    throw new Error("Invalid first month");
+  if (firstMonthIndex === void 0) throw new Error("Invalid first month");
   let fiscalYear = date.getFullYear();
-  if (date.getMonth() < firstMonthIndex)
-    fiscalYear -= 1;
+  if (date.getMonth() < firstMonthIndex) fiscalYear -= 1;
   let fiscalPeriod = "";
   switch (type) {
     case "year":
@@ -6085,9 +6529,9 @@ pack.addFormula({
   ],
   // Output type
   resultType: coda.ValueType.Number,
-  execute: async function([rate, periods, presentValue, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, periods, presentValue, paymentTiming = "end"], context) {
     return calculatePayment(rate, periods, presentValue, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "PresentValue",
@@ -6126,9 +6570,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, periods, payment, futureValue = 0, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, periods, payment, futureValue = 0, paymentTiming = "end"], context) {
     return calculatePresentValue(rate, periods, payment, futureValue, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "FutureValue",
@@ -6167,9 +6611,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, periods, payment, presentValue = 0, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, periods, payment, presentValue = 0, paymentTiming = "end"], context) {
     return calculateFutureValue(rate, periods, payment, presentValue, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "Periods",
@@ -6208,9 +6652,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, payment, presentValue, futureValue = 0, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, payment, presentValue, futureValue = 0, paymentTiming = "end"], context) {
     return calculatePeriods(rate, payment, presentValue, futureValue, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "Rate",
@@ -6256,9 +6700,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([periods, payment, presentValue, futureValue = 0, paymentTiming = "end", guess = 0.1], context) {
+  execute: /* @__PURE__ */ __name(async function([periods, payment, presentValue, futureValue = 0, paymentTiming = "end", guess = 0.1], context) {
     return calculateRate(periods, payment, presentValue, futureValue, paymentTiming, guess);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "CumulativeInterest",
@@ -6303,9 +6747,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, periods, presentValue, startPeriod, endPeriod, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, periods, presentValue, startPeriod, endPeriod, paymentTiming = "end"], context) {
     return cumulativeInterest(rate, periods, presentValue, startPeriod, endPeriod, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "CumulativePrincipal",
@@ -6350,9 +6794,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, periods, presentValue, startPeriod, endPeriod, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, periods, presentValue, startPeriod, endPeriod, paymentTiming = "end"], context) {
     return cumulativePrincipal(rate, periods, presentValue, startPeriod, endPeriod, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "InterestPayment",
@@ -6391,9 +6835,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, periods, presentValue, period, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, periods, presentValue, period, paymentTiming = "end"], context) {
     return interestPayment(rate, periods, presentValue, period, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "PrincipalPayment",
@@ -6432,9 +6876,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, periods, presentValue, period, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, periods, presentValue, period, paymentTiming = "end"], context) {
     return principalPayment(rate, periods, presentValue, period, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "TotalInterest",
@@ -6467,9 +6911,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, periods, presentValue, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, periods, presentValue, paymentTiming = "end"], context) {
     return totalInterest(rate, periods, presentValue, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "PrincipalBalance",
@@ -6508,9 +6952,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, periods, presentValue, period, paymentTiming = "end"], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, periods, presentValue, period, paymentTiming = "end"], context) {
     return principalBalance(rate, periods, presentValue, period, paymentTiming);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "NPV",
@@ -6531,12 +6975,12 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([rate, amounts], context) {
+  execute: /* @__PURE__ */ __name(async function([rate, amounts], context) {
     if (!Array.isArray(amounts)) {
       throw new Error("Amounts must be a defined array of numbers.");
     }
     return npv(rate, amounts);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "IRR",
@@ -6558,12 +7002,12 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([amounts, guess], context) {
+  execute: /* @__PURE__ */ __name(async function([amounts, guess], context) {
     if (!Array.isArray(amounts)) {
       throw new Error("Amounts must be a defined array of numbers.");
     }
     return irr(amounts, guess);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "XIRR",
@@ -6592,7 +7036,7 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([dates, amounts, guess], context) {
+  execute: /* @__PURE__ */ __name(async function([dates, amounts, guess], context) {
     if (!dates || !Array.isArray(dates)) {
       throw new Error("Dates must be a defined array of strings.");
     }
@@ -6601,7 +7045,7 @@ pack.addFormula({
     }
     const parsedDates = dates.map((d) => new Date(d));
     return xirr(parsedDates, amounts, guess);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "DaysBetweenDates",
@@ -6621,9 +7065,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Number,
-  execute: async function([startDate, endDate], context) {
+  execute: /* @__PURE__ */ __name(async function([startDate, endDate], context) {
     return daysBetweenDates(new Date(startDate), new Date(endDate));
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "InDateRange",
@@ -6649,9 +7093,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Boolean,
-  execute: async function([testDate, firstDate, secondDate], context) {
+  execute: /* @__PURE__ */ __name(async function([testDate, firstDate, secondDate], context) {
     return inDateRange(new Date(testDate), new Date(firstDate), new Date(secondDate));
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "ToFiscal",
@@ -6684,9 +7128,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.String,
-  execute: async function([date, firstMonth, type = "full"], context) {
+  execute: /* @__PURE__ */ __name(async function([date, firstMonth, type = "full"], context) {
     return toFiscal(new Date(date), firstMonth, type);
-  }
+  }, "execute")
 });
 pack.addFormula({
   name: "InFiscal",
@@ -6712,9 +7156,9 @@ pack.addFormula({
     })
   ],
   resultType: coda.ValueType.Boolean,
-  execute: async function([date, firstMonth, fiscalPeriod = ""], context) {
+  execute: /* @__PURE__ */ __name(async function([date, firstMonth, fiscalPeriod = ""], context) {
     return inFiscal(new Date(date), firstMonth, fiscalPeriod);
-  }
+  }, "execute")
 });
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
@@ -6734,7 +7178,7 @@ pascalcase/index.js:
 
 }).call(this)}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {},require("buffer").Buffer)
 
-},{"buffer":4,"util":38}],2:[function(require,module,exports){
+},{"buffer":4,"util":59}],2:[function(require,module,exports){
 (function (global){(function (){
 'use strict';
 
@@ -6756,7 +7200,7 @@ module.exports = function availableTypedArrays() {
 
 }).call(this)}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 
-},{"possible-typed-array-names":33}],3:[function(require,module,exports){
+},{"possible-typed-array-names":53}],3:[function(require,module,exports){
 'use strict'
 
 exports.byteLength = byteLength
@@ -8690,52 +9134,83 @@ function numberIsNaN (obj) {
 
 }).call(this)}).call(this,require("buffer").Buffer)
 
-},{"base64-js":3,"buffer":4,"ieee754":27}],5:[function(require,module,exports){
-'use strict';
-
-var GetIntrinsic = require('get-intrinsic');
-
-var callBind = require('./');
-
-var $indexOf = callBind(GetIntrinsic('String.prototype.indexOf'));
-
-module.exports = function callBoundIntrinsic(name, allowMissing) {
-	var intrinsic = GetIntrinsic(name, !!allowMissing);
-	if (typeof intrinsic === 'function' && $indexOf(name, '.prototype.') > -1) {
-		return callBind(intrinsic);
-	}
-	return intrinsic;
-};
-
-},{"./":6,"get-intrinsic":19}],6:[function(require,module,exports){
+},{"base64-js":3,"buffer":4,"ieee754":38}],5:[function(require,module,exports){
 'use strict';
 
 var bind = require('function-bind');
-var GetIntrinsic = require('get-intrinsic');
-var setFunctionLength = require('set-function-length');
 
-var $TypeError = require('es-errors/type');
-var $apply = GetIntrinsic('%Function.prototype.apply%');
-var $call = GetIntrinsic('%Function.prototype.call%');
-var $reflectApply = GetIntrinsic('%Reflect.apply%', true) || bind.call($call, $apply);
+var $apply = require('./functionApply');
+var $call = require('./functionCall');
+var $reflectApply = require('./reflectApply');
 
-var $defineProperty = require('es-define-property');
-var $max = GetIntrinsic('%Math.max%');
+/** @type {import('./actualApply')} */
+module.exports = $reflectApply || bind.call($call, $apply);
 
-module.exports = function callBind(originalFunction) {
-	if (typeof originalFunction !== 'function') {
-		throw new $TypeError('a function is required');
-	}
-	var func = $reflectApply(bind, $call, arguments);
-	return setFunctionLength(
-		func,
-		1 + $max(0, originalFunction.length - (arguments.length - 1)),
-		true
-	);
+},{"./functionApply":7,"./functionCall":8,"./reflectApply":10,"function-bind":26}],6:[function(require,module,exports){
+'use strict';
+
+var bind = require('function-bind');
+var $apply = require('./functionApply');
+var actualApply = require('./actualApply');
+
+/** @type {import('./applyBind')} */
+module.exports = function applyBind() {
+	return actualApply(bind, $apply, arguments);
 };
 
-var applyBind = function applyBind() {
-	return $reflectApply(bind, $apply, arguments);
+},{"./actualApply":5,"./functionApply":7,"function-bind":26}],7:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./functionApply')} */
+module.exports = Function.prototype.apply;
+
+},{}],8:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./functionCall')} */
+module.exports = Function.prototype.call;
+
+},{}],9:[function(require,module,exports){
+'use strict';
+
+var bind = require('function-bind');
+var $TypeError = require('es-errors/type');
+
+var $call = require('./functionCall');
+var $actualApply = require('./actualApply');
+
+/** @type {(args: [Function, thisArg?: unknown, ...args: unknown[]]) => Function} TODO FIXME, find a way to use import('.') */
+module.exports = function callBindBasic(args) {
+	if (args.length < 1 || typeof args[0] !== 'function') {
+		throw new $TypeError('a function is required');
+	}
+	return $actualApply(bind, $call, args);
+};
+
+},{"./actualApply":5,"./functionCall":8,"es-errors/type":21,"function-bind":26}],10:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./reflectApply')} */
+module.exports = typeof Reflect !== 'undefined' && Reflect && Reflect.apply;
+
+},{}],11:[function(require,module,exports){
+'use strict';
+
+var setFunctionLength = require('set-function-length');
+
+var $defineProperty = require('es-define-property');
+
+var callBindBasic = require('call-bind-apply-helpers');
+var applyBind = require('call-bind-apply-helpers/applyBind');
+
+module.exports = function callBind(originalFunction) {
+	var func = callBindBasic(arguments);
+	var adjustedLength = originalFunction.length - (arguments.length - 1);
+	return setFunctionLength(
+		func,
+		1 + (adjustedLength > 0 ? adjustedLength : 0),
+		true
+	);
 };
 
 if ($defineProperty) {
@@ -8744,7 +9219,28 @@ if ($defineProperty) {
 	module.exports.apply = applyBind;
 }
 
-},{"es-define-property":8,"es-errors/type":14,"function-bind":18,"get-intrinsic":19,"set-function-length":35}],7:[function(require,module,exports){
+},{"call-bind-apply-helpers":9,"call-bind-apply-helpers/applyBind":6,"es-define-property":15,"set-function-length":56}],12:[function(require,module,exports){
+'use strict';
+
+var GetIntrinsic = require('get-intrinsic');
+
+var callBindBasic = require('call-bind-apply-helpers');
+
+/** @type {(thisArg: string, searchString: string, position?: number) => number} */
+var $indexOf = callBindBasic([GetIntrinsic('%String.prototype.indexOf%')]);
+
+/** @type {import('.')} */
+module.exports = function callBoundIntrinsic(name, allowMissing) {
+	/* eslint no-extra-parens: 0 */
+
+	var intrinsic = /** @type {(this: unknown, ...args: unknown[]) => unknown} */ (GetIntrinsic(name, !!allowMissing));
+	if (typeof intrinsic === 'function' && $indexOf(name, '.prototype.') > -1) {
+		return callBindBasic(/** @type {const} */ ([intrinsic]));
+	}
+	return intrinsic;
+};
+
+},{"call-bind-apply-helpers":9,"get-intrinsic":27}],13:[function(require,module,exports){
 'use strict';
 
 var $defineProperty = require('es-define-property');
@@ -8802,13 +9298,43 @@ module.exports = function defineDataProperty(
 	}
 };
 
-},{"es-define-property":8,"es-errors/syntax":13,"es-errors/type":14,"gopd":20}],8:[function(require,module,exports){
+},{"es-define-property":15,"es-errors/syntax":20,"es-errors/type":21,"gopd":32}],14:[function(require,module,exports){
 'use strict';
 
-var GetIntrinsic = require('get-intrinsic');
+var callBind = require('call-bind-apply-helpers');
+var gOPD = require('gopd');
+
+var hasProtoAccessor;
+try {
+	// eslint-disable-next-line no-extra-parens, no-proto
+	hasProtoAccessor = /** @type {{ __proto__?: typeof Array.prototype }} */ ([]).__proto__ === Array.prototype;
+} catch (e) {
+	if (!e || typeof e !== 'object' || !('code' in e) || e.code !== 'ERR_PROTO_ACCESS') {
+		throw e;
+	}
+}
+
+// eslint-disable-next-line no-extra-parens
+var desc = !!hasProtoAccessor && gOPD && gOPD(Object.prototype, /** @type {keyof typeof Object.prototype} */ ('__proto__'));
+
+var $Object = Object;
+var $getPrototypeOf = $Object.getPrototypeOf;
+
+/** @type {import('./get')} */
+module.exports = desc && typeof desc.get === 'function'
+	? callBind([desc.get])
+	: typeof $getPrototypeOf === 'function'
+		? /** @type {import('./get')} */ function getDunder(value) {
+			// eslint-disable-next-line eqeqeq
+			return $getPrototypeOf(value == null ? value : $Object(value));
+		}
+		: false;
+
+},{"call-bind-apply-helpers":9,"gopd":32}],15:[function(require,module,exports){
+'use strict';
 
 /** @type {import('.')} */
-var $defineProperty = GetIntrinsic('%Object.defineProperty%', true) || false;
+var $defineProperty = Object.defineProperty || false;
 if ($defineProperty) {
 	try {
 		$defineProperty({}, 'a', { value: 1 });
@@ -8820,49 +9346,55 @@ if ($defineProperty) {
 
 module.exports = $defineProperty;
 
-},{"get-intrinsic":19}],9:[function(require,module,exports){
+},{}],16:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./eval')} */
 module.exports = EvalError;
 
-},{}],10:[function(require,module,exports){
+},{}],17:[function(require,module,exports){
 'use strict';
 
 /** @type {import('.')} */
 module.exports = Error;
 
-},{}],11:[function(require,module,exports){
+},{}],18:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./range')} */
 module.exports = RangeError;
 
-},{}],12:[function(require,module,exports){
+},{}],19:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./ref')} */
 module.exports = ReferenceError;
 
-},{}],13:[function(require,module,exports){
+},{}],20:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./syntax')} */
 module.exports = SyntaxError;
 
-},{}],14:[function(require,module,exports){
+},{}],21:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./type')} */
 module.exports = TypeError;
 
-},{}],15:[function(require,module,exports){
+},{}],22:[function(require,module,exports){
 'use strict';
 
 /** @type {import('./uri')} */
 module.exports = URIError;
 
-},{}],16:[function(require,module,exports){
+},{}],23:[function(require,module,exports){
+'use strict';
+
+/** @type {import('.')} */
+module.exports = Object;
+
+},{}],24:[function(require,module,exports){
 'use strict';
 
 var isCallable = require('is-callable');
@@ -8870,6 +9402,7 @@ var isCallable = require('is-callable');
 var toStr = Object.prototype.toString;
 var hasOwnProperty = Object.prototype.hasOwnProperty;
 
+/** @type {<This, A extends readonly unknown[]>(arr: A, iterator: (this: This | void, value: A[number], index: number, arr: A) => void, receiver: This | undefined) => void} */
 var forEachArray = function forEachArray(array, iterator, receiver) {
     for (var i = 0, len = array.length; i < len; i++) {
         if (hasOwnProperty.call(array, i)) {
@@ -8882,6 +9415,7 @@ var forEachArray = function forEachArray(array, iterator, receiver) {
     }
 };
 
+/** @type {<This, S extends string>(string: S, iterator: (this: This | void, value: S[number], index: number, string: S) => void, receiver: This | undefined) => void} */
 var forEachString = function forEachString(string, iterator, receiver) {
     for (var i = 0, len = string.length; i < len; i++) {
         // no such thing as a sparse string.
@@ -8893,6 +9427,7 @@ var forEachString = function forEachString(string, iterator, receiver) {
     }
 };
 
+/** @type {<This, O>(obj: O, iterator: (this: This | void, value: O[keyof O], index: keyof O, obj: O) => void, receiver: This | undefined) => void} */
 var forEachObject = function forEachObject(object, iterator, receiver) {
     for (var k in object) {
         if (hasOwnProperty.call(object, k)) {
@@ -8905,7 +9440,13 @@ var forEachObject = function forEachObject(object, iterator, receiver) {
     }
 };
 
-var forEach = function forEach(list, iterator, thisArg) {
+/** @type {(x: unknown) => x is readonly unknown[]} */
+function isArray(x) {
+    return toStr.call(x) === '[object Array]';
+}
+
+/** @type {import('.')._internal} */
+module.exports = function forEach(list, iterator, thisArg) {
     if (!isCallable(iterator)) {
         throw new TypeError('iterator must be a function');
     }
@@ -8915,7 +9456,7 @@ var forEach = function forEach(list, iterator, thisArg) {
         receiver = thisArg;
     }
 
-    if (toStr.call(list) === '[object Array]') {
+    if (isArray(list)) {
         forEachArray(list, iterator, receiver);
     } else if (typeof list === 'string') {
         forEachString(list, iterator, receiver);
@@ -8924,9 +9465,7 @@ var forEach = function forEach(list, iterator, thisArg) {
     }
 };
 
-module.exports = forEach;
-
-},{"is-callable":30}],17:[function(require,module,exports){
+},{"is-callable":41}],25:[function(require,module,exports){
 'use strict';
 
 /* eslint no-invalid-this: 1 */
@@ -9012,17 +9551,19 @@ module.exports = function bind(that) {
     return bound;
 };
 
-},{}],18:[function(require,module,exports){
+},{}],26:[function(require,module,exports){
 'use strict';
 
 var implementation = require('./implementation');
 
 module.exports = Function.prototype.bind || implementation;
 
-},{"./implementation":17}],19:[function(require,module,exports){
+},{"./implementation":25}],27:[function(require,module,exports){
 'use strict';
 
 var undefined;
+
+var $Object = require('es-object-atoms');
 
 var $Error = require('es-errors');
 var $EvalError = require('es-errors/eval');
@@ -9031,6 +9572,14 @@ var $ReferenceError = require('es-errors/ref');
 var $SyntaxError = require('es-errors/syntax');
 var $TypeError = require('es-errors/type');
 var $URIError = require('es-errors/uri');
+
+var abs = require('math-intrinsics/abs');
+var floor = require('math-intrinsics/floor');
+var max = require('math-intrinsics/max');
+var min = require('math-intrinsics/min');
+var pow = require('math-intrinsics/pow');
+var round = require('math-intrinsics/round');
+var sign = require('math-intrinsics/sign');
 
 var $Function = Function;
 
@@ -9041,14 +9590,8 @@ var getEvalledConstructor = function (expressionSyntax) {
 	} catch (e) {}
 };
 
-var $gOPD = Object.getOwnPropertyDescriptor;
-if ($gOPD) {
-	try {
-		$gOPD({}, '');
-	} catch (e) {
-		$gOPD = null; // this is IE 8, which has a broken gOPD
-	}
-}
+var $gOPD = require('gopd');
+var $defineProperty = require('es-define-property');
 
 var throwTypeError = function () {
 	throw new $TypeError();
@@ -9071,13 +9614,13 @@ var ThrowTypeError = $gOPD
 	: throwTypeError;
 
 var hasSymbols = require('has-symbols')();
-var hasProto = require('has-proto')();
 
-var getProto = Object.getPrototypeOf || (
-	hasProto
-		? function (x) { return x.__proto__; } // eslint-disable-line no-proto
-		: null
-);
+var getProto = require('get-proto');
+var $ObjectGPO = require('get-proto/Object.getPrototypeOf');
+var $ReflectGPO = require('get-proto/Reflect.getPrototypeOf');
+
+var $apply = require('call-bind-apply-helpers/functionApply');
+var $call = require('call-bind-apply-helpers/functionCall');
 
 var needsEval = {};
 
@@ -9108,6 +9651,7 @@ var INTRINSICS = {
 	'%Error%': $Error,
 	'%eval%': eval, // eslint-disable-line no-eval
 	'%EvalError%': $EvalError,
+	'%Float16Array%': typeof Float16Array === 'undefined' ? undefined : Float16Array,
 	'%Float32Array%': typeof Float32Array === 'undefined' ? undefined : Float32Array,
 	'%Float64Array%': typeof Float64Array === 'undefined' ? undefined : Float64Array,
 	'%FinalizationRegistry%': typeof FinalizationRegistry === 'undefined' ? undefined : FinalizationRegistry,
@@ -9124,7 +9668,8 @@ var INTRINSICS = {
 	'%MapIteratorPrototype%': typeof Map === 'undefined' || !hasSymbols || !getProto ? undefined : getProto(new Map()[Symbol.iterator]()),
 	'%Math%': Math,
 	'%Number%': Number,
-	'%Object%': Object,
+	'%Object%': $Object,
+	'%Object.getOwnPropertyDescriptor%': $gOPD,
 	'%parseFloat%': parseFloat,
 	'%parseInt%': parseInt,
 	'%Promise%': typeof Promise === 'undefined' ? undefined : Promise,
@@ -9150,7 +9695,20 @@ var INTRINSICS = {
 	'%URIError%': $URIError,
 	'%WeakMap%': typeof WeakMap === 'undefined' ? undefined : WeakMap,
 	'%WeakRef%': typeof WeakRef === 'undefined' ? undefined : WeakRef,
-	'%WeakSet%': typeof WeakSet === 'undefined' ? undefined : WeakSet
+	'%WeakSet%': typeof WeakSet === 'undefined' ? undefined : WeakSet,
+
+	'%Function.prototype.call%': $call,
+	'%Function.prototype.apply%': $apply,
+	'%Object.defineProperty%': $defineProperty,
+	'%Object.getPrototypeOf%': $ObjectGPO,
+	'%Math.abs%': abs,
+	'%Math.floor%': floor,
+	'%Math.max%': max,
+	'%Math.min%': min,
+	'%Math.pow%': pow,
+	'%Math.round%': round,
+	'%Math.sign%': sign,
+	'%Reflect.getPrototypeOf%': $ReflectGPO
 };
 
 if (getProto) {
@@ -9245,11 +9803,11 @@ var LEGACY_ALIASES = {
 
 var bind = require('function-bind');
 var hasOwn = require('hasown');
-var $concat = bind.call(Function.call, Array.prototype.concat);
-var $spliceApply = bind.call(Function.apply, Array.prototype.splice);
-var $replace = bind.call(Function.call, String.prototype.replace);
-var $strSlice = bind.call(Function.call, String.prototype.slice);
-var $exec = bind.call(Function.call, RegExp.prototype.exec);
+var $concat = bind.call($call, Array.prototype.concat);
+var $spliceApply = bind.call($apply, Array.prototype.splice);
+var $replace = bind.call($call, String.prototype.replace);
+var $strSlice = bind.call($call, String.prototype.slice);
+var $exec = bind.call($call, RegExp.prototype.exec);
 
 /* adapted from https://github.com/lodash/lodash/blob/4.17.15/dist/lodash.js#L6735-L6744 */
 var rePropName = /[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g;
@@ -9380,12 +9938,60 @@ module.exports = function GetIntrinsic(name, allowMissing) {
 	return value;
 };
 
-},{"es-errors":10,"es-errors/eval":9,"es-errors/range":11,"es-errors/ref":12,"es-errors/syntax":13,"es-errors/type":14,"es-errors/uri":15,"function-bind":18,"has-proto":22,"has-symbols":23,"hasown":26}],20:[function(require,module,exports){
+},{"call-bind-apply-helpers/functionApply":7,"call-bind-apply-helpers/functionCall":8,"es-define-property":15,"es-errors":17,"es-errors/eval":16,"es-errors/range":18,"es-errors/ref":19,"es-errors/syntax":20,"es-errors/type":21,"es-errors/uri":22,"es-object-atoms":23,"function-bind":26,"get-proto":30,"get-proto/Object.getPrototypeOf":28,"get-proto/Reflect.getPrototypeOf":29,"gopd":32,"has-symbols":34,"hasown":37,"math-intrinsics/abs":45,"math-intrinsics/floor":46,"math-intrinsics/max":48,"math-intrinsics/min":49,"math-intrinsics/pow":50,"math-intrinsics/round":51,"math-intrinsics/sign":52}],28:[function(require,module,exports){
 'use strict';
 
-var GetIntrinsic = require('get-intrinsic');
+var $Object = require('es-object-atoms');
 
-var $gOPD = GetIntrinsic('%Object.getOwnPropertyDescriptor%', true);
+/** @type {import('./Object.getPrototypeOf')} */
+module.exports = $Object.getPrototypeOf || null;
+
+},{"es-object-atoms":23}],29:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./Reflect.getPrototypeOf')} */
+module.exports = (typeof Reflect !== 'undefined' && Reflect.getPrototypeOf) || null;
+
+},{}],30:[function(require,module,exports){
+'use strict';
+
+var reflectGetProto = require('./Reflect.getPrototypeOf');
+var originalGetProto = require('./Object.getPrototypeOf');
+
+var getDunderProto = require('dunder-proto/get');
+
+/** @type {import('.')} */
+module.exports = reflectGetProto
+	? function getProto(O) {
+		// @ts-expect-error TS can't narrow inside a closure, for some reason
+		return reflectGetProto(O);
+	}
+	: originalGetProto
+		? function getProto(O) {
+			if (!O || (typeof O !== 'object' && typeof O !== 'function')) {
+				throw new TypeError('getProto: not an object');
+			}
+			// @ts-expect-error TS can't narrow inside a closure, for some reason
+			return originalGetProto(O);
+		}
+		: getDunderProto
+			? function getProto(O) {
+				// @ts-expect-error TS can't narrow inside a closure, for some reason
+				return getDunderProto(O);
+			}
+			: null;
+
+},{"./Object.getPrototypeOf":28,"./Reflect.getPrototypeOf":29,"dunder-proto/get":14}],31:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./gOPD')} */
+module.exports = Object.getOwnPropertyDescriptor;
+
+},{}],32:[function(require,module,exports){
+'use strict';
+
+/** @type {import('.')} */
+var $gOPD = require('./gOPD');
 
 if ($gOPD) {
 	try {
@@ -9398,7 +10004,7 @@ if ($gOPD) {
 
 module.exports = $gOPD;
 
-},{"get-intrinsic":19}],21:[function(require,module,exports){
+},{"./gOPD":31}],33:[function(require,module,exports){
 'use strict';
 
 var $defineProperty = require('es-define-property');
@@ -9422,29 +10028,13 @@ hasPropertyDescriptors.hasArrayLengthDefineBug = function hasArrayLengthDefineBu
 
 module.exports = hasPropertyDescriptors;
 
-},{"es-define-property":8}],22:[function(require,module,exports){
-'use strict';
-
-var test = {
-	__proto__: null,
-	foo: {}
-};
-
-var $Object = Object;
-
-/** @type {import('.')} */
-module.exports = function hasProto() {
-	// @ts-expect-error: TS errors on an inherited property for some reason
-	return { __proto__: test }.foo === test.foo
-		&& !(test instanceof $Object);
-};
-
-},{}],23:[function(require,module,exports){
+},{"es-define-property":15}],34:[function(require,module,exports){
 'use strict';
 
 var origSymbol = typeof Symbol !== 'undefined' && Symbol;
 var hasSymbolSham = require('./shams');
 
+/** @type {import('.')} */
 module.exports = function hasNativeSymbols() {
 	if (typeof origSymbol !== 'function') { return false; }
 	if (typeof Symbol !== 'function') { return false; }
@@ -9454,14 +10044,16 @@ module.exports = function hasNativeSymbols() {
 	return hasSymbolSham();
 };
 
-},{"./shams":24}],24:[function(require,module,exports){
+},{"./shams":35}],35:[function(require,module,exports){
 'use strict';
 
+/** @type {import('./shams')} */
 /* eslint complexity: [2, 18], max-statements: [2, 33] */
 module.exports = function hasSymbols() {
 	if (typeof Symbol !== 'function' || typeof Object.getOwnPropertySymbols !== 'function') { return false; }
 	if (typeof Symbol.iterator === 'symbol') { return true; }
 
+	/** @type {{ [k in symbol]?: unknown }} */
 	var obj = {};
 	var sym = Symbol('test');
 	var symObj = Object(sym);
@@ -9480,7 +10072,7 @@ module.exports = function hasSymbols() {
 
 	var symVal = 42;
 	obj[sym] = symVal;
-	for (sym in obj) { return false; } // eslint-disable-line no-restricted-syntax, no-unreachable-loop
+	for (var _ in obj) { return false; } // eslint-disable-line no-restricted-syntax, no-unreachable-loop
 	if (typeof Object.keys === 'function' && Object.keys(obj).length !== 0) { return false; }
 
 	if (typeof Object.getOwnPropertyNames === 'function' && Object.getOwnPropertyNames(obj).length !== 0) { return false; }
@@ -9491,14 +10083,15 @@ module.exports = function hasSymbols() {
 	if (!Object.prototype.propertyIsEnumerable.call(obj, sym)) { return false; }
 
 	if (typeof Object.getOwnPropertyDescriptor === 'function') {
-		var descriptor = Object.getOwnPropertyDescriptor(obj, sym);
+		// eslint-disable-next-line no-extra-parens
+		var descriptor = /** @type {PropertyDescriptor} */ (Object.getOwnPropertyDescriptor(obj, sym));
 		if (descriptor.value !== symVal || descriptor.enumerable !== true) { return false; }
 	}
 
 	return true;
 };
 
-},{}],25:[function(require,module,exports){
+},{}],36:[function(require,module,exports){
 'use strict';
 
 var hasSymbols = require('has-symbols/shams');
@@ -9508,7 +10101,7 @@ module.exports = function hasToStringTagShams() {
 	return hasSymbols() && !!Symbol.toStringTag;
 };
 
-},{"has-symbols/shams":24}],26:[function(require,module,exports){
+},{"has-symbols/shams":35}],37:[function(require,module,exports){
 'use strict';
 
 var call = Function.prototype.call;
@@ -9518,7 +10111,7 @@ var bind = require('function-bind');
 /** @type {import('.')} */
 module.exports = bind.call(call, $hasOwn);
 
-},{"function-bind":18}],27:[function(require,module,exports){
+},{"function-bind":26}],38:[function(require,module,exports){
 /*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> */
 exports.read = function (buffer, offset, isLE, mLen, nBytes) {
   var e, m
@@ -9605,7 +10198,7 @@ exports.write = function (buffer, value, offset, isLE, mLen, nBytes) {
   buffer[offset + i - d] |= s * 128
 }
 
-},{}],28:[function(require,module,exports){
+},{}],39:[function(require,module,exports){
 if (typeof Object.create === 'function') {
   // implementation from standard node.js 'util' module
   module.exports = function inherits(ctor, superCtor) {
@@ -9634,42 +10227,53 @@ if (typeof Object.create === 'function') {
   }
 }
 
-},{}],29:[function(require,module,exports){
+},{}],40:[function(require,module,exports){
 'use strict';
 
 var hasToStringTag = require('has-tostringtag/shams')();
-var callBound = require('call-bind/callBound');
+var callBound = require('call-bound');
 
 var $toString = callBound('Object.prototype.toString');
 
+/** @type {import('.')} */
 var isStandardArguments = function isArguments(value) {
-	if (hasToStringTag && value && typeof value === 'object' && Symbol.toStringTag in value) {
+	if (
+		hasToStringTag
+		&& value
+		&& typeof value === 'object'
+		&& Symbol.toStringTag in value
+	) {
 		return false;
 	}
 	return $toString(value) === '[object Arguments]';
 };
 
+/** @type {import('.')} */
 var isLegacyArguments = function isArguments(value) {
 	if (isStandardArguments(value)) {
 		return true;
 	}
-	return value !== null &&
-		typeof value === 'object' &&
-		typeof value.length === 'number' &&
-		value.length >= 0 &&
-		$toString(value) !== '[object Array]' &&
-		$toString(value.callee) === '[object Function]';
+	return value !== null
+		&& typeof value === 'object'
+		&& 'length' in value
+		&& typeof value.length === 'number'
+		&& value.length >= 0
+		&& $toString(value) !== '[object Array]'
+		&& 'callee' in value
+		&& $toString(value.callee) === '[object Function]';
 };
 
 var supportsStandardArguments = (function () {
 	return isStandardArguments(arguments);
 }());
 
+// @ts-expect-error TODO make this not error
 isStandardArguments.isLegacyArguments = isLegacyArguments; // for tests
 
+/** @type {import('.')} */
 module.exports = supportsStandardArguments ? isStandardArguments : isLegacyArguments;
 
-},{"call-bind/callBound":5,"has-tostringtag/shams":25}],30:[function(require,module,exports){
+},{"call-bound":12,"has-tostringtag/shams":36}],41:[function(require,module,exports){
 'use strict';
 
 var fnToStr = Function.prototype.toString;
@@ -9772,14 +10376,18 @@ module.exports = reflectApply
 		return tryFunctionObject(value);
 	};
 
-},{}],31:[function(require,module,exports){
+},{}],42:[function(require,module,exports){
 'use strict';
 
-var toStr = Object.prototype.toString;
-var fnToStr = Function.prototype.toString;
-var isFnRegex = /^\s*(?:function)?\*/;
+var callBound = require('call-bound');
+var safeRegexTest = require('safe-regex-test');
+var isFnRegex = safeRegexTest(/^\s*(?:function)?\*/);
 var hasToStringTag = require('has-tostringtag/shams')();
-var getProto = Object.getPrototypeOf;
+var getProto = require('get-proto');
+
+var toStr = callBound('Object.prototype.toString');
+var fnToStr = callBound('Function.prototype.toString');
+
 var getGeneratorFunc = function () { // eslint-disable-line consistent-return
 	if (!hasToStringTag) {
 		return false;
@@ -9789,17 +10397,19 @@ var getGeneratorFunc = function () { // eslint-disable-line consistent-return
 	} catch (e) {
 	}
 };
+/** @type {undefined | false | null | GeneratorFunctionConstructor} */
 var GeneratorFunction;
 
+/** @type {import('.')} */
 module.exports = function isGeneratorFunction(fn) {
 	if (typeof fn !== 'function') {
 		return false;
 	}
-	if (isFnRegex.test(fnToStr.call(fn))) {
+	if (isFnRegex(fnToStr(fn))) {
 		return true;
 	}
 	if (!hasToStringTag) {
-		var str = toStr.call(fn);
+		var str = toStr(fn);
 		return str === '[object GeneratorFunction]';
 	}
 	if (!getProto) {
@@ -9807,12 +10417,86 @@ module.exports = function isGeneratorFunction(fn) {
 	}
 	if (typeof GeneratorFunction === 'undefined') {
 		var generatorFunc = getGeneratorFunc();
-		GeneratorFunction = generatorFunc ? getProto(generatorFunc) : false;
+		GeneratorFunction = generatorFunc
+			// eslint-disable-next-line no-extra-parens
+			? /** @type {GeneratorFunctionConstructor} */ (getProto(generatorFunc))
+			: false;
 	}
 	return getProto(fn) === GeneratorFunction;
 };
 
-},{"has-tostringtag/shams":25}],32:[function(require,module,exports){
+},{"call-bound":12,"get-proto":30,"has-tostringtag/shams":36,"safe-regex-test":55}],43:[function(require,module,exports){
+'use strict';
+
+var callBound = require('call-bound');
+var hasToStringTag = require('has-tostringtag/shams')();
+var hasOwn = require('hasown');
+var gOPD = require('gopd');
+
+/** @type {import('.')} */
+var fn;
+
+if (hasToStringTag) {
+	/** @type {(receiver: ThisParameterType<typeof RegExp.prototype.exec>, ...args: Parameters<typeof RegExp.prototype.exec>) => ReturnType<typeof RegExp.prototype.exec>} */
+	var $exec = callBound('RegExp.prototype.exec');
+	/** @type {object} */
+	var isRegexMarker = {};
+
+	var throwRegexMarker = function () {
+		throw isRegexMarker;
+	};
+	/** @type {{ toString(): never, valueOf(): never, [Symbol.toPrimitive]?(): never }} */
+	var badStringifier = {
+		toString: throwRegexMarker,
+		valueOf: throwRegexMarker
+	};
+
+	if (typeof Symbol.toPrimitive === 'symbol') {
+		badStringifier[Symbol.toPrimitive] = throwRegexMarker;
+	}
+
+	/** @type {import('.')} */
+	// @ts-expect-error TS can't figure out that the $exec call always throws
+	// eslint-disable-next-line consistent-return
+	fn = function isRegex(value) {
+		if (!value || typeof value !== 'object') {
+			return false;
+		}
+
+		// eslint-disable-next-line no-extra-parens
+		var descriptor = /** @type {NonNullable<typeof gOPD>} */ (gOPD)(/** @type {{ lastIndex?: unknown }} */ (value), 'lastIndex');
+		var hasLastIndexDataProperty = descriptor && hasOwn(descriptor, 'value');
+		if (!hasLastIndexDataProperty) {
+			return false;
+		}
+
+		try {
+			// eslint-disable-next-line no-extra-parens
+			$exec(value, /** @type {string} */ (/** @type {unknown} */ (badStringifier)));
+		} catch (e) {
+			return e === isRegexMarker;
+		}
+	};
+} else {
+	/** @type {(receiver: ThisParameterType<typeof Object.prototype.toString>, ...args: Parameters<typeof Object.prototype.toString>) => ReturnType<typeof Object.prototype.toString>} */
+	var $toString = callBound('Object.prototype.toString');
+	/** @const @type {'[object RegExp]'} */
+	var regexClass = '[object RegExp]';
+
+	/** @type {import('.')} */
+	fn = function isRegex(value) {
+		// In older browsers, typeof regex incorrectly returns 'function'
+		if (!value || (typeof value !== 'object' && typeof value !== 'function')) {
+			return false;
+		}
+
+		return $toString(value) === regexClass;
+	};
+}
+
+module.exports = fn;
+
+},{"call-bound":12,"gopd":32,"has-tostringtag/shams":36,"hasown":37}],44:[function(require,module,exports){
 'use strict';
 
 var whichTypedArray = require('which-typed-array');
@@ -9822,11 +10506,69 @@ module.exports = function isTypedArray(value) {
 	return !!whichTypedArray(value);
 };
 
-},{"which-typed-array":39}],33:[function(require,module,exports){
+},{"which-typed-array":60}],45:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./abs')} */
+module.exports = Math.abs;
+
+},{}],46:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./floor')} */
+module.exports = Math.floor;
+
+},{}],47:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./isNaN')} */
+module.exports = Number.isNaN || function isNaN(a) {
+	return a !== a;
+};
+
+},{}],48:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./max')} */
+module.exports = Math.max;
+
+},{}],49:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./min')} */
+module.exports = Math.min;
+
+},{}],50:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./pow')} */
+module.exports = Math.pow;
+
+},{}],51:[function(require,module,exports){
+'use strict';
+
+/** @type {import('./round')} */
+module.exports = Math.round;
+
+},{}],52:[function(require,module,exports){
+'use strict';
+
+var $isNaN = require('./isNaN');
+
+/** @type {import('./sign')} */
+module.exports = function sign(number) {
+	if ($isNaN(number) || number === 0) {
+		return number;
+	}
+	return number < 0 ? -1 : +1;
+};
+
+},{"./isNaN":47}],53:[function(require,module,exports){
 'use strict';
 
 /** @type {import('.')} */
 module.exports = [
+	'Float16Array',
 	'Float32Array',
 	'Float64Array',
 	'Int8Array',
@@ -9840,7 +10582,7 @@ module.exports = [
 	'BigUint64Array'
 ];
 
-},{}],34:[function(require,module,exports){
+},{}],54:[function(require,module,exports){
 // shim for using process in browser
 var process = module.exports = {};
 
@@ -10026,7 +10768,26 @@ process.chdir = function (dir) {
 };
 process.umask = function() { return 0; };
 
-},{}],35:[function(require,module,exports){
+},{}],55:[function(require,module,exports){
+'use strict';
+
+var callBound = require('call-bound');
+var isRegex = require('is-regex');
+
+var $exec = callBound('RegExp.prototype.exec');
+var $TypeError = require('es-errors/type');
+
+/** @type {import('.')} */
+module.exports = function regexTester(regex) {
+	if (!isRegex(regex)) {
+		throw new $TypeError('`regex` must be a RegExp');
+	}
+	return function test(s) {
+		return $exec(regex, s) !== null;
+	};
+};
+
+},{"call-bound":12,"es-errors/type":21,"is-regex":43}],56:[function(require,module,exports){
 'use strict';
 
 var GetIntrinsic = require('get-intrinsic');
@@ -10070,14 +10831,14 @@ module.exports = function setFunctionLength(fn, length) {
 	return fn;
 };
 
-},{"define-data-property":7,"es-errors/type":14,"get-intrinsic":19,"gopd":20,"has-property-descriptors":21}],36:[function(require,module,exports){
+},{"define-data-property":13,"es-errors/type":21,"get-intrinsic":27,"gopd":32,"has-property-descriptors":33}],57:[function(require,module,exports){
 module.exports = function isBuffer(arg) {
   return arg && typeof arg === 'object'
     && typeof arg.copy === 'function'
     && typeof arg.fill === 'function'
     && typeof arg.readUInt8 === 'function';
 }
-},{}],37:[function(require,module,exports){
+},{}],58:[function(require,module,exports){
 // Currently in sync with Node.js lib/internal/util/types.js
 // https://github.com/nodejs/node/commit/112cc7c27551254aa2b17098fb774867f05ed0d9
 
@@ -10413,7 +11174,7 @@ exports.isAnyArrayBuffer = isAnyArrayBuffer;
   });
 });
 
-},{"is-arguments":29,"is-generator-function":31,"is-typed-array":32,"which-typed-array":39}],38:[function(require,module,exports){
+},{"is-arguments":40,"is-generator-function":42,"is-typed-array":44,"which-typed-array":60}],59:[function(require,module,exports){
 (function (process){(function (){
 // Copyright Joyent, Inc. and other Node contributors.
 //
@@ -11133,17 +11894,17 @@ exports.callbackify = callbackify;
 
 }).call(this)}).call(this,require('_process'))
 
-},{"./support/isBuffer":36,"./support/types":37,"_process":34,"inherits":28}],39:[function(require,module,exports){
+},{"./support/isBuffer":57,"./support/types":58,"_process":54,"inherits":39}],60:[function(require,module,exports){
 (function (global){(function (){
 'use strict';
 
 var forEach = require('for-each');
 var availableTypedArrays = require('available-typed-arrays');
 var callBind = require('call-bind');
-var callBound = require('call-bind/callBound');
+var callBound = require('call-bound');
 var gOPD = require('gopd');
+var getProto = require('get-proto');
 
-/** @type {(O: object) => string} */
 var $toString = callBound('Object.prototype.toString');
 var hasToStringTag = require('has-tostringtag/shams')();
 
@@ -11151,7 +11912,6 @@ var g = typeof globalThis === 'undefined' ? global : globalThis;
 var typedArrays = availableTypedArrays();
 
 var $slice = callBound('String.prototype.slice');
-var getPrototypeOf = Object.getPrototypeOf; // require('getprototypeof');
 
 /** @type {<T = unknown>(array: readonly T[], value: unknown) => number} */
 var $indexOf = callBound('Array.prototype.indexOf', true) || function indexOf(array, value) {
@@ -11163,18 +11923,18 @@ var $indexOf = callBound('Array.prototype.indexOf', true) || function indexOf(ar
 	return -1;
 };
 
-/** @typedef {(receiver: import('.').TypedArray) => string | typeof Uint8Array.prototype.slice.call | typeof Uint8Array.prototype.set.call} Getter */
-/** @type {{ [k in `\$${import('.').TypedArrayName}`]?: Getter } & { __proto__: null }} */
+/** @typedef {import('./types').Getter} Getter */
+/** @type {import('./types').Cache} */
 var cache = { __proto__: null };
-if (hasToStringTag && gOPD && getPrototypeOf) {
+if (hasToStringTag && gOPD && getProto) {
 	forEach(typedArrays, function (typedArray) {
 		var arr = new g[typedArray]();
-		if (Symbol.toStringTag in arr) {
-			var proto = getPrototypeOf(arr);
+		if (Symbol.toStringTag in arr && getProto) {
+			var proto = getProto(arr);
 			// @ts-expect-error TS won't narrow inside a closure
 			var descriptor = gOPD(proto, Symbol.toStringTag);
-			if (!descriptor) {
-				var superProto = getPrototypeOf(proto);
+			if (!descriptor && proto) {
+				var superProto = getProto(proto);
 				// @ts-expect-error TS won't narrow inside a closure
 				descriptor = gOPD(superProto, Symbol.toStringTag);
 			}
@@ -11187,8 +11947,12 @@ if (hasToStringTag && gOPD && getPrototypeOf) {
 		var arr = new g[typedArray]();
 		var fn = arr.slice || arr.set;
 		if (fn) {
-			// @ts-expect-error TODO: fix
-			cache['$' + typedArray] = callBind(fn);
+			cache[
+				/** @type {`$${import('.').TypedArrayName}`} */ ('$' + typedArray)
+			] = /** @type {import('./types').BoundSlice | import('./types').BoundSet} */ (
+				// @ts-expect-error TODO FIXME
+				callBind(fn)
+			);
 		}
 	});
 }
@@ -11197,15 +11961,14 @@ if (hasToStringTag && gOPD && getPrototypeOf) {
 var tryTypedArrays = function tryAllTypedArrays(value) {
 	/** @type {ReturnType<typeof tryAllTypedArrays>} */ var found = false;
 	forEach(
-		// eslint-disable-next-line no-extra-parens
-		/** @type {Record<`\$${TypedArrayName}`, Getter>} */ /** @type {any} */ (cache),
+		/** @type {Record<`\$${import('.').TypedArrayName}`, Getter>} */ (cache),
 		/** @type {(getter: Getter, name: `\$${import('.').TypedArrayName}`) => void} */
 		function (getter, typedArray) {
 			if (!found) {
 				try {
-				// @ts-expect-error TODO: fix
+					// @ts-expect-error a throw is fine here
 					if ('$' + getter(value) === typedArray) {
-						found = $slice(typedArray, 1);
+						found = /** @type {import('.').TypedArrayName} */ ($slice(typedArray, 1));
 					}
 				} catch (e) { /**/ }
 			}
@@ -11218,14 +11981,13 @@ var tryTypedArrays = function tryAllTypedArrays(value) {
 var trySlices = function tryAllSlices(value) {
 	/** @type {ReturnType<typeof tryAllSlices>} */ var found = false;
 	forEach(
-		// eslint-disable-next-line no-extra-parens
-		/** @type {Record<`\$${TypedArrayName}`, Getter>} */ /** @type {any} */ (cache),
-		/** @type {(getter: typeof cache, name: `\$${import('.').TypedArrayName}`) => void} */ function (getter, name) {
+		/** @type {Record<`\$${import('.').TypedArrayName}`, Getter>} */(cache),
+		/** @type {(getter: Getter, name: `\$${import('.').TypedArrayName}`) => void} */ function (getter, name) {
 			if (!found) {
 				try {
-					// @ts-expect-error TODO: fix
+					// @ts-expect-error a throw is fine here
 					getter(value);
-					found = $slice(name, 1);
+					found = /** @type {import('.').TypedArrayName} */ ($slice(name, 1));
 				} catch (e) { /**/ }
 			}
 		}
@@ -11254,6 +12016,6 @@ module.exports = function whichTypedArray(value) {
 
 }).call(this)}).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
 
-},{"available-typed-arrays":2,"call-bind":6,"call-bind/callBound":5,"for-each":16,"gopd":20,"has-tostringtag/shams":25}]},{},[1])(1)
+},{"available-typed-arrays":2,"call-bind":11,"call-bound":12,"for-each":24,"get-proto":30,"gopd":32,"has-tostringtag/shams":36}]},{},[1])(1)
 });
 //# sourceMappingURL=browserify-bundle.js.map

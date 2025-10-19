@@ -7,7 +7,10 @@
     "build": "mkdir -p dist && cp src/.coda-pack.json dist/pack && coda build src/pack.ts -o dist/pack --intermediateOutputDirectory ./dist/pack/intermediate",
     "validate": "coda validate src/pack.ts",
     "deploy": "coda upload dist/pack",
-    "lint": "eslint src/**/*"
+    "test": "mocha --require ts-node/register test/**/*.ts",
+    "lint": "eslint src/**/*",
+    "lint:fix": "eslint src/**/* --fix",
+    "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json,md}'"
   },
   "author": "Rami Isaac <https://github.com/ramiisaac>",
   "license": "ISC",

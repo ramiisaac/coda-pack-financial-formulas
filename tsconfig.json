@@ -11,9 +11,9 @@
     "forceConsistentCasingInFileNames": true,
     "outDir": "dist",
     "resolveJsonModule": true,
-    "moduleResolution": "node"
+    "moduleResolution": "node",
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "test/**/*"],
   "exclude": [
     "node_modules",
     "dist",
@@ -25,6 +25,6 @@
     ".cursorignore",
     ".coda.json",
     "package.json",
-    "tsconfig.json"
-  ]
+    "tsconfig.json",
+  ],
 }

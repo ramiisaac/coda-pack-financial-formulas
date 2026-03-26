@@ -1,7 +1,5 @@
 // schema.ts
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import * as coda from "@codahq/packs-sdk";
 
 // Schema for RangeAnalysis Formula

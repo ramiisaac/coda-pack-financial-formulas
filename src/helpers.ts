@@ -269,14 +269,16 @@ export function toFiscal(date: Date, firstMonth: string, type: 'full' | 'year' |
     case 'year':
       fiscalPeriod = `${fiscalYear}`;
       break;
-    case 'quarter':
+    case 'quarter': {
       const fiscalQuarter = Math.floor((date.getMonth() - firstMonthIndex + 12) % 12 / 3) + 1;
       fiscalPeriod = `Q${fiscalQuarter} ${fiscalYear}`;
       break;
-    case 'month':
+    }
+    case 'month': {
       const fiscalMonth = (date.getMonth() - firstMonthIndex + 12) % 12 + 1;
       fiscalPeriod = `${fiscalMonth.toString().padStart(2, '0')} ${fiscalYear}`;
       break;
+    }
     case 'full':
     default:
       fiscalPeriod = `${date.toISOString().split('T')[0]}`;

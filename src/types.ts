@@ -1,7 +1,5 @@
 // types.ts
 
-import { IQueryFeaturesOptions } from "@esri/arcgis-rest-feature-service";
-
 export interface RangeAnalysis {
   rangeMin: number;
   rangeMax: number;

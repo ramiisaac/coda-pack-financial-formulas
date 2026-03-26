@@ -7,19 +7,18 @@
     "node": ">=22.0.0"
   },
   "scripts": {
+    "build": "coda build src/pack.ts",
     "typecheck": "tsc --noEmit",
-    "build": "npx coda build src/pack.ts",
-    "validate": "coda validate src/pack.ts",
-    "deploy": "coda upload dist/pack",
-    "test": "mocha",
     "lint": "eslint src/**/*",
     "lint:fix": "eslint src/**/* --fix",
     "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,json,md}'",
-    "upload": "coda upload src/pack.ts",
+    "format:check": "prettier --check 'src/**/*.{ts,tsx,js,jsx,json,md}'",
+    "test": "mocha",
     "coda:build": "coda build src/pack.ts",
+    "coda:validate": "coda validate src/pack.ts",
     "coda:upload": "coda upload src/pack.ts",
     "coda:release": "coda release src/pack.ts",
-    "coda:validate": "coda validate src/pack.ts"
+    "deploy": "coda upload dist/pack"
   },
   "author": "Rami Isaac <raisaac@icloud.com>",
   "license": "MIT",

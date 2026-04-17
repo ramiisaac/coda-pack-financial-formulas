@@ -87,6 +87,10 @@ This pack does not use external authentication.
 * Source: https://github.com/ramiisaac/coda_financial-formulas
 * Issue tracking: https://github.com/ramiisaac/coda_financial-formulas/issues
 
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 Rami Isaac.
+
 ## Author
 
 Author: Rami Isaac <https://github.com/ramiisaac>

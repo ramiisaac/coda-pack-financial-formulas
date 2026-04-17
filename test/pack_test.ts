@@ -374,6 +374,114 @@ describe('Pack Formulas', () => {
     });
   });
 
+  describe('Periods formula', () => {
+    it('should calculate the number of periods needed to repay a loan', async () => {
+      const payment = calculatePayment(0.05 / 12, 360, 200000);
+      const result = await executeFormulaFromPackDef(pack, 'Periods', [
+        0.05 / 12,
+        payment,
+        200000,
+        0,
+        'end',
+      ]);
+      expect(result).to.be.closeTo(360, 0.01);
+    });
+  });
+
+  describe('Rate formula', () => {
+    it('should calculate the periodic interest rate', async () => {
+      const payment = calculatePayment(0.05 / 12, 360, 200000);
+      const result = await executeFormulaFromPackDef(pack, 'Rate', [
+        360,
+        payment,
+        -200000,
+        0,
+        'end',
+        0.004,
+      ]);
+      expect(result).to.be.closeTo(0.05 / 12, 0.0001);
+    });
+  });
+
+  describe('Amortization formulas', () => {
+    it('should calculate cumulative interest via the pack formula', async () => {
+      const result = await executeFormulaFromPackDef(pack, 'CumulativeInterest', [
+        0.05 / 12,
+        360,
+        200000,
+        1,
+        12,
+        'end',
+      ]);
+      expect(result).to.be.greaterThan(9000);
+      expect(result).to.be.lessThan(10500);
+    });
+
+    it('should calculate cumulative principal via the pack formula', async () => {
+      const result = await executeFormulaFromPackDef(pack, 'CumulativePrincipal', [
+        0.05 / 12,
+        360,
+        200000,
+        1,
+        12,
+        'end',
+      ]);
+      expect(result).to.be.greaterThan(0);
+    });
+
+    it('should calculate interest and principal payment for a specific period', async () => {
+      const interest = await executeFormulaFromPackDef(pack, 'InterestPayment', [
+        0.05 / 12,
+        360,
+        200000,
+        1,
+        'end',
+      ]);
+      const principal = await executeFormulaFromPackDef(pack, 'PrincipalPayment', [
+        0.05 / 12,
+        360,
+        200000,
+        1,
+        'end',
+      ]);
+      const payment = await executeFormulaFromPackDef(pack, 'Payment', [
+        0.05 / 12,
+        360,
+        200000,
+        'end',
+      ]);
+
+      expect(interest).to.be.closeTo((200000 * 0.05) / 12, 0.01);
+      expect(principal).to.be.closeTo(-payment - interest, 0.01);
+    });
+
+    it('should calculate total interest and declining principal balance', async () => {
+      const total = await executeFormulaFromPackDef(pack, 'TotalInterest', [
+        0.05 / 12,
+        360,
+        200000,
+        'end',
+      ]);
+      const balance60 = await executeFormulaFromPackDef(pack, 'PrincipalBalance', [
+        0.05 / 12,
+        360,
+        200000,
+        60,
+        'end',
+      ]);
+      const balance120 = await executeFormulaFromPackDef(pack, 'PrincipalBalance', [
+        0.05 / 12,
+        360,
+        200000,
+        120,
+        'end',
+      ]);
+
+      expect(total).to.be.greaterThan(180000);
+      expect(balance120).to.be.lessThan(balance60);
+    });
+  });
+
   describe('NPV formula', () => {
     it('should calculate net present value', async () => {
       const result = await executeFormulaFromPackDef(pack, 'NPV', [
@@ -393,6 +501,31 @@ describe('Pack Formulas', () => {
       expect(result).to.be.a('number');
       expect(result).to.be.greaterThan(0);
       expect(result).to.be.closeTo(0.1065, 0.01);
+    });
+  });
+
+  describe('XIRR formula', () => {
+    it('should calculate date-based internal rate of return', async () => {
+      const result = await executeFormulaFromPackDef(pack, 'XIRR', [
+        ['2023-01-01', '2023-06-01', '2024-01-01'],
+        [-10000, 5500, 6000],
+        0.1,
+      ]);
+      expect(result).to.be.a('number');
+      expect(result).to.be.greaterThan(0);
+    });
+
+    it('should throw when dates and amounts lengths do not match', async () => {
+      try {
+        await executeFormulaFromPackDef(pack, 'XIRR', [
+          ['2023-01-01'],
+          [-10000, 6000],
+          0.1,
+        ]);
+        expect.fail('Should have thrown an error');
+      } catch (error: any) {
+        expect(error.message).to.include('Dates and amounts must have the same length');
+      }
     });
   });
 
@@ -442,6 +575,31 @@ describe('Pack Formulas', () => {
         'year',
       ]);
       expect(result).to.equal('2024');
+    });
+  });
+
+  describe('InFiscal formula', () => {
+    it('should return true when a date belongs to the requested fiscal period', async () => {
+      const fiscalPeriod = await executeFormulaFromPackDef(pack, 'ToFiscal', [
+        '2024-06-15',
+        'Jan',
+        'full',
+      ]);
+      const result = await executeFormulaFromPackDef(pack, 'InFiscal', [
+        '2024-06-15',
+        'Jan',
+        fiscalPeriod,
+      ]);
+      expect(result).to.be.true;
+    });
+
+    it('should return false when a date is outside the requested fiscal period', async () => {
+      const result = await executeFormulaFromPackDef(pack, 'InFiscal', [
+        '2024-06-15',
+        'Jan',
+        '2023',
+      ]);
+      expect(result).to.be.false;
     });
   });
 });

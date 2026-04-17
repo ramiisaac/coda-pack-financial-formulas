@@ -25,10 +25,6 @@ import {
 // Initialize the Coda Pack
 export const pack = coda.newPack();
 
-pack.setUserAuthentication({
-  type: coda.AuthenticationType.None,
-});
-
 // Define formulas
 
 pack.addFormula({

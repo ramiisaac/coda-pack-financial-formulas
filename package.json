@@ -1,6 +1,6 @@
 {
   "name": "coda-financial-formulas",
-  "version": "1.0.0",
+  "version": "6.0.0",
   "main": "src/pack.ts",
   "type": "commonjs",
   "engines": {

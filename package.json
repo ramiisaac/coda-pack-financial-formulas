@@ -17,7 +17,8 @@
     "coda:build": "coda build src/pack.ts",
     "coda:validate": "coda validate src/pack.ts",
     "coda:upload": "coda upload src/pack.ts",
-    "coda:release": "coda release src/pack.ts"
+    "coda:release": "coda release src/pack.ts",
+    "prepare": "husky"
   },
   "author": "Rami Isaac <raisaac@icloud.com>",
   "license": "MIT",
@@ -60,7 +61,12 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.14.0"
+    "typescript-eslint": "^8.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.10"
   },
-  "packageManager": "pnpm@9.12.3"
+  "packageManager": "pnpm@9.12.3",
+  "lint-staged": {
+    "*.{md,json,yml,yaml,ts,tsx,js,mjs,cjs}": "prettier --write --ignore-unknown"
+  }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "coda-financial-formulas",
+  "name": "coda-pack-financial-formulas",
   "version": "6.0.0",
   "main": "src/pack.ts",
   "type": "commonjs",
@@ -25,11 +25,11 @@
   "description": "Comprehensive financial calculation formulas for loans, annuities, amortization, and cash flow analysis in Coda",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ramiisaac/coda_financial-formulas"
+    "url": "https://github.com/ramiisaac/coda-pack-financial-formulas.git"
   },
-  "homepage": "https://github.com/ramiisaac/coda_financial-formulas#readme",
+  "homepage": "https://github.com/ramiisaac/coda-pack-financial-formulas#readme",
   "bugs": {
-    "url": "https://github.com/ramiisaac/coda_financial-formulas/issues"
+    "url": "https://github.com/ramiisaac/coda-pack-financial-formulas/issues"
   },
   "keywords": [
     "financial",
